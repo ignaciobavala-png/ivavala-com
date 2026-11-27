@@ -1165,6 +1165,24 @@ async function route(request, env, ctx) {
     if (url.pathname === "/llms.txt") return text(LLMS, "text/plain");
     if (url.pathname === "/sitemap.xml") return text(SITEMAP, "application/xml");
 
-    return env.ASSETS.fetch(request);
+    return withAssetCache(url, await env.ASSETS.fetch(request));
   }
+}
+
+// Assets estaticos: los assets vienen con max-age=0 y cada visita revalida.
+// Fuentes y CSS/JS con ?v= nunca cambian bajo la misma URL (se sube el ?v= al
+// tocarlos): un año, immutable. Las imagenes no llevan version y a veces se
+// reemplazan con el mismo nombre: una semana, para que un cambio llegue igual.
+// El HTML queda como viene (revalida siempre).
+function withAssetCache(url, res) {
+  if (res.status !== 200) return res;
+  const p = url.pathname;
+  let cc = null;
+  if (p.startsWith("/fonts/")) cc = "public, max-age=31536000, immutable";
+  else if (/\.(css|js)$/.test(p) && url.searchParams.has("v")) cc = "public, max-age=31536000, immutable";
+  else if (p.startsWith("/img/") || /\.(png|jpe?g|webp|avif|svg|ico)$/.test(p)) cc = "public, max-age=604800";
+  if (!cc) return res;
+  const out = new Response(res.body, res);
+  out.headers.set("cache-control", cc);
+  return out;
 }
