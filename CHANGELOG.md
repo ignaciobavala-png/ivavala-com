@@ -1,5 +1,13 @@
 # Cambios del portafolio
 
+## 2026-11-29 — Fuera el enlace "Feed" del pie de Documents
+
+- El pie tenía un "Feed" que apuntaba a `/documents/feed.xml`: para un lector de
+  RSS está bien, pero para un visitante es un enlace que abre XML crudo y no
+  lleva a ninguna página. Se quita del pie.
+- El feed sigue existiendo (200, Atom válido) y sigue anunciado en el `<head>`
+  con `rel="alternate"`, así que quien usa un lector lo descubre igual.
+
 ## 2026-11-29 — Marcas con su color oficial y un poco más grandes
 
 - Los logos del bloque `stack` pasan del cobalto a **su color de marca** (HTML5

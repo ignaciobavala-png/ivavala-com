@@ -119,7 +119,7 @@ ${track ? ANALYTICS : ""}
 ${body}
 </main>
 <footer class="dc-foot">
-<nav class="dc-wrap dc-foot-links" aria-label="Pie"><a href="/documents/">Archivo</a><a href="/">ivavala.com</a><a href="/proyectos/">Proyectos</a><a href="/#contacto">Contacto</a><a href="/documents/feed.xml">Feed</a></nav>
+<nav class="dc-wrap dc-foot-links" aria-label="Pie"><a href="/documents/">Archivo</a><a href="/">ivavala.com</a><a href="/proyectos/">Proyectos</a><a href="/#contacto">Contacto</a></nav>
 </footer>
 ${track ? BEACON : ""}
 </body>
