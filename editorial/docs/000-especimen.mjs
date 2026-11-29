@@ -8,6 +8,7 @@ export default {
   status: "draft",
   lang: "es",
   category: "experiments",
+  theme: "Plantilla",
   date: "2026-11-29",
   title: "Especimen: cómo se arma un documento",
   subtitle: "Una página de prueba que recorre todos los bloques del formato, para revisar la plantilla antes del primer documento real.",

@@ -128,7 +128,7 @@ ${track ? BEACON : ""}
 // ── archivo (/documents/) ─────────────────────────────────────────────────
 function metaLine(d, { minutes = false } = {}) {
   const bits = [
-    `<span class="dc-no">${d.lang === "en" ? "Document" : "Documento"} ${pad(d.number)}</span>`,
+    `<span class="dc-no">${esc(d.theme || (d.lang === "en" ? "Document" : "Documento") + " " + pad(d.number))}</span>`,
     `<span>${esc(catLabel(d))}</span>`,
     `<time datetime="${d.date}">${fmtDate(d.date, d.lang)}</time>`,
   ];
@@ -141,7 +141,7 @@ function metaLine(d, { minutes = false } = {}) {
 function row(d) {
   return `<li class="dc-row">
 <a class="dc-row-a" href="${docPath(d)}"${d.lang !== "es" ? ` hreflang="${d.lang}"` : ""}>
-<span class="dc-row-no" aria-hidden="true">${pad(d.number)}</span>
+<span class="dc-row-theme">${esc(d.theme || catLabel(d))}</span>
 <span class="dc-row-meta"><span class="dc-row-cat">${esc(catLabel(d))}</span><time datetime="${d.date}">${fmtDate(d.date, d.lang)}</time>${d.independent ? '<span class="dc-flag">Independiente</span>' : ""}${d.status === "draft" ? '<span class="dc-flag dc-flag--draft">Borrador</span>' : ""}</span>
 <span class="dc-row-main"><span class="dc-row-t"${d.lang !== "es" ? ` lang="${d.lang}"` : ""}>${esc(d.title)}</span><span class="dc-row-ab"${d.lang !== "es" ? ` lang="${d.lang}"` : ""}>${esc(d.abstract)}</span></span>
 <span class="dc-row-arr" aria-hidden="true">&#8594;</span>
@@ -156,7 +156,7 @@ function featuredBlock(d) {
 ${c ? `<span class="dc-feat-img"><img src="${esc(c.src)}" alt="${esc(c.alt)}" width="${c.width}" height="${c.height}"${c.srcset ? ` srcset="${esc(c.srcset)}" sizes="${esc(c.sizes || "(min-width:1000px) 560px, 100vw")}"` : ""} decoding="async" fetchpriority="high"></span>` : ""}
 <span class="dc-feat-body">
 <span class="dc-kick">${d.lang === "en" ? "Featured" : "Destacado"}</span>
-<span class="dc-feat-no" aria-hidden="true">${pad(d.number)}</span>
+<span class="dc-feat-theme">${esc(d.theme || catLabel(d))}</span>
 <span class="dc-meta">${metaLine(d)}</span>
 <span class="dc-feat-t">${esc(d.title)}</span>
 <span class="dc-feat-ab">${esc(d.subtitle || d.abstract)}</span>
@@ -177,7 +177,6 @@ var d=document;
 [].forEach.call(d.querySelectorAll('.dc-line h2'),function(h){var t=h.textContent;h.setAttribute('aria-label',t);var i=0;h.innerHTML='<span aria-hidden="true">'+t.split(' ').map(function(w){return '<span style="white-space:nowrap">'+w.split('').map(function(c){return '<span class="l" style="--i:'+(i++)+'">'+c+'</span>'}).join('')+'</span>'}).join(' ')+'</span>'});
 d.documentElement.classList.add('fx');
 [].forEach.call(d.querySelectorAll('.dc-line'),function(el,k){var p=el.querySelector('p');p.innerHTML=p.textContent.split(/(\\s+)/).map(function(w,i){return /^\\s+$/.test(w)?w:'<span class="w" style="--i:'+i+'">'+w+'</span>'}).join('');p.style.setProperty('--d0',(k*160)+'ms')});
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});[].forEach.call(d.querySelectorAll('.dc-line'),function(el){io.observe(el)})}else{[].forEach.call(d.querySelectorAll('.dc-line'),function(el){el.classList.add('in')})}
 var t=d.querySelector('.dc-mast-t');if(!t||!matchMedia('(pointer: fine)').matches)return;
 var ux=1,uy=1,tx=1,ty=1,raf=0;
 function step(){ux+=(tx-ux)*.08;uy+=(ty-uy)*.08;t.style.setProperty('--ux',ux.toFixed(3));t.style.setProperty('--uy',uy.toFixed(3));raf=(Math.abs(tx-ux)>.002||Math.abs(ty-uy)>.002)?requestAnimationFrame(step):0}
@@ -192,12 +191,6 @@ d.addEventListener('pointerleave',function(){tx=1;ty=1;if(!raf)raf=requestAnimat
 // instantaneo. Si el navegador no soporta la API, no pasa nada: los <a> siguen
 // siendo <a>.
 const SPECULATION = `<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/documents/*"},"eagerness":"moderate"}]}</script>`;
-
-const PURPOSES = [
-  ["Investigación y opinión", "Observaciones, ensayos y lecturas sobre tecnología, software, economía, IA, cripto e infraestructura digital."],
-  ["Proyectos reales", "Casos de trabajos hechos por IVAVALA: el problema, el contexto, las decisiones de diseño y de código, y lo que se aprendió."],
-  ["Diseño especulativo", "Estudios conceptuales independientes sobre marcas, productos e industrias. Ninguno es un encargo ni está avalado por la marca."],
-];
 
 export function renderIndex(docs, { filter, dev }) {
   const inUse = [...new Set(docs.map((d) => d.category))];
@@ -228,13 +221,10 @@ export function renderIndex(docs, { filter, dev }) {
 <h1 class="dc-mast-t"><span class="dc-vh">IVAVALA </span>Documents</h1>
 <div class="dc-mast-body">
 <p class="dc-mast-lede">${TAGLINE}</p>
-<p class="dc-mast-intro">Investigaciones, ensayos, observaciones técnicas, revisiones de proyectos, casos y exploraciones de diseño especulativo. Textos largos, escritos para leerse con tiempo, numerados en el orden en que se publican.</p>
+<p class="dc-mast-intro">Investigaciones, ensayos, observaciones técnicas, casos de proyectos y exploraciones de diseño. Textos largos, escritos para leerse con tiempo.</p>
 </div>
 
 </header>
-<section class="dc-lines" aria-label="Qué se publica">
-${PURPOSES.map(([t, d]) => `<div class="dc-line"><h2>${t}</h2><p>${d}</p></div>`).join("\n")}
-</section>
 ${dev && docs.some((d) => d.status === "draft") ? `<p class="dc-devnote">Vista local: los borradores aparecen marcados y no salen en producción. <a href="/documents/?vista=publica">Ver como producción</a></p>` : ""}
 ${featured ? featuredBlock(featured) : ""}
 <section class="dc-archive" aria-labelledby="dc-archive-h">
@@ -253,7 +243,7 @@ ${SPECULATION}`;
 
   return page({
     title: `${SECTION} — Archivo editorial | IVAVALA`,
-    description: "Archivo editorial de IVAVALA: investigaciones, ensayos, observaciones técnicas, casos de proyectos reales y exploraciones de diseño especulativo.",
+    description: "Archivo editorial de IVAVALA: investigaciones, ensayos, observaciones técnicas, casos de proyectos reales y exploraciones de diseño.",
     path: "/documents/",
     current: "index",
     // Las vistas filtradas canonizan al archivo entero y no se indexan solas.

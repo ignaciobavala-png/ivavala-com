@@ -1,5 +1,21 @@
 # Cambios del portafolio
 
+## 2026-11-29 — Documents: la temática en lugar del número
+
+- Se borra la sección "Qué se publica" (Investigación y opinión / Proyectos
+  reales / Diseño especulativo): el archivo arranca directo, sin tres bloques de
+  presentación antes de la primera fila. También se va su CSS y el JS que partía
+  esas frases en letras y palabras.
+- **El número de archivo (001) deja de mostrarse.** En la fila, en el destacado y
+  en la línea de datos del documento va el **tema**: campo nuevo `theme` de 2–4
+  palabras ("Historia de la web" en el 001, "Plantilla" en el espécimen). "001"
+  no le decía nada a nadie; la temática sí. Si un documento no define `theme`, se
+  usa la categoría.
+- La palabra "especulativo" sale de la bajada, de la meta description y de la
+  etiqueta de la categoría (`speculative-design` pasa a "Diseño" / "Design").
+- El archivo y el encabezado quedan más juntos: sin los tres bloques de por
+  medio, el aire de abajo ya no hace falta.
+
 ## 2026-11-29 — Carga en celular: Google diferido y documentos prefetcheados
 
 Medido en el documento 001 con perfil de celular (390px, 4G con 150 ms de

@@ -7,6 +7,7 @@ export default {
   status: "published",
   lang: "es",
   category: "industry",
+  theme: "Historia de la web",
   date: "2026-11-29",
   title: "Del HTML a la soberanía",
   subtitle:

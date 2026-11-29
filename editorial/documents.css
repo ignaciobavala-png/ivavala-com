@@ -76,7 +76,7 @@ a:focus-visible{outline:2px solid var(--c-blue);outline-offset:3px;border-radius
 .dc-skip:focus{top:12px}
 
 /* ── etiquetas en mono: el lenguaje de datos del sitio ─────────────────── */
-.dc-kick,.dc-meta,.dc-h-small,.dc-row-meta,.dc-row-no,.dc-more,.dc-devnote{font-family:var(--mono);font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.dc-kick,.dc-meta,.dc-h-small,.dc-row-meta,.dc-row-theme,.dc-more,.dc-devnote{font-family:var(--mono);font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
 .dc-kick{display:inline-flex;align-items:center;gap:.55rem;color:var(--c-dim)}
 .dc-pip{width:7px;height:7px;border-radius:50%;background:var(--c-blue);flex-shrink:0}
 .dc-h-small{color:var(--c-dim);font-weight:500}
@@ -110,7 +110,7 @@ a:focus-visible{outline:2px solid var(--c-blue);outline-offset:3px;border-radius
    es un bloque con canto (extrusion dura, sin brillo), que al entrar gana
    espesor una sola vez y queda quieto. */
 body.dc{overflow-x:clip}
-.dc-mast{position:relative;padding:clamp(56px,10vw,128px) 0 clamp(48px,7vw,96px)}
+.dc-mast{position:relative;padding:clamp(56px,10vw,128px) 0 clamp(28px,4vw,56px)}
 .dc-mast>*{position:relative}
 .dc-mast-body{position:relative}
 @property --z{syntax:"<length>";inherits:true;initial-value:0px}
@@ -124,37 +124,6 @@ body.dc{overflow-x:clip}
 .dc-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .dc-mast-lede{margin-top:clamp(1.8rem,4vw,2.8rem);max-width:30ch;font-family:var(--display);font-size:clamp(1.4rem,2.8vw,2.1rem);font-weight:500;line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
 .dc-mast-intro{margin-top:1.3rem;max-width:56ch;font-size:clamp(1.22rem,1.8vw,1.45rem);line-height:1.6;color:var(--c-ink-2);text-wrap:pretty}
-/* Que se publica: tres frases colgadas de un riel. El riel es una linea fina
-   a todo el ancho; cada frase baja de el por una plomada del largo de su
-   escalon. La cascada tiene una razon constructiva y no flota. */
-.dc-lines{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,4vw,64px);margin-top:clamp(48px,7vw,104px);padding-bottom:clamp(24px,4vw,56px)}
-.dc-lines::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--c-line-2)}
-.dc-line{position:relative;max-width:32ch;padding-top:calc(var(--drop,0px) + clamp(28px,3vw,40px))}
-.dc-line:nth-child(2){--drop:clamp(28px,4vw,56px)}
-.dc-line:nth-child(3){--drop:clamp(56px,8vw,112px)}
-.dc-line::before{content:"";position:absolute;left:0;top:0;width:1px;height:calc(var(--drop,0px) + clamp(14px,1.6vw,22px));background:var(--c-line-2);transition:background-color .3s}
-.dc-line::after{content:"";position:absolute;left:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--c-ink-2);transition:background-color .3s,transform .3s cubic-bezier(.2,.7,.3,1)}
-.dc-line:hover::before{background:var(--c-blue)}
-.dc-line:hover::after{background:var(--c-blue);transform:scale(1.4)}
-.dc-line h2{font:500 clamp(1.6rem,2.6vw,2.2rem)/1.08 var(--display);letter-spacing:-.035em;color:var(--c-ink);text-wrap:balance}
-.dc-line p{margin-top:.9rem;font-size:clamp(1.15rem,1.4vw,1.3rem);line-height:1.6;color:var(--c-dim);text-wrap:pretty}
-@media (max-width:820px){
-  .dc-lines{grid-template-columns:1fr;row-gap:40px}
-  .dc-lines::before{display:none}
-  .dc-line{--drop:0px!important;padding:0 0 0 22px}
-  .dc-line::before{height:100%}
-  .dc-line::after{top:.55em}
-}
-
-/* Movimiento (solo en el archivo, solo con JS y sin "reducir movimiento"):
-   las descripciones entran palabra por palabra una sola vez, y al pasar el
-   mouse por un titulo sus letras hacen una onda corta. */
-.fx .dc-line p .w{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * 22ms + var(--d0,0ms))}
-.fx .dc-line.in p .w{opacity:1;transform:none}
-.dc-line h2 .l{display:inline-block;transition:transform .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i) * 18ms)}
-.dc-line:hover h2 .l{transform:translateY(-.09em)}
-@media (prefers-reduced-motion:reduce){.fx .dc-line p .w{opacity:1;transform:none;transition:none}.dc-line h2 .l{transition:none;transform:none!important}}
-
 .dc-devnote{margin-top:1.4rem;padding:.7rem .9rem;border:1px dashed var(--c-line-2);color:var(--c-dim);letter-spacing:.04em;text-transform:none;font-size:.8rem}
 
 /* ── destacado ─────────────────────────────────────────────────────────── */
@@ -164,7 +133,7 @@ body.dc{overflow-x:clip}
 .dc-feat-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:saturate(.9);transition:transform .8s cubic-bezier(.2,.7,.3,1)}
 .dc-feat-a:hover .dc-feat-img img{transform:scale(1.025)}
 .dc-feat-body{display:flex;flex-direction:column;gap:.9rem}
-.dc-feat-no{font:600 clamp(4rem,9vw,7.5rem)/.8 var(--display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--c-blue)}
+.dc-feat-theme{font-family:var(--mono);font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c-blue)}
 .dc-feat-t{font:600 clamp(1.8rem,3.6vw,3rem)/1.02 var(--display);letter-spacing:-.04em;text-wrap:balance}
 .dc-feat-a:hover .dc-feat-t{color:var(--c-blue-ink)}
 .dc-feat-ab{font-size:1.2rem;line-height:1.55;color:var(--c-ink-2);max-width:46ch}
@@ -172,7 +141,7 @@ body.dc{overflow-x:clip}
 @media (max-width:820px){.dc-feat-a{grid-template-columns:1fr}}
 
 /* ── archivo: lista ────────────────────────────────────────────────────── */
-.dc-archive{margin-top:clamp(64px,10vw,152px)}
+.dc-archive{margin-top:clamp(28px,4vw,56px)}
 .dc-archive-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1rem 2rem;margin-bottom:clamp(16px,3vw,40px)}
 .dc-archive-t{font:500 clamp(2.2rem,5vw,4rem)/1 var(--display);letter-spacing:-.045em;color:var(--c-ink)}
 .dc-filters{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem}
@@ -183,8 +152,10 @@ body.dc{overflow-x:clip}
 /* Cada documento: numero grande, datos, titulo y bajada. Sin filetes entre
    filas: los separa el aire. */
 .dc-list{list-style:none}
-.dc-row-a{display:grid;grid-template-columns:clamp(5rem,9vw,8.5rem) minmax(0,1fr) 2rem;grid-template-areas:"no meta arr" "no main arr";column-gap:clamp(16px,2.4vw,32px);row-gap:.7rem;padding:clamp(28px,4vw,48px) 0;color:inherit;text-decoration:none;align-items:start}
-.dc-row-no{grid-area:no;font:500 clamp(2.4rem,4.4vw,3.6rem)/.9 var(--display)!important;letter-spacing:-.05em!important;color:var(--c-blue)}
+.dc-row-a{display:grid;grid-template-columns:clamp(4.5rem,8vw,7rem) minmax(0,1fr) 2rem;grid-template-areas:"no meta arr" "no main arr";column-gap:clamp(16px,2.4vw,32px);row-gap:.7rem;padding:clamp(28px,4vw,48px) 0;color:inherit;text-decoration:none;align-items:start}
+/* En la columna izquierda va el tema del documento, no el numero de archivo:
+   001 no le dice nada a nadie. */
+.dc-row-theme{grid-area:no;font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.45;color:var(--c-blue);padding-top:.35rem}
 .dc-row-meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center;color:var(--c-dim);font-size:.76rem}
 .dc-row-cat{color:var(--c-ink-2)}
 .dc-row-main{grid-area:main;display:flex;flex-direction:column;gap:.55rem;max-width:60ch}
@@ -197,8 +168,8 @@ a.dc-row-a:hover .dc-row-arr{color:var(--c-blue);transform:translateX(6px)}
 .dc-row--empty .dc-row-a{grid-template-areas:". main ." ". main .";padding-top:clamp(12px,2vw,24px)}
 .dc-row--empty .dc-row-t{font-weight:500;color:var(--c-ink)}
 @media (max-width:820px){
-  .dc-row-a{grid-template-columns:3.6rem minmax(0,1fr) 1.2rem;grid-template-areas:"no meta arr" "main main main";row-gap:.8rem}
-  .dc-row-no{font-size:2rem!important}
+  .dc-row-a{grid-template-columns:1fr 1.2rem;grid-template-areas:"meta arr" "main main";row-gap:.8rem}
+  .dc-row-theme{grid-area:meta;justify-self:start;padding-top:0}
   .dc-row--empty .dc-row-a{grid-template-areas:"main main main"}
 }
 .dc-colophon{margin:clamp(72px,10vw,152px) 0 0;font:500 .88rem var(--mono);letter-spacing:.08em;color:var(--c-dim)}

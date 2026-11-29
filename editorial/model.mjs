@@ -11,6 +11,7 @@
 //   status: "draft" | "published",  // los borradores solo se ven en local
 //   lang: "es" | "en",
 //   category: "research",           // clave de CATEGORIES
+//   theme: "Historia de la web",    // 2-4 palabras: es lo que se ve en la fila del archivo
 //   date: "2026-12-01",             // publicacion (AAAA-MM-DD)
 //   updated: "2026-12-10",          // opcional
 //   title: "…",
@@ -40,7 +41,7 @@ export const CATEGORIES = {
   reviews: { label: "Reseñas", en: "Reviews" },
   "case-studies": { label: "Casos", en: "Case Studies" },
   experiments: { label: "Experimentos", en: "Experiments" },
-  "speculative-design": { label: "Diseño especulativo", en: "Speculative Design" },
+  "speculative-design": { label: "Diseño", en: "Design" },
 };
 
 // Bloques del cuerpo. Cada uno es { t: "<tipo>", ...campos }.
