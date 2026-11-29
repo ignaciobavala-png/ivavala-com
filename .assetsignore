@@ -26,3 +26,4 @@ backups/**
 private/**
 chatbot.mjs
 editorial/**
+mcp/**
