@@ -1,5 +1,22 @@
 # Cambios del portafolio
 
+## 2026-11-29 — Documents sin audio: solo texto
+
+- El documento 001 se publica **sin `audio`**: se va el reproductor ("Escuchar ·
+  7 min"), las marcas de tiempo embebidas (~4 KB de `cues` en el HTML de cada
+  visita) y los 3,1 MB de MP3 que colgaban de ahí. La página pasa de ~26 KB a
+  ~22 KB de HTML y ya no ofrece audio.
+- El `<head>` de Documents solo anuncia el feed de podcast si algún documento
+  tiene audio, y `/documents/podcast.xml` devuelve 404 mientras no haya ninguno:
+  mejor 404 que un feed vacío.
+- El encabezado sin reproductor no deja el hueco de abajo (`dc-dhead--solo`): el
+  índice o la entrada arrancan enseguida.
+- En pantallas de hasta 430px los datos del documento se separan con aire en vez
+  de puntos que quedaban colgando al principio de la línea.
+- El código del reproductor, `editorial/audio.mjs` y los estilos `.dc-listen`
+  quedan intactos: se reactiva poniendo el campo `audio` en el documento. El MP3
+  sigue en R2. `documents.css?v=29`.
+
 ## 2026-11-29 — Documents responsive: el índice ya no se monta sobre el texto
 
 - **El bug grande:** el índice lateral (sticky) arrancaba a 1100px, donde la

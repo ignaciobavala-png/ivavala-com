@@ -1,13 +1,17 @@
 // IVAVALA DOCUMENTS — plantillas. Todo sale como HTML completo desde el Worker:
 // sin JS de cliente para leer (solo el beacon de analitica), sin dependencias.
+import { DOCUMENTS } from "./index.mjs";
 import { CATEGORIES, docPath, pad } from "./model.mjs";
 import { cueId } from "./narration.mjs";
 
 export const ORIGIN = "https://ivavala.com";
-const CSS = "/documents.css?v=28";
+const CSS = "/documents.css?v=29";
 const SECTION = "IVAVALA DOCUMENTS";
 const TAGLINE = "Un archivo de ideas, investigaciones, observaciones y cosas que construimos.";
 const AUTHOR = "Ignacio Vavala";
+// Hay podcast solo si algun documento tiene audio. Sin audio no se anuncia un
+// feed vacio en el <head>.
+const HAS_AUDIO = DOCUMENTS.some((d) => d.audio);
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -69,7 +73,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ""}<link rel="canonica
 <link rel="preload" href="/fonts/geist-mono-100-900-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${CSS}">
 <link rel="alternate" type="application/atom+xml" title="${SECTION}" href="${ORIGIN}/documents/feed.xml">
-<link rel="alternate" type="application/rss+xml" title="${SECTION} (podcast)" href="${ORIGIN}/documents/podcast.xml">
+${HAS_AUDIO ? `<link rel="alternate" type="application/rss+xml" title="${SECTION} (podcast)" href="${ORIGIN}/documents/podcast.xml">` : ""}
 <meta name="theme-color" content="#e4e0d9">
 <meta property="og:site_name" content="IVAVALA">
 <meta property="og:title" content="${esc(title)}">
@@ -358,7 +362,7 @@ export function renderDocument(d, all, { dev }) {
   const subject = d.independent && esc(d.independent.subject);
   const pub = d.status === "published";
 
-  const header = `<header class="dc-dhead">
+  const header = `<header class="dc-dhead${d.audio ? "" : " dc-dhead--solo"}">
 <p class="dc-meta">${metaLine(d, { minutes: true })}</p>
 <h1 class="dc-title" data-say="${cueId.title}">${esc(d.title)}</h1>
 ${d.subtitle ? `<p class="dc-thesis" data-say="${cueId.subtitle}">${esc(d.subtitle)}</p>` : ""}

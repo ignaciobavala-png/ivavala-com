@@ -52,6 +52,11 @@ independiente, no encargado ni avalado por la marca" en el documento y la marca
 
 ## Versión en audio (podcast)
 
+> **Apagado desde el 29/11/2026.** El documento 001 se publicó sin `audio`:
+> la sección quedó solo texto. El código sigue acá y se reactiva poniendo el
+> campo `audio` en el documento; mientras no haya audio, el `<head>` no anuncia
+> el feed de podcast y `/documents/podcast.xml` devuelve 404.
+
 Cada documento puede tener una versión leída, generada en local con
 [Piper](https://github.com/rhasspy/piper) (motor de voz libre) y la voz
 argentina `es_AR-daniela-high`. Sin cuentas ni costo.

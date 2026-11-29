@@ -86,6 +86,8 @@ export async function handleDocuments(request, env, url) {
 
   if (p.startsWith("/documents/audio/")) return serveAudio(request, env, p.slice("/documents/audio/".length));
   if (p === "/documents/podcast.xml") {
+    // Sin documentos con audio no hay podcast: 404 antes que un feed vacio.
+    if (!docs.some((d) => d.status === "published" && d.audio)) return new Response("Not found", { status: 404 });
     return new Response(renderPodcast(docs.filter((d) => d.status === "published" && d.audio)), {
       headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=3600" },
     });
