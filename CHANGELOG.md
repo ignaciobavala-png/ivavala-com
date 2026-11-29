@@ -1,5 +1,19 @@
 # Cambios del portafolio
 
+## 2026-11-29 — Fuera las preguntas frecuentes de las homes
+
+- Se quita la sección "Preguntas frecuentes" de `/` y `/en/`: el asistente que ya
+  está en la página responde lo mismo (precios, plazos, mantenimiento, dominio) en
+  el flujo de contacto, y siete acordeones al final alargaban la home sin agregar.
+- Con ella se va el JSON-LD `FAQPage` de las dos homes: Google exige que el contenido
+  estructurado sea visible en la página. El resto del grafo (`WebSite`, `Organization`,
+  `Person`, `ProfessionalService`) queda igual.
+- Se borra el CSS `.faq*` que quedaba sin uso y se corrigen los comentarios que la
+  mencionaban.
+- Los datos que estaban solo en esas respuestas siguen publicados en `/llms.txt`
+  (precios, plazos, mantenimiento y propiedad del código), así que los agentes que
+  leen el sitio no pierden nada.
+
 ## 2026-11-29 — Documents liviano, y el OG con la marca nueva
 
 - **Scroll.** La sección arrastraba el scroll: `body.dc::after` era una capa fija a toda la
