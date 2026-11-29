@@ -58,6 +58,7 @@ export const BLOCKS = {
   ol: "{ items: [html, …] }",
   code: "{ code, lang?, caption? }",
   note: "{ html, label? }  — anotacion en linea, con filete azul",
+  stack: "{ items: [\"html5\", { name, icon }] }  — marcas de tecnologias (editorial/icons.mjs)",
   hr: "{}",
 };
 

@@ -1,6 +1,7 @@
 // IVAVALA DOCUMENTS — plantillas. Todo sale como HTML completo desde el Worker:
 // sin JS de cliente para leer (solo el beacon de analitica), sin dependencias.
 import DOCS_CSS from "./documents.css";
+import { ICONS, ICON_NAMES } from "./icons.mjs";
 import { CATEGORIES, docPath, pad } from "./model.mjs";
 
 export const ORIGIN = "https://ivavala.com";
@@ -356,6 +357,16 @@ function renderBlocks(blocks, lang) {
           return `<figure class="dc-code">${b.lang ? `<span class="dc-code-lang">${esc(b.lang)}</span>` : ""}<pre><code${b.lang ? ` class="language-${esc(b.lang)}"` : ""}>${esc(b.code)}</code></pre>${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}</figure>`;
         case "note":
           return `<aside class="dc-note"><span class="dc-note-l">${esc(b.label || (lang === "en" ? "Note" : "Nota"))}</span>${b.html}</aside>`;
+        case "stack":
+          // Marcas de las tecnologias del tramo: suma contexto sin robar lectura.
+          return `<ul class="dc-stack">${b.items
+            .map((it) => {
+              const key = typeof it === "string" ? it : it.icon || it.name;
+              const name = typeof it === "string" ? ICON_NAMES[key] || it : it.name;
+              const path = ICONS[key];
+              return `<li>${path ? `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}"/></svg>` : ""}<span>${esc(name)}</span></li>`;
+            })
+            .join("")}</ul>`;
         case "hr":
           return `<hr class="dc-hr">`;
         default:

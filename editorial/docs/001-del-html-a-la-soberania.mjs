@@ -11,11 +11,11 @@ export default {
   date: "2026-11-29",
   title: "Del HTML a la soberanía",
   subtitle:
-    "Treinta y cinco años de web en cuatro capas: el documento, el estilo, el comportamiento y las herramientas que se montaron encima. Y por qué lo que sobrevive es lo que no depende de nadie.",
+    "Treinta y cinco años de web en cuatro capas: el documento, el estilo, la lógica y las herramientas que se montaron encima. Y por qué lo que sobrevive es lo que no depende de nadie.",
   abstract:
     "Cómo pasó la web de una página de texto en el CERN a los frameworks de hoy, y por qué construir sobre estándares abiertos le da a un sitio soberanía y una vida más larga.",
   intro:
-    "Toda página web, por más compleja que parezca, es en el fondo un documento de texto con etiquetas. Esa idea tiene treinta y cinco años y sigue intacta. Encima de ella se apilaron capas: primero el estilo, después el comportamiento, después las herramientas para fabricar todo lo anterior más rápido. Entender ese orden ayuda a decidir sobre qué conviene construir hoy.",
+    "Toda página web, por más compleja que parezca, es en el fondo un documento de texto con etiquetas. Esa idea tiene treinta y cinco años y sigue intacta. Encima de ella se apilaron capas: primero el estilo, después la lógica, después las herramientas para fabricar todo lo anterior más rápido. Entender ese orden ayuda a decidir sobre qué conviene construir hoy.",
   body: [
     { t: "h2", text: "El documento: HTML" },
     {
@@ -42,6 +42,7 @@ export default {
       html: "En 1995 el lenguaje se formalizó como HTML 2.0 en un documento público de la IETF, el <a href=\"https://www.rfc-editor.org/rfc/rfc1866\" target=\"_blank\" rel=\"noopener\">RFC 1866</a>.<sup><a href=\"#ref-3\">3</a></sup> Desde entonces nadie es dueño de HTML: es una especificación abierta que hoy mantiene el WHATWG como un <a href=\"https://html.spec.whatwg.org/\" target=\"_blank\" rel=\"noopener\">estándar vivo</a>, que se actualiza sin romper lo anterior.<sup><a href=\"#ref-4\">4</a></sup>",
     },
 
+    { t: "stack", items: ["html5"] },
     { t: "h2", text: "El estilo: CSS" },
     {
       t: "p",
@@ -53,7 +54,8 @@ export default {
     },
     { t: "pull", text: "Separar qué es una cosa de cómo se ve es la decisión de diseño más duradera de la web." },
 
-    { t: "h2", text: "El comportamiento: JavaScript" },
+    { t: "stack", items: ["css"] },
+    { t: "h2", text: "La lógica: JavaScript" },
     {
       t: "p",
       html: "En 1995 Netscape quería que las páginas pudieran reaccionar sin volver a pedirle todo al servidor. Brendan Eich escribió el primer prototipo de un lenguaje para el navegador en unos diez días. Se llamó Mocha, después LiveScript y, por razones de marketing, JavaScript. Llegó con Netscape Navigator 2.0.",
@@ -67,6 +69,7 @@ export default {
       html: "A mediados de los 2000 se popularizó una técnica que permitía actualizar partes de la página pidiendo datos en segundo plano. Jesse James Garrett le puso nombre en 2005: Ajax.<sup><a href=\"#ref-9\">9</a></sup> Gmail y Google Maps mostraron que una página podía comportarse como una aplicación. A partir de ahí la web dejó de ser solo documentos.",
     },
 
+    { t: "stack", items: ["javascript"] },
     { t: "h2", text: "Las herramientas: librerías y frameworks" },
     {
       t: "p",
@@ -83,9 +86,13 @@ export default {
     {
       t: "note",
       label: "Nota",
-      html: "No es un argumento contra los frameworks. Usamos varios, y para ciertos productos son la herramienta correcta. Es un argumento sobre qué capa elegir como cimiento.",
+      html: "No es un argumento contra los frameworks. Los uso en varios proyectos, y para ciertos productos son la herramienta correcta. Es un argumento sobre qué capa elegir como cimiento.",
     },
 
+    {
+      t: "stack",
+      items: ["jquery", "nodedotjs", { name: "AngularJS", icon: "angular" }, "react", { name: "Vue", icon: "vue" }],
+    },
     { t: "h2", text: "Lo que dura y lo que no" },
     {
       t: "p",
@@ -99,7 +106,7 @@ export default {
     { t: "h2", text: "Soberanía sobre tu sitio" },
     {
       t: "p",
-      html: "De todo esto sacamos una regla para nuestro trabajo: el cimiento de un sitio tiene que ser lo que no depende de nadie. En la práctica eso significa algunas cosas concretas.",
+      html: "De todo esto saqué una regla para mi trabajo: el cimiento de un sitio tiene que ser lo que no depende de nadie. En la práctica eso significa algunas cosas concretas.",
     },
     {
       t: "ul",
@@ -112,11 +119,11 @@ export default {
     },
     {
       t: "p",
-      html: "Soberanía no quiere decir cero terceros. Este mismo archivo se sirve desde la infraestructura de un proveedor. Quiere decir que esa dependencia es reemplazable: lo que entregamos es HTML, CSS y JavaScript estándar, y se puede alojar en cualquier otro lado el día que haga falta.",
+      html: "Soberanía no quiere decir cero terceros. Este mismo archivo se sirve desde la infraestructura de un proveedor. Quiere decir que esa dependencia es reemplazable: lo que entrego es HTML, CSS y JavaScript estándar, y se puede alojar en cualquier otro lado el día que haga falta.",
     },
     {
       t: "p",
-      html: "Por eso, cuando un proyecto lo permite, empezamos por la base: HTML que dice qué es cada cosa, CSS que la presenta y JavaScript solo donde hace falta comportamiento. Las herramientas más grandes entran cuando el producto las necesita, no por costumbre. Un sitio construido así tarda más en envejecer, porque está hecho de lo único que en treinta y cinco años no dejó de funcionar.",
+      html: "Por eso, cuando un proyecto lo permite, empiezo por la base: HTML que dice qué es cada cosa, CSS que la presenta y JavaScript solo donde hace falta lógica. Las herramientas más grandes entran cuando el producto las necesita, no por costumbre. Un sitio construido así tarda más en envejecer, porque está hecho de lo único que en treinta y cinco años no dejó de funcionar.",
     },
   ],
   references: [

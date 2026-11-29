@@ -1,5 +1,19 @@
 # Cambios del portafolio
 
+## 2026-11-29 — Doc 001: marcas de las tecnologías, primera persona y "la lógica"
+
+- **Marcas oficiales.** Bloque nuevo `{ t: "stack", items: [...] }`: al cierre de
+  cada tramo van los logos de lo que se viene hablando (HTML5; CSS3; JavaScript;
+  jQuery, Node.js, AngularJS, React y Vue). Los trazos salen de simple-icons
+  (CC0) en `editorial/icons.mjs` y viajan dentro del HTML: sin request ni CDN.
+- **Primera persona.** El artículo decía "sacamos", "usamos", "entregamos",
+  "empezamos". Es experiencia propia: pasa a "saqué", "los uso", "entrego",
+  "empiezo".
+- **"La lógica" en lugar de "el comportamiento"** en el subtítulo, la entrada,
+  el índice y el título del tramo ("La lógica: JavaScript"). Se mantiene
+  "comportarse como una aplicación" cuando describe a una página, ahí no es el
+  nombre de la capa.
+
 ## 2026-11-29 — Fuera los enlaces a info.cern.ch
 
 - `info.cern.ch` solo responde por HTTP y con el certificado inválido: el

@@ -244,6 +244,11 @@ a.dc-row-a:hover .dc-row-arr{color:var(--c-blue);transform:translateX(6px)}
   .dc-toc+h2{margin-top:2.6em}
 }
 
+.dc-stack{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.5em;padding:0;list-style:none}
+.dc-stack li{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .7rem .4rem .55rem;border:1px solid var(--c-line);border-radius:999px;background:rgb(255 255 255 / .35);font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--c-ink-2);line-height:1}
+.dc-stack svg{width:15px;height:15px;fill:var(--c-blue);flex-shrink:0}
+.dc-stack span{padding-top:1px}
+
 .dc-fig{margin-top:2.2em}
 .dc-fig img,.dc-fig video{display:block;width:100%;height:auto;border-radius:3px;background:var(--c-bg-lo)}
 .dc-fig figcaption,.dc-code figcaption{margin-top:.75rem;font:.84rem/1.55 var(--mono);color:var(--c-dim);max-width:var(--measure)}
