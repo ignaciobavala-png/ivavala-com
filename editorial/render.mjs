@@ -3,7 +3,7 @@
 import { CATEGORIES, docPath, pad } from "./model.mjs";
 
 export const ORIGIN = "https://ivavala.com";
-const CSS = "/documents.css?v=2";
+const CSS = "/documents.css?v=10";
 const SECTION = "IVAVALA DOCUMENTS";
 const TAGLINE = "Un archivo de ideas, investigaciones, observaciones y cosas que construimos.";
 const AUTHOR = "Ignacio Vavala";
