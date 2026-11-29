@@ -1,5 +1,24 @@
 # Cambios del portafolio
 
+## 2026-11-29 — IVAVALA DOCUMENTS
+
+Sección editorial nueva en `/documents/`: archivo de investigaciones, ensayos, casos y
+diseño especulativo. Todavía sin documentos publicados.
+
+- El Worker renderiza el archivo y cada documento (`/documents/NNN-slug`) desde módulos en
+  `editorial/` (fuera de los assets). Sin build, base de datos ni dependencias nuevas.
+- Modelo de documento con categorías, bloques (texto, títulos, figuras, video, embeds, citas,
+  listas, código, notas), referencias, proyectos y documentos relacionados, aviso automático
+  para estudios independientes y validación al arrancar.
+- Estilo propio en `documents.css?v=1`: hormigón cálido con grano, cobalto de la marca como
+  señal, Space Grotesk y Geist Mono del sitio, serif del sistema para el cuerpo.
+- SEO: canonical, Open Graph, JSON-LD (`CollectionPage`, `Article`/`BlogPosting`,
+  `BreadcrumbList`), feed Atom en `/documents/feed.xml`, `llms.txt`. Sitemap dinámico.
+  Mientras no haya documentos publicados, el archivo es `noindex` y no está en el sitemap.
+- Borradores solo en local (`ENV=dev`); en producción, 404. Especimen `000` como borrador
+  para revisar la plantilla.
+- Link "documents" en el dock de `/proyectos/` (desde 420px de ancho).
+
 ## 2026-11-23 (noche) — Fuera las herramientas gratis
 
 - Se probó bajar la Landing a $600.000 (USD 360) y se revirtió el mismo día: los precios quedan

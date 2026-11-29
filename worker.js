@@ -2,7 +2,9 @@ import { CAMPANA_OCTUBRE } from "./private/campana-octubre-email.mjs";
 import { CAMPANA_HOTELES } from "./private/campana-hoteles-verano.mjs";
 import { CAMPANA_PROFESIONALES } from "./private/campana-profesionales-landing.mjs";
 import { CAMPANA_HOTELES_FRIO } from "./private/campana-hoteles-frio.mjs";
+import { CAMPANA_HOSTELS_PATAGONIA } from "./private/campana-hostels-patagonia.mjs";
 import { handleChat, handleChatLead, handleChatBrief } from "./chatbot.mjs";
+import { handleDocuments, isDocumentsPath, documentsSitemap } from "./editorial/handler.mjs";
 // Redirige HTTP -> HTTPS y www -> apex, sirve robots.txt / sitemap.xml,
 // y mantiene fuera del indice cualquier hostname que no sea el canonico.
 const CANONICAL = "ivavala.com";
@@ -88,6 +90,8 @@ const LLMS = `# Ignacio Vavala
 - ${ORIGIN}/privacidad/ — politica de privacidad
 - ${ORIGIN}/proyectos/ — proyectos en produccion, filtrables por tipo
 - ${ORIGIN}/en/proyectos/ — projects (english)
+- ${ORIGIN}/documents/ — IVAVALA DOCUMENTS, archivo editorial (investigacion,
+  ensayos, casos de proyectos y diseno especulativo). Feed: ${ORIGIN}/documents/feed.xml
 `;
 
 const ROBOTS_BLOCK = `User-agent: *
@@ -889,6 +893,7 @@ const CAMPAIGNS = {
   [CAMPANA_HOTELES.id]: CAMPANA_HOTELES,
   [CAMPANA_PROFESIONALES.id]: CAMPANA_PROFESIONALES,
   [CAMPANA_HOTELES_FRIO.id]: CAMPANA_HOTELES_FRIO,
+  [CAMPANA_HOSTELS_PATAGONIA.id]: CAMPANA_HOSTELS_PATAGONIA,
 };
 const CAMPAIGN_PACE_MS = 600; // Resend acepta 2 pedidos por segundo por defecto.
 
@@ -961,16 +966,19 @@ async function bajaRoute(request, env) {
 
 // vars: datos por destinatario (hoy solo el nombre del hotel). Las campanas
 // viejas no los usan y siguen con su asunto fijo.
-async function campaignMail(env, campaign, email, vars = {}) {
+// as: en la vista previa y la prueba, la fila del roster cuyo mail se quiere
+// ver (el contenido sale de esa fila, pero se manda a `email`).
+async function campaignMail(env, campaign, email, vars = {}, as = null) {
   const u = await unsubUrl(env, email, campaign.id);
-  const { html, text } = campaign.build({ unsubUrl: u, vars });
+  const who = as || email;
+  const { html, text } = campaign.build({ unsubUrl: u, vars, email: who });
   // Sin BCC a mi casilla (se saco el 09/11/2026): con tandas diarias llenaba
   // la bandeja y cada copia gastaba cuota de Resend (100/dia en el plan free).
   // Para ver como llega un mail se usa {"test":true}.
   return {
     ...(campaign.from ? { from: campaign.from } : {}),
     to: email,
-    subject: campaign.subjectFor ? campaign.subjectFor(vars) : campaign.subject,
+    subject: campaign.subjectFor ? campaign.subjectFor(vars, who) : campaign.subject,
     html,
     text,
     replyTo: campaign.replyTo || DEST,
@@ -1002,7 +1010,7 @@ async function campaignRoute(request, env) {
     if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
     let mail;
     try {
-      mail = await campaignMail(env, campaign, url.searchParams.get("to") || DEST, { hotel: url.searchParams.get("hotel") });
+      mail = await campaignMail(env, campaign, url.searchParams.get("to") || DEST, { hotel: url.searchParams.get("hotel") }, url.searchParams.get("as"));
     } catch (err) {
       return json({ error: String(err && err.message) }, 400);
     }
@@ -1019,7 +1027,7 @@ async function campaignRoute(request, env) {
     // despues le llegue el envio real a la misma casilla.
     let mail;
     try {
-      mail = await campaignMail(env, campaign, DEST, { hotel: body.hotel });
+      mail = await campaignMail(env, campaign, DEST, { hotel: body.hotel }, body.as || null);
     } catch (err) {
       return json({ error: String(err && err.message) }, 400);
     }
@@ -1042,6 +1050,11 @@ async function campaignRoute(request, env) {
     if (campaign.requires && campaign.requires.includes("hotel") && !campaign.hotelName(vars.hotel)) {
       out.skipped.push({ email, why: "missing_hotel" });
       continue;
+    }
+    // Campanas con roster auditado: sin URL de fuente del mail, no sale.
+    if (campaign.audit) {
+      const a = campaign.audit(email);
+      if (!a.ok) { out.skipped.push({ email, why: a.why }); continue; }
     }
     if (seen.has(email)) { out.skipped.push({ email, why: "duplicate" }); continue; }
     seen.add(email);
@@ -1103,7 +1116,7 @@ async function route(request, env, ctx) {
     // para verificar deploys, pero no compiten en el indice.
     if (!isCanonical && url.hostname.endsWith(".workers.dev")) {
       if (url.pathname === "/robots.txt") return text(ROBOTS_BLOCK, "text/plain");
-      const res = await env.ASSETS.fetch(request);
+      const res = isDocumentsPath(url.pathname) ? handleDocuments(request, env, url) : await env.ASSETS.fetch(request);
       const out = new Response(res.body, res);
       out.headers.set("x-robots-tag", "noindex, nofollow");
       return out;
@@ -1163,7 +1176,10 @@ async function route(request, env, ctx) {
 
     if (url.pathname === "/robots.txt") return text(ROBOTS_OK, "text/plain");
     if (url.pathname === "/llms.txt") return text(LLMS, "text/plain");
-    if (url.pathname === "/sitemap.xml") return text(SITEMAP, "application/xml");
+    if (url.pathname === "/sitemap.xml") return text(SITEMAP.replace("</urlset>", documentsSitemap() + "</urlset>"), "application/xml");
+
+    // IVAVALA DOCUMENTS: archivo editorial renderizado desde editorial/.
+    if (isDocumentsPath(url.pathname)) return handleDocuments(request, env, url);
 
     return withAssetCache(url, await env.ASSETS.fetch(request));
   }

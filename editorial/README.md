@@ -1,0 +1,51 @@
+# IVAVALA DOCUMENTS
+
+Archivo editorial en `/documents/`. Lo renderiza el Worker desde estos módulos;
+no hay build, base de datos ni panel. Esta carpeta está en `.assetsignore`: no se
+sirve como archivo estático.
+
+| Archivo | Qué hace |
+|---|---|
+| `model.mjs` | Forma de un documento, categorías, tipos de bloque y validación |
+| `index.mjs` | Registro: acá se importa cada documento |
+| `render.mjs` | Plantillas: archivo, documento, bloques, 404 y feed Atom |
+| `handler.mjs` | Rutas, redirecciones y entradas del sitemap |
+| `docs/` | Un `.mjs` por documento |
+| `../documents.css` | Estilos (al tocarlo, subir el `?v=` en `render.mjs`) |
+
+## Publicar un documento
+
+1. Crear `docs/001-slug.mjs` copiando la forma de `docs/000-especimen.mjs` (la
+   lista completa de campos está comentada en `model.mjs`). Arrancar con
+   `status: "draft"`.
+2. Importarlo en `index.mjs` y sumarlo a la lista.
+3. `pnpm dev` y abrir `http://localhost:8787/documents/`. Los borradores se ven
+   solo en local; `?vista=publica` muestra el archivo como en producción.
+4. Pasar a `status: "published"` y `pnpm deploy`. Entra solo al archivo, al
+   sitemap, al feed y al JSON-LD. Con el primer publicado, `/documents/` deja de
+   ser `noindex` y entra al sitemap.
+
+Si algo está mal armado (categoría inexistente, figura sin `alt` o sin medidas,
+número repetido) el Worker no arranca: falla en local, no en producción.
+
+## Imágenes y video
+
+- Imágenes en `/img/documents/<NNN>/`, en WebP y con `width`/`height` reales.
+  Para varias resoluciones: `srcset` y `sizes` en el bloque.
+- Imagen para compartir: `ogImage` de 1200×630. Si falta, se usa `cover` y si no
+  hay, `/og.png`.
+- **Video: nunca en el repo.** Subirlo a R2 (o usar YouTube/Vimeo con el bloque
+  `embed`) y referenciar por URL. El bloque `video` usa `preload="none"` y un
+  `poster`, así no descarga nada hasta que se le da play.
+
+## Estudios especulativos
+
+Para trabajos sobre marcas que no son clientes: `category: "speculative-design"`
+e `independent: { subject: "Marca" }`. Eso agrega el aviso de "estudio conceptual
+independiente, no encargado ni avalado por la marca" en el documento y la marca
+"Independiente" en el archivo.
+
+## Casos de clientes
+
+`project: { name, url }` pone el link al proyecto real en el encabezado;
+`relatedProjects` los lista al final.

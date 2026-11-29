@@ -151,6 +151,8 @@ ul{padding:0}li{list-style:none}
   .nav--flat .nav-links a,.nav--flat .nav-here{padding:7px 9px;font-size:.63rem;letter-spacing:.05em}
   .nav--flat .nav-tools{margin-left:0}
 }
+/* Documents entra en el dock desde 420px; mas angosto empuja afuera el tema y EN. */
+@media (max-width:420px){.nav--flat .nav-links a[href="/documents/"]{display:none}}
 html{scroll-padding-top:92px}
 
 /* cabecera */
@@ -273,7 +275,7 @@ html{scroll-padding-top:92px}
 <nav class="nav nav--flat on" id="nav">
 <div class="nav-inner">
 <a class="nav-brand" href="/" aria-label="Ignacio Vavala &#8212; inicio"><span class="mk" aria-hidden="true">IV</span><span class="nm">Ignacio Vavala</span></a>
-<div class="nav-links" id="nav-links"><span class="nav-ind" id="nav-ind" aria-hidden="true"></span><a href="/">inicio</a><a class="nav-here-a" href="/proyectos/">proyectos</a><a href="/#contacto">contacto</a></div>
+<div class="nav-links" id="nav-links"><span class="nav-ind" id="nav-ind" aria-hidden="true"></span><a href="/">inicio</a><a class="nav-here-a" href="/proyectos/">proyectos</a><a href="/documents/">documents</a><a href="/#contacto">contacto</a></div>
 <div class="nav-tools"><button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">&#9681;</button><a href="/en/proyectos/">EN</a></div>
 <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
 </div>
