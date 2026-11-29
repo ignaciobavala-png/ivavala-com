@@ -1,5 +1,28 @@
 # Cambios del portafolio
 
+## 2026-11-29 — Carga en celular: Google diferido y documentos prefetcheados
+
+Medido en el documento 001 con perfil de celular (390px, 4G con 150 ms de
+latencia, CPU 4×): la página ya pintaba en ~0,7 s y sin long tasks, pero el
+`load` se estiraba a 3,8 s con 1,1 s de main thread **después** del primer
+pintado. Eso era Google, no la página.
+
+- **El tag de Google se carga tarde.** `dataLayer` y el stub de `gtag` se
+  definen al instante (así ningún evento se pierde: quedan en cola), y el
+  `<script src>` externo entra recién al terminar la carga + 1,2 s, al primer
+  gesto (pointer, tecla, rueda, touch) o a los 4 s, lo que pase primero. El tag
+  de Ads tardaba 1,4 s en bajar y GA 1,2 s. Aplica a las seis páginas y a
+  Documents (`editorial/render.mjs`).
+- **Speculation Rules en el archivo.** Prefetch de `/documents/*` con
+  `eagerness: moderate`: abrir un documento deja de ser un viaje completo con
+  150–400 ms de latencia. Si el navegador no soporta la API, los `<a>` siguen
+  siendo `<a>`.
+- **Índice del documento más aireado:** `.dc-toc li` pasa de `.18rem` a `.38rem`
+  de padding (y `.62rem` en pantallas anchas), con la lista un poco más separada
+  del título. `documents.css?v=32`.
+- Comprobado: a 1,2 s hay 3 eventos en cola y **cero** scripts de Google; a los
+  5,4 s ya están los dos. Sin errores en consola en las seis páginas.
+
 ## 2026-11-29 — Fuera el breadcrumb del documento
 
 - La página del documento repetía la marca tres veces en la primera pantalla:

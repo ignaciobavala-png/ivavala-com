@@ -429,14 +429,30 @@ html{scroll-padding-top:92px}
 </style>
 <link rel="stylesheet" href="/motion.css?v=63">
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18493149456"></script>
+<!-- Google tag (gtag.js): el script externo se carga diferido, la cola arranca ya -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'AW-18493149456');
   gtag('config', 'G-7QGFPLEEK1');
+  (function(){
+    var cargado = 0;
+    function cargar(){
+      if (cargado) return;
+      cargado = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18493149456';
+      document.head.appendChild(s);
+    }
+    if (document.readyState === 'complete') setTimeout(cargar, 1200);
+    else addEventListener('load', function(){ setTimeout(cargar, 1200) }, { once: true });
+    ['pointerdown','keydown','wheel','touchstart'].forEach(function (e) {
+      addEventListener(e, cargar, { once: true, passive: true });
+    });
+    setTimeout(cargar, 4000);
+  })();
 </script>
 <script>
 // Atribucion del anuncio (gclid/gbraid/wbraid + utm_*): se guarda al llegar y

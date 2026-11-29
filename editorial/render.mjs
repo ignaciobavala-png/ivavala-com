@@ -3,7 +3,7 @@
 import { CATEGORIES, docPath, pad } from "./model.mjs";
 
 export const ORIGIN = "https://ivavala.com";
-const CSS = "/documents.css?v=31";
+const CSS = "/documents.css?v=32";
 const SECTION = "IVAVALA DOCUMENTS";
 const TAGLINE = "Un archivo de ideas, investigaciones, observaciones y cosas que construimos.";
 const AUTHOR = "Ignacio Vavala";
@@ -47,8 +47,30 @@ function readingMinutes(d) {
 // ── esqueleto ───────────────────────────────────────────────────────────────
 // La analitica es la misma que en el resto del sitio (gtag + beacon propio a
 // /api/e), asi Documents entra en los mismos reportes.
-const ANALYTICS = `<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18493149456"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18493149456');gtag('config','G-7QGFPLEEK1');</script>`;
+const ANALYTICS = `<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18493149456');
+  gtag('config', 'G-7QGFPLEEK1');
+  (function(){
+    var cargado = 0;
+    function cargar(){
+      if (cargado) return;
+      cargado = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18493149456';
+      document.head.appendChild(s);
+    }
+    if (document.readyState === 'complete') setTimeout(cargar, 1200);
+    else addEventListener('load', function(){ setTimeout(cargar, 1200) }, { once: true });
+    ['pointerdown','keydown','wheel','touchstart'].forEach(function (e) {
+      addEventListener(e, cargar, { once: true, passive: true });
+    });
+    setTimeout(cargar, 4000);
+  })();
+</script>`;
 const BEACON = `<script>(function(){var b=JSON.stringify({n:'view',p:location.pathname,l:document.documentElement.lang==='en'?'en':'es',r:document.referrer});try{if(navigator.sendBeacon&&navigator.sendBeacon('/api/e',new Blob([b],{type:'application/json'})))return}catch(e){}try{fetch('/api/e',{method:'POST',body:b,headers:{'content-type':'application/json'},keepalive:true})}catch(e){}})();</script>`;
 
 function page({ lang = "es", title, description, path, ogType = "website", ogImage, robots, published, modified, jsonld = [], body, current }) {
@@ -164,6 +186,13 @@ addEventListener('pointermove',function(e){aim(e.clientX,e.clientY)},{passive:tr
 d.addEventListener('pointerleave',function(){tx=1;ty=1;if(!raf)raf=requestAnimationFrame(step)});
 })();</script>`;
 
+// Abrir un documento desde el archivo cuesta un viaje completo (latencia + HTML
+// + CSS). Con Speculation Rules el navegador lo prefetchea cuando el puntero se
+// apoya en la fila o cuando la fila lleva un rato a la vista, y el toque abre
+// instantaneo. Si el navegador no soporta la API, no pasa nada: los <a> siguen
+// siendo <a>.
+const SPECULATION = `<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/documents/*"},"eagerness":"moderate"}]}</script>`;
+
 const PURPOSES = [
   ["Investigación y opinión", "Observaciones, ensayos y lecturas sobre tecnología, software, economía, IA, cripto e infraestructura digital."],
   ["Proyectos reales", "Casos de trabajos hechos por IVAVALA: el problema, el contexto, las decisiones de diseño y de código, y lo que se aprendió."],
@@ -219,7 +248,8 @@ ${rest.length ? rest.map(row).join("\n") : filter ? `<li class="dc-row dc-row--e
 </section>
 <p class="dc-colophon">Cálido y resistente, como nuestras ideas.</p>
 </div>
-${INDEX_FX}`;
+${INDEX_FX}
+${SPECULATION}`;
 
   return page({
     title: `${SECTION} — Archivo editorial | IVAVALA`,

@@ -250,8 +250,8 @@ a.dc-row-a:hover .dc-row-arr{color:var(--c-blue);transform:translateX(6px)}
 .dc-ol li::before{content:counter(o,decimal-leading-zero);position:absolute;left:0;top:.28em;font:500 .7em var(--mono);color:var(--c-blue)}
 
 .dc-toc{margin-top:2.2rem;padding:1rem 0 1.1rem;border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line)}
-.dc-toc ol{list-style:none;margin-top:.6rem;counter-reset:t;columns:2;column-gap:2rem}
-.dc-toc li{counter-increment:t;break-inside:avoid;font:500 1.08rem/1.4 var(--display);letter-spacing:-.01em;padding:.18rem 0}
+.dc-toc ol{list-style:none;margin-top:.8rem;counter-reset:t;columns:2;column-gap:2rem}
+.dc-toc li{counter-increment:t;break-inside:avoid;font:500 1.08rem/1.4 var(--display);letter-spacing:-.01em;padding:.38rem 0}
 .dc-toc li::before{content:counter(t,decimal-leading-zero);font:.76rem var(--mono);color:var(--c-blue);margin-right:.7rem}
 .dc-toc a{color:var(--c-ink);text-decoration:none}
 .dc-toc a:hover{color:var(--c-blue-ink)}
@@ -264,8 +264,8 @@ a.dc-row-a:hover .dc-row-arr{color:var(--c-blue);transform:translateX(6px)}
    flujo, arriba del texto, como en el celular. */
 @media (min-width:1340px){
   .dc-text>.dc-toc{grid-column:1;grid-row:1 / span 400;align-self:start;position:sticky;top:36px;margin:0;padding:.3rem 2.4rem 0 0;border:0;max-width:300px}
-  .dc-toc ol{columns:1;margin-top:.9rem}
-  .dc-toc li{font-size:1.08rem;padding:.34rem 0}
+  .dc-toc ol{columns:1;margin-top:1.1rem}
+  .dc-toc li{font-size:1.08rem;padding:.62rem 0}
   .dc-toc a{color:var(--c-dim);transition:color .2s}
   .dc-toc a[aria-current]{color:var(--c-blue-ink)}
   .dc-text>.dc-wide{grid-column:2 / -1}
