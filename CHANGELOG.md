@@ -1,5 +1,15 @@
 # Cambios del portafolio
 
+## 2026-11-29 — Fuera el breadcrumb del documento
+
+- La página del documento repetía la marca tres veces en la primera pantalla:
+  barra ("IVAVALA / Documents"), miga ("IVAVALA DOCUMENTS / 001") y meta
+  ("DOCUMENTO 001 · INDUSTRIA · …"). Se borra la miga: la barra ya dice dónde
+  estás y el número aparece en la línea de datos. El `padding-top` que aportaba
+  pasa al encabezado. `documents.css?v=31`.
+- El `BreadcrumbList` del JSON-LD queda: describe la jerarquía real
+  (`/` → `/documents/` → documento) y no se muestra en la página.
+
 ## 2026-11-29 — Se borra el reproductor de audio de Documents
 
 No queda desactivado: se borra. −678 líneas.

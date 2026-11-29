@@ -3,7 +3,7 @@
 import { CATEGORIES, docPath, pad } from "./model.mjs";
 
 export const ORIGIN = "https://ivavala.com";
-const CSS = "/documents.css?v=30";
+const CSS = "/documents.css?v=31";
 const SECTION = "IVAVALA DOCUMENTS";
 const TAGLINE = "Un archivo de ideas, investigaciones, observaciones y cosas que construimos.";
 const AUTHOR = "Ignacio Vavala";
@@ -418,7 +418,6 @@ ${newer ? `<a class="dc-pager-a dc-pager-a--next" href="${docPath(newer)}" rel="
   const body = `${!pub && dev ? `<div class="dc-wrap"><p class="dc-devnote">Borrador: se ve solo en local (ENV=dev). En producción esta URL da 404.</p></div>` : ""}
 <article class="dc-doc" lang="${lang}">
 <div class="dc-wrap dc-text dc-headgrid">
-<p class="dc-crumb"><a href="/documents/">${SECTION}</a> <span aria-hidden="true">/</span> ${pad(d.number)}</p>
 ${header}
 </div>
 ${cover}
