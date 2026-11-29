@@ -446,6 +446,13 @@ html{scroll-padding-top:92px}
   .filters{gap:.15rem;padding:.25rem}
   .filter-btn{font-size:.66rem;padding:.5rem .7rem}
 }
+/* La lista completa no es la tira horizontal de la home: aca es una grilla.
+   Se anulan los saltos del carrusel (primer card ancha, segunda corrida). */
+#work-grid{display:grid;height:auto;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:clamp(30px,4vw,58px) clamp(20px,3vw,38px);align-items:start}
+#work-grid .work-card,#work-grid .work-card:first-child,#work-grid .work-card:nth-child(2),#work-grid .work-card:nth-child(4){grid-column:auto;margin-top:0}
+#work-grid .wc-shot{aspect-ratio:1.5}
+@media (max-width:760px){#work-grid{grid-template-columns:1fr;gap:34px}}
+
 </style>
 <!-- Google tag (gtag.js): el script externo se carga diferido, la cola arranca ya -->
 <script>
