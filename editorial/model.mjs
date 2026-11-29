@@ -21,7 +21,6 @@
 //   ogImage: "/img/documents/…/og.jpg",                    // opcional (1200x630)
 //   independent: { subject: "Marca X" },  // estudio especulativo no encargado
 //   project: { name, url },         // caso de estudio: el proyecto real
-//   audio: { src: "/documents/audio/NNN-slug.mp3", seconds, bytes },  // node editorial/audio.mjs NNN
 //   intro: "…html…",                // entrada, va antes del cuerpo
 //   body: [ ...bloques ],           // ver BLOCKS
 //   references: [{ title, url?, publisher?, date? }],
@@ -77,10 +76,6 @@ export function validate(docs) {
     if (!CATEGORIES[d.category]) throw new Error(`${where}: categoria desconocida "${d.category}"`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date || "")) throw new Error(`${where}: date tiene que ser AAAA-MM-DD`);
     if (!d.title || !d.abstract) throw new Error(`${where}: faltan title o abstract`);
-    if (d.audio && !(d.audio.src && d.audio.seconds > 0 && d.audio.bytes > 0)) throw new Error(`${where}: audio necesita src, seconds y bytes`);
-    if (d.audio?.cues && (!Array.isArray(d.audio.cues) || d.audio.cues.some((c) => !c.id || typeof c.start !== "number" || typeof c.end !== "number" || !Array.isArray(c.parts)))) {
-      throw new Error(`${where}: audio.cues tiene que ser [{ id, start, end, parts }]`);
-    }
     if (!["draft", "published"].includes(d.status)) throw new Error(`${where}: status tiene que ser draft o published`);
     for (const b of d.body || []) {
       if (!BLOCKS[b.t]) throw new Error(`${where}: bloque desconocido "${b.t}"`);

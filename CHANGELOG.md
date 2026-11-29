@@ -1,5 +1,26 @@
 # Cambios del portafolio
 
+## 2026-11-29 — Se borra el reproductor de audio de Documents
+
+No queda desactivado: se borra. −678 líneas.
+
+- **Página:** fuera el bloque `listen`, el `<script>` del reproductor (los ~90
+  renglones de sincronización), los atributos `data-say` de párrafos, títulos,
+  listas, citas y notas, y el modificador `dc-dhead--solo` (el encabezado ya no
+  tiene reproductor que compensar).
+- **CSS:** fuera `.dc-listen*`, `.dc-play`, `.dc-seek`, `.dc-speed`, `.dc-clock`
+  y `.dc-say-w` (~3,5 KB). `documents.css?v=30`.
+- **Worker:** fuera la ruta `/documents/podcast.xml`, `renderPodcast` y el
+  servicio de MP3 desde R2 con soporte de `Range`. El binding `DOCS_BUCKET`
+  sale de `wrangler.jsonc`: nada lo usa. El archivo sigue en el bucket.
+- **Herramientas:** se borran `editorial/audio.mjs` (sintetizaba con Piper y
+  calculaba las marcas) y `editorial/narration.mjs` (diccionario fonético de
+  Piper). `editorial/script-tts.mjs` queda autónomo: imprime el guion literal
+  para cualquier TTS y `--check` lo compara contra el documento.
+- `model.mjs` ya no documenta ni valida el campo `audio`.
+- El documento 001 pasa de 22,4 KB a **21,2 KB** de HTML y no descarga ni pide
+  nada de audio. Todo lo borrado está en el historial de git.
+
 ## 2026-11-29 — Documents sin audio: solo texto
 
 - El documento 001 se publica **sin `audio`**: se va el reproductor ("Escuchar ·

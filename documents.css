@@ -208,10 +208,7 @@ a.dc-row-a:hover .dc-row-arr{color:var(--c-blue);transform:translateX(6px)}
 .dc-crumb{margin-top:clamp(36px,6vw,64px);color:var(--c-dim)}
 .dc-crumb a{color:inherit;text-decoration:none}
 .dc-crumb a:hover{color:var(--c-blue)}
-.dc-dhead{padding:clamp(28px,5vw,56px) 0 clamp(48px,7vw,104px)}
-/* Sin reproductor el encabezado no necesita el colchon de abajo: el indice o
-   la entrada arrancan enseguida. */
-.dc-dhead--solo{padding-bottom:clamp(20px,2.5vw,36px)}
+.dc-dhead{padding:clamp(28px,5vw,56px) 0 clamp(20px,2.5vw,36px)}
 .dc-meta{color:var(--c-dim);line-height:2;display:flex;flex-wrap:wrap;align-items:baseline}
 /* La fecha es un dato: no se corta entre el mes y el año. */
 .dc-meta time,.dc-row-meta time{white-space:nowrap}
@@ -314,44 +311,10 @@ a.dc-row-a:hover .dc-row-arr{color:var(--c-blue);transform:translateX(6px)}
 .dc-ref-src{display:block;font:.84rem var(--mono);color:var(--c-dim);margin-top:.15rem}
 .dc-ref-back{margin-left:.35rem;font:.9rem var(--mono);text-decoration:none}
 .dc-text sup a{scroll-margin-top:30vh}
-/* Escuchar */
-.dc-listen{display:none}
-.dc-listen:not(.on) .dc-audio{display:block;width:100%;max-width:560px}
-.dc-listen{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.2rem;max-width:640px;margin-top:-.4rem;margin-bottom:clamp(40px,6vw,80px);padding:1rem 1.2rem;border:1px solid var(--c-line-2);border-radius:999px;background:rgb(255 255 255 / .22)}
-.dc-listen.on .dc-audio{display:none}
-.dc-listen:not(.on)>:not(.dc-audio){display:none}
-.dc-play{position:relative;width:52px;height:52px;flex-shrink:0;border:0;border-radius:50%;background:var(--c-blue);cursor:pointer;transition:transform .2s cubic-bezier(.2,.7,.3,1),background-color .2s}
-.dc-play:hover{transform:scale(1.06);background:var(--c-blue-ink)}
-.dc-play:focus-visible{outline:2px solid var(--c-blue);outline-offset:3px}
-.dc-play-i{position:absolute;left:50%;top:50%;width:0;height:0;margin:-9px 0 0 -5px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
-.dc-listen.playing .dc-play-i{width:14px;height:18px;margin:-9px 0 0 -7px;border:0;border-left:4.5px solid #fff;border-right:4.5px solid #fff}
-.dc-listen-body{flex:1 1 0;min-width:0}
-.dc-listen-t{font:600 1.08rem var(--display);letter-spacing:-.015em}
-.dc-listen-t span{font-weight:400;color:var(--c-dim)}
-.dc-seek{--p:0%;-webkit-appearance:none;appearance:none;width:100%;height:4px;margin:.6rem 0 .4rem;border-radius:4px;background:linear-gradient(90deg,var(--c-blue) var(--p),var(--c-line-2) var(--p));cursor:pointer}
-.dc-seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--c-blue);border:0}
-.dc-seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--c-blue);border:0}
-.dc-listen-meta{display:flex;flex-wrap:wrap;gap:.15rem .4rem;align-items:baseline;font:.8rem var(--mono);color:var(--c-dim)}
-.dc-clock{display:inline-flex;gap:.35rem;align-items:baseline;white-space:nowrap}
-.dc-listen-meta a{margin-left:1rem;text-decoration:none;letter-spacing:.08em;text-transform:uppercase}
-.dc-listen-meta a:first-of-type{margin-left:auto}
-.dc-speed{flex-shrink:0;min-width:3.6rem;padding:.55rem .7rem;border:1px solid var(--c-line-2);border-radius:999px;background:none;font:600 .86rem var(--mono);color:var(--c-ink);cursor:pointer}
-.dc-speed:hover{border-color:var(--c-blue);color:var(--c-blue)}
-@media (max-width:560px){.dc-listen{flex-wrap:nowrap;gap:.8rem;padding:.8rem .9rem;border-radius:22px}.dc-play{width:46px;height:46px}.dc-speed{min-width:3rem;padding:.45rem .5rem}.dc-listen-meta a{margin-left:.6rem}}
-@media (max-width:400px){.dc-listen{gap:.6rem;padding:.7rem .75rem}.dc-listen-t{font-size:1rem}.dc-speed{min-width:2.6rem;padding:.4rem .4rem;font-size:.78rem}.dc-listen-meta{margin-top:.15rem;font-size:.74rem}.dc-listen-meta a{margin-left:.45rem}
-  /* A 320px el enlace al podcast no entra: vive en el pie y en el feed. */
-  .dc-listen-meta a[href$="podcast.xml"]{display:none}}
 /* En angosto los datos del documento se separan con aire, no con puntos que
    quedan colgando al principio de la linea. */
 @media (max-width:430px){.dc-meta{gap:.05rem .7rem}.dc-meta .dc-dot{display:none}}
 
-/* Texto que sigue a la voz: la palabra que suena se pinta con el cobalto de
-   la marca. Los spans los arma el JS del reproductor; sin audio o sin marcas,
-   el texto queda intacto. */
-.dc-say-w{border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-color .16s ease,color .16s ease}
-.dc-say-w.is-on{background:var(--c-blue);color:#fff}
-.dc-text a .dc-say-w.is-on{color:#fff;text-decoration-color:transparent}
-@media (prefers-reduced-motion:reduce){.dc-say-w{transition:none}}
 .dc-rproj ul{list-style:none;margin-top:.9rem}
 .dc-rproj li{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline;padding:.4rem 0}
 .dc-rproj a{font:600 1.2rem var(--display);letter-spacing:-.015em}

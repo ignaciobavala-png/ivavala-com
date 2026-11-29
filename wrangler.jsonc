@@ -13,9 +13,6 @@
   "send_email": [
     { "name": "SEND_EMAIL", "destination_address": "ignaciobavala@gmail.com" }
   ],
-  "r2_buckets": [
-    { "binding": "DOCS_BUCKET", "bucket_name": "ivavala-documents" }
-  ],
   "d1_databases": [
     {
       "binding": "portafolio_db",

@@ -1,19 +1,18 @@
-// Guion hablado de un documento para un TTS externo (ElevenLabs), no para Piper.
+// Guion hablado de un documento, para grabar la versión leída con cualquier TTS
+// (ElevenLabs, edge-tts, el que venga). No genera audio: entrega el texto.
 //
-//   node editorial/script-tts.mjs 001                 # guion literal (recomendado)
-//   node editorial/script-tts.mjs 001 --siglas        # expande las siglas a mano
-//   node editorial/script-tts.mjs 001 --segmentos     # ids y orden, para alinear
+//   node editorial/script-tts.mjs 001                # guion literal
+//   node editorial/script-tts.mjs 001 --siglas       # expande las siglas a mano
+//   node editorial/script-tts.mjs 001 --segmentos    # cuántas oraciones por bloque
+//   node editorial/script-tts.mjs 001 --check guion.txt
 //
-// Dos diferencias con narration.mjs:
-//  1. No van las respellings que necesita Piper para los nombres en ingles
-//     (Yese Yeims, Netskeip, freimworks...). Un TTS moderno los lee bien.
-//  2. Por defecto el texto sale LITERAL: HTML dice HTML. Expandirlo a "hache te
-//     eme ele" en el texto hace que el motor lo lea como un tartamudeo ("ht
-//     emee"). Si una sigla suena mal, se corrige con el diccionario de
-//     pronunciacion del servicio, no reescribiendo el guion.
+// La regla: el texto va LITERAL, igual al de la página. Las respellings
+// fonéticas son parches de un motor concreto ("HTML" → "hache te eme ele" es de
+// Piper; ElevenLabs lo lee como "ht emee"). La pronunciación se corrige con el
+// diccionario del servicio, no reescribiendo el guion. `--check` existe porque
+// ya se entregó un guion "arreglado" sin darse cuenta.
 import { readFileSync } from "node:fs";
 import { DOCUMENTS } from "./index.mjs";
-import { clean, cueId, splitSentences } from "./narration.mjs";
 import { pad } from "./model.mjs";
 
 const SIGLAS = [
@@ -36,14 +35,38 @@ const SIGLAS = [
 
 const expandir = process.argv.includes("--siglas");
 
+// HTML del documento a texto plano: fuera llamadas a referencias, tags y
+// entidades.
+export const clean = (html) =>
+  String(html ?? "")
+    .replace(/<sup>[\s\S]*?<\/sup>/gi, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "y")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const SENTENCE = new Intl.Segmenter("es", { granularity: "sentence" });
+export function splitSentences(text) {
+  const t = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (!t) return [];
+  try {
+    return [...SENTENCE.segment(t)].map((s) => s.segment.trim()).filter(Boolean);
+  } catch {
+    return (t.match(/[^.!?]+[.!?]+(?:["”'»)]*)|[^.!?]+$/g) || [t]).map((s) => s.trim()).filter(Boolean);
+  }
+}
+
 const spoken = (text) => {
   let s = clean(text);
   if (expandir) {
     s = SIGLAS.reduce(
       (acc, [re, to]) =>
         acc.replace(re, (m, off) => {
-          // Al empezar una oración, la sigla expandida va en mayúscula: si no,
-          // el guion queda con minúscula después del punto.
           const start = off === 0 || /[.!?»]\s+$/.test(acc.slice(Math.max(0, off - 4), off));
           return start ? to[0].toUpperCase() + to.slice(1) : to;
         }),
@@ -56,30 +79,30 @@ const spoken = (text) => {
   return s && !/[.:!?]$/.test(s) ? s + "." : s;
 };
 
-// Mismo orden y mismos ids que segments() de narration.mjs: la alineacion del
-// audio depende de eso.
+// Un bloque de la página, un bloque del guion. Los títulos son su propio
+// bloque; las listas van ítem por ítem. Código, figuras, videos y embeds no se
+// leen.
 export function segments(doc) {
   const out = [];
   const add = (id, text) => {
     const t = spoken(text);
     if (t) out.push({ id, text: t });
   };
-  add(cueId.title, doc.title);
-  add(cueId.subtitle, doc.subtitle);
-  add(cueId.intro, doc.intro);
+  add("title", doc.title);
+  add("subtitle", doc.subtitle);
+  add("intro", doc.intro);
   (doc.body || []).forEach((b, i) => {
-    if (b.t === "h2" || b.t === "h3") add(cueId.block(i), b.text);
-    else if (b.t === "p") add(cueId.block(i), b.html);
-    else if (b.t === "ul" || b.t === "ol") (b.items || []).forEach((item, j) => add(cueId.item(i, j), item));
-    else if (b.t === "quote") add(cueId.block(i), `${clean(b.html)}${b.cite ? " " + clean(b.cite) : ""}`);
-    else if (b.t === "note") add(cueId.block(i), b.html);
+    if (b.t === "h2" || b.t === "h3") add(`b${i}`, b.text);
+    else if (b.t === "p") add(`b${i}`, b.html);
+    else if (b.t === "ul" || b.t === "ol") (b.items || []).forEach((item, j) => add(`b${i}-${j}`, item));
+    else if (b.t === "quote") add(`b${i}`, `${clean(b.html)}${b.cite ? " " + clean(b.cite) : ""}`);
+    else if (b.t === "note") add(`b${i}`, b.html);
   });
   return out;
 }
 
-// Bloques del guion, en orden: apertura, un bloque por segmento, cierre. Los
-// extremos no se ven en la pagina pero ocupan tiempo del MP3, y las marcas se
-// calculan sobre el archivo completo.
+// Apertura y cierre no se ven en la página, pero se leen: sin ellos el audio
+// arranca en frío y no anuncia de qué documento se trata.
 export function blocks(doc) {
   return [
     spoken(`Ivavala Documents. Documento ${doc.number}.`),
@@ -88,12 +111,13 @@ export function blocks(doc) {
   ];
 }
 
-// node editorial/script-tts.mjs 001 --check guion.txt
-// Compara un guion pegado a mano contra el literal del documento. Sirve para
-// cazar la clase de error que ya cometimos: alguien "arreglo" una sigla o una
-// palabra y el seguimiento de la voz se cae sin avisar.
+// Compara un guion pegado a mano contra el literal del documento, bloque por
+// bloque y palabra por palabra.
 function check(doc, file) {
-  const got = readFileSync(file, "utf8").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+  const got = readFileSync(file, "utf8")
+    .split(/\n\s*\n/)
+    .map((x) => x.trim())
+    .filter(Boolean);
   const want = blocks(doc);
   if (got.length !== want.length) throw new Error(`${got.length} bloques en el archivo, ${want.length} en el documento`);
   got.forEach((b, i) => {
@@ -104,7 +128,7 @@ function check(doc, file) {
       throw new Error(`bloque ${i + 1} distinto en la palabra ${at + 1}: "${c[at] ?? ""}" donde va "${a[at] ?? ""}"`);
     }
   });
-  console.log(`ok: ${got.length} bloques, texto identico al documento`);
+  console.log(`ok: ${got.length} bloques, texto idéntico al documento`);
 }
 
 if (import.meta.main) {

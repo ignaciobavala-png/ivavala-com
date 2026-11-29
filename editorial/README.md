@@ -50,42 +50,16 @@ independiente, no encargado ni avalado por la marca" en el documento y la marca
 `project: { name, url }` pone el link al proyecto real en el encabezado;
 `relatedProjects` los lista al final.
 
-## Versión en audio (podcast)
+## Versión leída (audio)
 
-> **Apagado desde el 29/11/2026.** El documento 001 se publicó sin `audio`:
-> la sección quedó solo texto. El código sigue acá y se reactiva poniendo el
-> campo `audio` en el documento; mientras no haya audio, el `<head>` no anuncia
-> el feed de podcast y `/documents/podcast.xml` devuelve 404.
+La sección es **solo texto**. El reproductor con texto sincronizado existió
+hasta el 29/11/2026: se sacó del sitio y con él se fueron `audio.mjs`, el
+diccionario fonético de Piper (`narration.mjs`), los `data-say` del HTML, los
+estilos `.dc-listen*` y el feed `/documents/podcast.xml`. Todo eso está en el
+historial de git si alguna vez se quiere volver.
 
-Cada documento puede tener una versión leída, generada en local con
-[Piper](https://github.com/rhasspy/piper) (motor de voz libre) y la voz
-argentina `es_AR-daniela-high`. Sin cuentas ni costo.
-
-Una sola vez:
-
-```sh
-uv tool install --python 3.12 piper-tts
-mkdir -p ~/.local/share/piper-voices && cd ~/.local/share/piper-voices
-for f in es_AR-daniela-high.onnx es_AR-daniela-high.onnx.json; do
-  curl -sLO "https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_AR/daniela/high/$f"
-done
-```
-
-Por documento:
-
-1. `node editorial/audio.mjs 001 --texto` muestra el guion hablado, ya partido
-   en oraciones. Si una sigla o nombre suena mal, se agrega a `SAY` en
-   `narration.mjs` (primero las correcciones de frase y después las de palabra)
-   y se vuelve a generar.
-2. `node editorial/audio.mjs 001` sintetiza cada oración, arma el MP3 en
-   `editorial/.audio/` (fuera de git) y calcula las marcas de tiempo de cada
-   bloque. Imprime la línea `audio: {…, cues: […]}` completa y el comando para
-   subirlo al bucket R2 `ivavala-documents`.
-3. Pegar esa línea en el documento. No editar `cues` a mano: lo usa el
-   reproductor para pintar la palabra que está sonando. Si el documento no
-   tiene `cues`, el audio sigue funcionando pero sin sincronización.
-4. El reproductor aparece solo, y el episodio entra a
-   `/documents/podcast.xml` cuando el documento se publica.
-
-Para escucharlo en `pnpm dev`, subirlo también al R2 local:
-`npx wrangler r2 object put ivavala-documents/audio/<archivo>.mp3 --file <mp3> --content-type audio/mpeg --local --persist-to /tmp/ivavala-wrangler-state`.
+Lo que queda es el guion: `node editorial/script-tts.mjs 001` imprime el texto
+listo para pegar en cualquier TTS (ElevenLabs, edge-tts, etc.), literal y con un
+bloque por párrafo. `--check` compara el guion que se va a pegar contra el
+documento y dice en qué palabra se desvió; `--siglas` expande las siglas a mano
+para un motor que no las lea.

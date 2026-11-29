@@ -1,17 +1,12 @@
 // IVAVALA DOCUMENTS — plantillas. Todo sale como HTML completo desde el Worker:
 // sin JS de cliente para leer (solo el beacon de analitica), sin dependencias.
-import { DOCUMENTS } from "./index.mjs";
 import { CATEGORIES, docPath, pad } from "./model.mjs";
-import { cueId } from "./narration.mjs";
 
 export const ORIGIN = "https://ivavala.com";
-const CSS = "/documents.css?v=29";
+const CSS = "/documents.css?v=30";
 const SECTION = "IVAVALA DOCUMENTS";
 const TAGLINE = "Un archivo de ideas, investigaciones, observaciones y cosas que construimos.";
 const AUTHOR = "Ignacio Vavala";
-// Hay podcast solo si algun documento tiene audio. Sin audio no se anuncia un
-// feed vacio en el <head>.
-const HAS_AUDIO = DOCUMENTS.some((d) => d.audio);
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -73,7 +68,6 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ""}<link rel="canonica
 <link rel="preload" href="/fonts/geist-mono-100-900-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${CSS}">
 <link rel="alternate" type="application/atom+xml" title="${SECTION}" href="${ORIGIN}/documents/feed.xml">
-${HAS_AUDIO ? `<link rel="alternate" type="application/rss+xml" title="${SECTION} (podcast)" href="${ORIGIN}/documents/podcast.xml">` : ""}
 <meta name="theme-color" content="#e4e0d9">
 <meta property="og:site_name" content="IVAVALA">
 <meta property="og:title" content="${esc(title)}">
@@ -289,17 +283,17 @@ function renderBlocks(blocks, lang) {
   const ids = new Set();
   const toc = [];
   const html = blocks
-    .map((b, bi) => {
+    .map((b) => {
       switch (b.t) {
         case "p":
-          return `<p data-say="${cueId.block(bi)}">${cite(b.html)}</p>`;
+          return `<p>${cite(b.html)}</p>`;
         case "h2":
         case "h3": {
           let id = b.id || slugify(b.text);
           while (ids.has(id)) id += "-2";
           ids.add(id);
           if (b.t === "h2") toc.push({ id, text: b.text });
-          return `<${b.t} id="${id}" data-say="${cueId.block(bi)}">${esc(b.text)}</${b.t}>`;
+          return `<${b.t} id="${id}">${esc(b.text)}</${b.t}>`;
         }
         case "figure":
           fig++;
@@ -328,16 +322,16 @@ function renderBlocks(blocks, lang) {
           return `<figure class="dc-fig dc-embed${b.wide ? " dc-wide" : ""}"><div class="dc-embed-box" style="aspect-ratio:${esc(b.ratio || "16/9")}"><iframe src="${src}" title="${esc(b.title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>${caption(fig, b, lang)}</figure>`;
         }
         case "quote":
-          return `<figure class="dc-quote" data-say="${cueId.block(bi)}"><blockquote${b.url ? ` cite="${esc(b.url)}"` : ""}><p>${b.html}</p></blockquote>${b.cite ? `<figcaption>${b.url ? `<a href="${esc(b.url)}"${linkAttrs(b.url)}>${esc(b.cite)}</a>` : esc(b.cite)}</figcaption>` : ""}</figure>`;
+          return `<figure class="dc-quote"><blockquote${b.url ? ` cite="${esc(b.url)}"` : ""}><p>${b.html}</p></blockquote>${b.cite ? `<figcaption>${b.url ? `<a href="${esc(b.url)}"${linkAttrs(b.url)}>${esc(b.cite)}</a>` : esc(b.cite)}</figcaption>` : ""}</figure>`;
         case "pull":
           return `<p class="dc-pull" aria-hidden="true">${esc(b.text)}</p>`;
         case "ul":
         case "ol":
-          return `<${b.t} class="dc-${b.t}">${b.items.map((i, j) => `<li data-say="${cueId.item(bi, j)}">${cite(i)}</li>`).join("")}</${b.t}>`;
+          return `<${b.t} class="dc-${b.t}">${b.items.map((i, j) => `<li>${cite(i)}</li>`).join("")}</${b.t}>`;
         case "code":
           return `<figure class="dc-code">${b.lang ? `<span class="dc-code-lang">${esc(b.lang)}</span>` : ""}<pre><code${b.lang ? ` class="language-${esc(b.lang)}"` : ""}>${esc(b.code)}</code></pre>${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}</figure>`;
         case "note":
-          return `<aside class="dc-note" data-say="${cueId.block(bi)}"><span class="dc-note-l">${esc(b.label || (lang === "en" ? "Note" : "Nota"))}</span>${b.html}</aside>`;
+          return `<aside class="dc-note"><span class="dc-note-l">${esc(b.label || (lang === "en" ? "Note" : "Nota"))}</span>${b.html}</aside>`;
         case "hr":
           return `<hr class="dc-hr">`;
         default:
@@ -362,10 +356,10 @@ export function renderDocument(d, all, { dev }) {
   const subject = d.independent && esc(d.independent.subject);
   const pub = d.status === "published";
 
-  const header = `<header class="dc-dhead${d.audio ? "" : " dc-dhead--solo"}">
+  const header = `<header class="dc-dhead">
 <p class="dc-meta">${metaLine(d, { minutes: true })}</p>
-<h1 class="dc-title" data-say="${cueId.title}">${esc(d.title)}</h1>
-${d.subtitle ? `<p class="dc-thesis" data-say="${cueId.subtitle}">${esc(d.subtitle)}</p>` : ""}
+<h1 class="dc-title">${esc(d.title)}</h1>
+${d.subtitle ? `<p class="dc-thesis">${esc(d.subtitle)}</p>` : ""}
 ${d.project ? `<p class="dc-project">${en ? "Project" : "Proyecto"}: <a href="${esc(d.project.url)}"${linkAttrs(d.project.url)}>${esc(d.project.name)} &#8599;</a></p>` : ""}
 ${
   d.independent
@@ -378,130 +372,6 @@ ${
 }
 </header>`;
 
-  // Escuchar: version en audio (Piper, voz es_AR). Sin JS queda el <audio>
-  // nativo; con JS, un reproductor propio con velocidad y controles en la
-  // pantalla bloqueada (Media Session), para escucharlo viajando.
-  const mins = d.audio ? Math.max(1, Math.round(d.audio.seconds / 60)) : 0;
-  const listen = d.audio
-    ? `<div class="dc-listen" data-title="${esc(d.title)}">
-<button class="dc-play" type="button" aria-label="${en ? "Listen" : "Escuchar el documento"}"><span class="dc-play-i" aria-hidden="true"></span></button>
-<div class="dc-listen-body">
-<p class="dc-listen-t">${en ? "Listen" : "Escuchar"} <span>· ${mins} min</span></p>
-<input class="dc-seek" type="range" min="0" max="${d.audio.seconds}" value="0" step="1" aria-label="${en ? "Position" : "Posición"}">
-<p class="dc-listen-meta"><span class="dc-clock"><span class="dc-time">0:00</span> / ${Math.floor(d.audio.seconds / 60)}:${String(d.audio.seconds % 60).padStart(2, "0")}</span><a href="/documents/podcast.xml">Podcast</a><a href="${esc(d.audio.src)}" download>MP3</a></p>
-</div>
-<button class="dc-speed" type="button" aria-label="${en ? "Speed" : "Velocidad"}">1×</button>
-<audio class="dc-audio" controls preload="none" src="${esc(d.audio.src)}"></audio>
-${d.audio.cues?.length ? `<script type="application/json" class="dc-cues">${JSON.stringify(d.audio.cues).replace(/</g, "\\u003c")}</script>` : ""}
-</div>`
-    : "";
-  const listenJs = d.audio
-    ? `<script>(function(){
-var w=document.querySelector('.dc-listen');if(!w)return;
-var a=w.querySelector('audio'),b=w.querySelector('.dc-play'),r=w.querySelector('.dc-seek'),t=w.querySelector('.dc-time'),v=w.querySelector('.dc-speed'),S=[1,1.25,1.5,.85],k=0;
-var box=w.querySelector('.dc-cues'),cues=[];
-try{cues=box?JSON.parse(box.textContent):[]}catch(e){}
-var live=[],current=-1,activeEl=null,raf=0,built=0,hold=0;
-w.classList.add('on');a.controls=false;
-// El texto se prepara recien al primer play: partir 1.500 palabras en spans
-// al cargar cuesta layout y no aporta nada a quien viene a leer. Hasta que
-// se escucha, la pagina es texto plano y el scroll no carga con eso.
-function ensure(){if(built)return;built=1;build()}
-// El seguimiento no manda sobre el scroll. Si la persona movio la rueda, el
-// dedo o el teclado, se respeta su posicion por unos segundos.
-function holdOn(){hold=performance.now()+6000}
-[['wheel',holdOn],['touchstart',holdOn],['touchmove',holdOn]].forEach(function(x){addEventListener(x[0],x[1],{passive:true})});
-addEventListener('keydown',function(e){if(/^(ArrowDown|ArrowUp|PageDown|PageUp|Home|End| |Spacebar)$/.test(e.key||''))holdOn()},{passive:true});
-function follow(el){
- if(performance.now()<hold)return;
- var r=el.getBoundingClientRect();if(r.top>0&&r.bottom<innerHeight)return;
- el.scrollIntoView({behavior:'smooth',block:'center'})
-}
-function f(x){x=Math.floor(x||0);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
-function sync(){w.classList.toggle('playing',!a.paused)}
-function clamp(n,lo,hi){return Math.max(lo,Math.min(hi,n))}
-function visible(el){var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
-function wrap(el){
-var full='',walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-if(!n.nodeValue)return NodeFilter.FILTER_REJECT;
-if(n.parentElement&&n.parentElement.closest('sup,script,style'))return NodeFilter.FILTER_REJECT;
-return NodeFilter.FILTER_ACCEPT;
-}}),nodes=[],n;
-while(n=walker.nextNode())nodes.push(n);
-nodes.forEach(function(node){
-full+=node.nodeValue;
-if(!node.nodeValue.trim())return;
-var parts=node.nodeValue.split(/(\\s+)/),frag=document.createDocumentFragment();
-parts.forEach(function(part){
-if(!part)return;
-if(/^\\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return}
-var s=document.createElement('span');s.className='dc-say-w';s.textContent=part;frag.appendChild(s);
-});
-node.parentNode.replaceChild(frag,node);
-});
-var words=[],cursor=0;
-[].forEach.call(el.querySelectorAll('.dc-say-w'),function(s){
-var at=full.indexOf(s.textContent,cursor);if(at<0)at=cursor;
-var len=s.textContent.length;
-words.push({el:s,w:Math.max(1,s.textContent.replace(/[^\\p{L}\\p{N}]/gu,'').length),start:at,end:at+len});
-cursor=at+len;
-});
-el.dcSayText=full;
-return words;
-}
-function build(){
-var byId={};
-[].forEach.call(document.querySelectorAll('[data-say]'),function(el){byId[el.getAttribute('data-say')]=el});
-cues.forEach(function(c){
-var el=byId[c.id];if(!el)return;
-var words=wrap(el);if(!words.length)return;
-var entry={cue:c,el:el,words:words,parts:null};
-if(c.parts&&c.parts.length){
-var text=el.dcSayText||el.textContent||'',sent=[];
-try{var seg=new Intl.Segmenter('es',{granularity:'sentence'});[].forEach.call(seg.segment(text),function(x){sent.push({start:x.index,end:x.index+x.segment.length})})}catch(e){}
-if(sent.length===c.parts.length){
-var ci=0;
-entry.parts=c.parts.map(function(p,si){
-var s=sent[si],list=[];
-while(ci<words.length&&words[ci].start<s.end){list.push(words[ci]);ci++}
-return {cue:p,words:list};
-});
-}
-}
-live.push(entry);
-});
-live.sort(function(x,y){return x.cue.start-y.cue.start});
-}
-function clear(){if(activeEl)activeEl.classList.remove('is-on');activeEl=null}
-function setCue(i){if(current>=0&&live[current])live[current].el.classList.remove('is-live');current=i;if(i>=0)live[i].el.classList.add('is-live')}
-function update(now){
-if(!live.length)return;
-var i=-1;
-for(var j=0;j<live.length;j++){if(now>=live[j].cue.start&&now<live[j].cue.end){i=j;break}}
-if(i<0){if(now<live[0].cue.start||now>=live[live.length-1].cue.end){clear();setCue(-1)}return}
-if(i!==current){clear();setCue(i);if(!a.paused&&!visible(live[i].el))follow(live[i].el)}
-var e=live[i],part=null;
-if(e.parts){for(var p=0;p<e.parts.length;p++){if(now>=e.parts[p].cue.start&&now<e.parts[p].cue.end){part=e.parts[p];break}}if(!part)part=e.parts[e.parts.length-1];if(part&&!part.words.length)part=null}
-var list=part?part.words:e.words,from=part?part.cue.start:e.cue.start,to=part?part.cue.end:e.cue.end;
-if(!list.length)return;
-var total=list.reduce(function(s,x){return s+x.w},0),target=clamp((now-from)/(to-from),0,.999)*total,acc=0,idx=0;
-for(var q=0;q<list.length;q++){acc+=list[q].w;if(target<acc){idx=q;break}}
-if(activeEl!==list[idx].el){clear();activeEl=list[idx].el;activeEl.classList.add('is-on')}
-}
-function tick(){raf=0;if(a.paused)return;update(a.currentTime);raf=requestAnimationFrame(tick)}
-function start(){if(!raf)raf=requestAnimationFrame(tick)}
-b.addEventListener('click',function(){if(a.paused){a.play();setTimeout(ensure,80)}else a.pause()});
-a.addEventListener('play',function(){sync();start()});
-a.addEventListener('pause',function(){sync();if(raf){cancelAnimationFrame(raf);raf=0}});
-a.addEventListener('ended',function(){sync();clear();setCue(-1)});
-a.addEventListener('timeupdate',function(){r.value=a.currentTime;t.textContent=f(a.currentTime);r.style.setProperty('--p',(a.currentTime/(a.duration||r.max)*100)+'%');if(built)update(a.currentTime)});
-a.addEventListener('seeked',function(){if(built)update(a.currentTime)});
-r.addEventListener('input',function(){ensure();a.currentTime=+r.value;update(a.currentTime)});
-v.addEventListener('click',function(){k=(k+1)%S.length;a.playbackRate=S[k];v.textContent=String(S[k]).replace('.',',')+'×'});
-if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:w.dataset.title,artist:'IVAVALA',album:'IVAVALA Documents'});
-[['play',function(){a.play()}],['pause',function(){a.pause()}],['seekbackward',function(){a.currentTime=Math.max(0,a.currentTime-15)}],['seekforward',function(){a.currentTime=a.currentTime+15}]].forEach(function(x){try{navigator.mediaSession.setActionHandler(x[0],x[1])}catch(e){}})}
-})();</script>`
-    : "";
 
   const cover = d.cover
     ? `<figure class="dc-cover">${img(d.cover, { priority: true })}${d.cover.caption ? `<figcaption>${d.cover.caption}</figcaption>` : ""}</figure>`
@@ -550,11 +420,10 @@ ${newer ? `<a class="dc-pager-a dc-pager-a--next" href="${docPath(newer)}" rel="
 <div class="dc-wrap dc-text dc-headgrid">
 <p class="dc-crumb"><a href="/documents/">${SECTION}</a> <span aria-hidden="true">/</span> ${pad(d.number)}</p>
 ${header}
-${listen}
 </div>
 ${cover}
 <div class="dc-wrap dc-text">
-${d.intro ? `<p class="dc-intro" data-say="${cueId.intro}">${d.intro}</p>` : ""}
+${d.intro ? `<p class="dc-intro">${d.intro}</p>` : ""}
 ${tocHtml}
 ${html}
 ${refs}
@@ -566,8 +435,7 @@ ${signature}
 ${relatedHtml}
 ${pager}
 </div>
-${tocJs}
-${listenJs}`;
+${tocJs}`;
 
   const url = ORIGIN + docPath(d);
   return page({
@@ -654,45 +522,3 @@ ${docs
 `;
 }
 
-// ── podcast (/documents/podcast.xml) ────────────────────────────────────────
-// RSS 2.0 con las etiquetas de Apple Podcasts. Cada documento publicado con
-// audio es un episodio. Falta la portada cuadrada (itunes:image, 1400-3000 px)
-// para poder dar de alta el podcast en el directorio de Apple.
-export function renderPodcast(docs) {
-  const x = (v) => esc(v);
-  const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const rfc822 = (iso) => {
-    const dt = new Date(iso + "T12:00:00Z");
-    return `${DAYS[dt.getUTCDay()]}, ${String(dt.getUTCDate()).padStart(2, "0")} ${MON[dt.getUTCMonth()]} ${dt.getUTCFullYear()} 12:00:00 +0000`;
-  };
-  return `<?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
-<channel>
-<title>${SECTION}</title>
-<link>${ORIGIN}/documents/</link>
-<atom:link href="${ORIGIN}/documents/podcast.xml" rel="self" type="application/rss+xml"/>
-<language>es</language>
-<description>${x(TAGLINE)} Versión en audio de los documentos de IVAVALA.</description>
-<itunes:author>IVAVALA</itunes:author>
-<itunes:category text="Technology"/>
-<itunes:explicit>false</itunes:explicit>
-<itunes:type>episodic</itunes:type>
-${docs
-  .map(
-    (d) => `<item>
-<title>${x(`${pad(d.number)} — ${d.title}`)}</title>
-<link>${ORIGIN}${docPath(d)}</link>
-<guid isPermaLink="false">ivavala-documents-${pad(d.number)}</guid>
-<pubDate>${rfc822(d.date)}</pubDate>
-<description>${x(d.abstract)}</description>
-<enclosure url="${ORIGIN}${x(d.audio.src)}" length="${d.audio.bytes}" type="audio/mpeg"/>
-<itunes:duration>${d.audio.seconds}</itunes:duration>
-<itunes:episode>${d.number}</itunes:episode>
-</item>`,
-  )
-  .join("\n")}
-</channel>
-</rss>
-`;
-}
