@@ -363,8 +363,8 @@ function renderBlocks(blocks, lang) {
             .map((it) => {
               const key = typeof it === "string" ? it : it.icon || it.name;
               const name = typeof it === "string" ? ICON_NAMES[key] || it : it.name;
-              const path = ICONS[key];
-              return `<li>${path ? `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}"/></svg>` : ""}<span>${esc(name)}</span></li>`;
+              const icon = ICONS[key];
+              return `<li>${icon ? `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="fill:${icon.color}"><path d="${icon.path}"/></svg>` : ""}<span>${esc(name)}</span></li>`;
             })
             .join("")}</ul>`;
         case "hr":

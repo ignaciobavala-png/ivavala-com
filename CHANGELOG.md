@@ -1,5 +1,14 @@
 # Cambios del portafolio
 
+## 2026-11-29 — Marcas con su color oficial y un poco más grandes
+
+- Los logos del bloque `stack` pasan del cobalto a **su color de marca** (HTML5
+  naranja, CSS azul, JavaScript amarillo, jQuery azul oscuro, Node verde,
+  AngularJS rojo, React celeste, Vue verde): el cobalto es la señal del sitio y
+  no tiene que teñir logos ajenos. El color viaja en `editorial/icons.mjs` junto
+  al trazo.
+- De 15 a **19 px**, y la píldora un poco más alta para que respiren.
+
 ## 2026-11-29 — Portada propia para compartir el doc 001
 
 - `ogImage` del documento 001: la lámina de las cuatro capas (HTML, CSS,
