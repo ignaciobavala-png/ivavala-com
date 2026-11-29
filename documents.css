@@ -54,8 +54,12 @@ body.dc{
   background-size:320px 320px,640px 640px,100% 100%;
   background-attachment:scroll,scroll,fixed;
 }
-/* grano fino: la misma tecnica que el resto del sitio, un poco mas presente */
-body.dc::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px 160px}
+/* Grano fino: estaba en una capa fija con mix-blend-mode:multiply. El blend
+   sobre toda la ventana obliga a recomponer el documento en cada frame de
+   scroll, y el costo crece con el area (A/B en 1440x900, CPU x4: 14 frames
+   lentos por pasada antes, 3 ahora). El grano del hormigon ya esta en la capa
+   "poros" del fondo, que viaja con el contenido y no cuesta nada: no hace
+   falta una capa sobre el texto. */
 ::selection{background:var(--c-blue);color:#fff}
 
 

@@ -1,5 +1,25 @@
 # Cambios del portafolio
 
+## 2026-11-29 — Documents liviano, y el OG con la marca nueva
+
+- **Scroll.** La sección arrastraba el scroll: `body.dc::after` era una capa fija a toda la
+  ventana con `mix-blend-mode:multiply` para el grano fino. El blend obliga a recomponer el
+  documento entero en cada frame, y el costo crece con el área de la ventana. A/B sobre
+  producción con CPU x4: en 1440×900, 14 frames por encima de 33 ms por pasada de scroll
+  con el estado anterior, 3 ahora; en 390×844, 4 y 1. Se retira la capa y el grano queda en
+  la propia textura del fondo ("poros"), que viaja con el contenido y no cuesta nada.
+  `documents.css?v=27`.
+- **Carga.** El reproductor partía el texto en spans al cargar: 1.162 spans y 71–82 ms de
+  layout con CPU x4 en el celular, aunque nadie fuera a escuchar el audio. Ahora el documento
+  llega con 250 nodos en el DOM (antes 1.409) y el texto se prepara recién con el primer
+  play o al mover el seek, vía `ensure()`.
+- **Seguimiento de la voz.** Deja de mandar sobre el scroll: `scrollIntoView` solo corre si
+  la persona no tocó rueda, dedo ni teclado en los últimos 6 s, y solo cuando el bloque
+  activo no está en pantalla. Los listeners de intención son `passive`.
+- **OG nuevo.** `og.png` pasa a la paleta actual: navy `#0a1622`, teal `#3ddbd9`, coral
+  `#ff9d8a`, Space Grotesk y la foto actual. Se versiona a `/og.png?v=2` en las seis páginas
+  y en `editorial/render.mjs` para que las redes no sigan sirviendo la imagen vieja cacheada.
+
 ## 2026-11-29 — IVAVALA DOCUMENTS
 
 Sección editorial nueva en `/documents/`: archivo de investigaciones, ensayos, casos y

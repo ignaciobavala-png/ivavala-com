@@ -4,7 +4,7 @@ import { CATEGORIES, docPath, pad } from "./model.mjs";
 import { cueId } from "./narration.mjs";
 
 export const ORIGIN = "https://ivavala.com";
-const CSS = "/documents.css?v=26";
+const CSS = "/documents.css?v=27";
 const SECTION = "IVAVALA DOCUMENTS";
 const TAGLINE = "Un archivo de ideas, investigaciones, observaciones y cosas que construimos.";
 const AUTHOR = "Ignacio Vavala";
@@ -54,7 +54,7 @@ const BEACON = `<script>(function(){var b=JSON.stringify({n:'view',p:location.pa
 
 function page({ lang = "es", title, description, path, ogType = "website", ogImage, robots, published, modified, jsonld = [], body, current }) {
   const url = ORIGIN + path;
-  const img = abs(ogImage || "/og.png");
+  const img = abs(ogImage || "/og.png?v=2");
   // Sin analitica solo en borradores (nofollow): un noindex publico se mide igual.
   const track = !/nofollow/.test(robots || "");
   return `<!doctype html>
@@ -397,8 +397,22 @@ var w=document.querySelector('.dc-listen');if(!w)return;
 var a=w.querySelector('audio'),b=w.querySelector('.dc-play'),r=w.querySelector('.dc-seek'),t=w.querySelector('.dc-time'),v=w.querySelector('.dc-speed'),S=[1,1.25,1.5,.85],k=0;
 var box=w.querySelector('.dc-cues'),cues=[];
 try{cues=box?JSON.parse(box.textContent):[]}catch(e){}
-var live=[],current=-1,activeEl=null,raf=0;
+var live=[],current=-1,activeEl=null,raf=0,built=0,hold=0;
 w.classList.add('on');a.controls=false;
+// El texto se prepara recien al primer play: partir 1.500 palabras en spans
+// al cargar cuesta layout y no aporta nada a quien viene a leer. Hasta que
+// se escucha, la pagina es texto plano y el scroll no carga con eso.
+function ensure(){if(built)return;built=1;build()}
+// El seguimiento no manda sobre el scroll. Si la persona movio la rueda, el
+// dedo o el teclado, se respeta su posicion por unos segundos.
+function holdOn(){hold=performance.now()+6000}
+[['wheel',holdOn],['touchstart',holdOn],['touchmove',holdOn]].forEach(function(x){addEventListener(x[0],x[1],{passive:true})});
+addEventListener('keydown',function(e){if(/^(ArrowDown|ArrowUp|PageDown|PageUp|Home|End| |Spacebar)$/.test(e.key||''))holdOn()},{passive:true});
+function follow(el){
+ if(performance.now()<hold)return;
+ var r=el.getBoundingClientRect();if(r.top>0&&r.bottom<innerHeight)return;
+ el.scrollIntoView({behavior:'smooth',block:'center'})
+}
 function f(x){x=Math.floor(x||0);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
 function sync(){w.classList.toggle('playing',!a.paused)}
 function clamp(n,lo,hi){return Math.max(lo,Math.min(hi,n))}
@@ -461,7 +475,7 @@ if(!live.length)return;
 var i=-1;
 for(var j=0;j<live.length;j++){if(now>=live[j].cue.start&&now<live[j].cue.end){i=j;break}}
 if(i<0){if(now<live[0].cue.start||now>=live[live.length-1].cue.end){clear();setCue(-1)}return}
-if(i!==current){clear();setCue(i);if(!a.paused&&!visible(live[i].el))live[i].el.scrollIntoView({behavior:'smooth',block:'center'})}
+if(i!==current){clear();setCue(i);if(!a.paused&&!visible(live[i].el))follow(live[i].el)}
 var e=live[i],part=null;
 if(e.parts){for(var p=0;p<e.parts.length;p++){if(now>=e.parts[p].cue.start&&now<e.parts[p].cue.end){part=e.parts[p];break}}if(!part)part=e.parts[e.parts.length-1];if(part&&!part.words.length)part=null}
 var list=part?part.words:e.words,from=part?part.cue.start:e.cue.start,to=part?part.cue.end:e.cue.end;
@@ -472,17 +486,16 @@ if(activeEl!==list[idx].el){clear();activeEl=list[idx].el;activeEl.classList.add
 }
 function tick(){raf=0;if(a.paused)return;update(a.currentTime);raf=requestAnimationFrame(tick)}
 function start(){if(!raf)raf=requestAnimationFrame(tick)}
-b.addEventListener('click',function(){a.paused?a.play():a.pause()});
+b.addEventListener('click',function(){if(a.paused){a.play();setTimeout(ensure,80)}else a.pause()});
 a.addEventListener('play',function(){sync();start()});
 a.addEventListener('pause',function(){sync();if(raf){cancelAnimationFrame(raf);raf=0}});
 a.addEventListener('ended',function(){sync();clear();setCue(-1)});
-a.addEventListener('timeupdate',function(){r.value=a.currentTime;t.textContent=f(a.currentTime);r.style.setProperty('--p',(a.currentTime/(a.duration||r.max)*100)+'%');update(a.currentTime)});
-a.addEventListener('seeked',function(){update(a.currentTime)});
-r.addEventListener('input',function(){a.currentTime=+r.value;update(a.currentTime)});
+a.addEventListener('timeupdate',function(){r.value=a.currentTime;t.textContent=f(a.currentTime);r.style.setProperty('--p',(a.currentTime/(a.duration||r.max)*100)+'%');if(built)update(a.currentTime)});
+a.addEventListener('seeked',function(){if(built)update(a.currentTime)});
+r.addEventListener('input',function(){ensure();a.currentTime=+r.value;update(a.currentTime)});
 v.addEventListener('click',function(){k=(k+1)%S.length;a.playbackRate=S[k];v.textContent=String(S[k]).replace('.',',')+'×'});
 if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:w.dataset.title,artist:'IVAVALA',album:'IVAVALA Documents'});
 [['play',function(){a.play()}],['pause',function(){a.pause()}],['seekbackward',function(){a.currentTime=Math.max(0,a.currentTime-15)}],['seekforward',function(){a.currentTime=a.currentTime+15}]].forEach(function(x){try{navigator.mediaSession.setActionHandler(x[0],x[1])}catch(e){}})}
-build();
 })();</script>`
     : "";
 
@@ -576,7 +589,7 @@ ${listenJs}`;
         url,
         mainEntityOfPage: url,
         articleSection: CATEGORIES[d.category].en,
-        image: abs(d.ogImage || d.cover?.src || "/og.png"),
+        image: abs(d.ogImage || d.cover?.src || "/og.png?v=2"),
         author: { "@type": "Person", name: AUTHOR, url: ORIGIN + "/" },
         publisher: { "@type": "Organization", name: "IVAVALA", url: ORIGIN + "/", logo: ORIGIN + "/apple-touch-icon.png" },
         isPartOf: { "@type": "CollectionPage", name: SECTION, url: `${ORIGIN}/documents/` },
