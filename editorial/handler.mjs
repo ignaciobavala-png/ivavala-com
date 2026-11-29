@@ -2,16 +2,20 @@
 //   /documents           -> 301 /documents/
 //   /documents/          archivo (?tipo=<categoria> filtra)
 //   /documents/feed.xml  feed Atom
+//   /documents/podcast.xml  feed de podcast (documentos con audio)
+//   /documents/audio/NNN-slug.mp3  audio desde R2 (DOCS_BUCKET)
 //   /documents/NNN-slug  documento; NNN con otro slug o con / final -> 301 a la canonica
 // Los borradores existen solo con ENV=dev; en produccion son 404.
 import { CATEGORIES, docPath, pad } from "./model.mjs";
 import { DOCUMENTS } from "./index.mjs";
-import { ORIGIN, renderDocument, renderFeed, renderIndex, renderNotFound } from "./render.mjs";
+import { ORIGIN, renderDocument, renderFeed, renderIndex, renderNotFound, renderPodcast } from "./render.mjs";
 
+// En local no se cachea nada: cada refresco tiene que mostrar lo ultimo.
+let DEV = false;
 const html = (body, status = 200, extra = {}) =>
   new Response(body, {
     status,
-    headers: { "content-type": "text/html; charset=utf-8", "cache-control": status === 200 ? "public, max-age=300" : "no-store", ...extra },
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": status === 200 && !DEV ? "public, max-age=300" : "no-store", ...extra },
   });
 // Location relativa al pedido: en local no tiene que saltar a produccion.
 const redirect = (url, path) => new Response(null, { status: 301, headers: { location: new URL(path, url).toString() } });
@@ -33,11 +37,35 @@ export function documentsSitemap() {
   );
 }
 
-export function handleDocuments(request, env, url) {
+// Audio de los documentos, desde R2. Con soporte de Range: sin eso no se puede
+// adelantar en el reproductor y Safari en iPhone directamente no lo reproduce.
+async function serveAudio(request, env, name) {
+  if (!/^[0-9]{3}-[a-z0-9-]+\.mp3$/.test(name) || !env.DOCS_BUCKET) return new Response("Not found", { status: 404 });
+  const ranged = request.headers.has("range");
+  const obj = await env.DOCS_BUCKET.get("audio/" + name, ranged ? { range: request.headers } : {});
+  if (!obj) return new Response("Not found", { status: 404 });
+  const h = new Headers({ "content-type": "audio/mpeg", "accept-ranges": "bytes", "cache-control": "public, max-age=86400", etag: obj.httpEtag });
+  let status = 200;
+  if (ranged && obj.range) {
+    const r = obj.range;
+    const suffix = r.suffix !== undefined;
+    const start = suffix ? obj.size - r.suffix : r.offset || 0;
+    const end = suffix ? obj.size - 1 : r.length !== undefined ? start + r.length - 1 : obj.size - 1;
+    h.set("content-range", `bytes ${start}-${end}/${obj.size}`);
+    h.set("content-length", String(end - start + 1));
+    status = 206;
+  } else {
+    h.set("content-length", String(obj.size));
+  }
+  return new Response(request.method === "HEAD" ? null : obj.body, { status, headers: h });
+}
+
+export async function handleDocuments(request, env, url) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method Not Allowed", { status: 405, headers: { allow: "GET, HEAD" } });
   }
   const dev = env.ENV === "dev";
+  DEV = dev;
   // En local, ?vista=publica muestra el archivo como en produccion (sin borradores).
   const showDrafts = dev && url.searchParams.get("vista") !== "publica";
   const docs = DOCUMENTS.filter((d) => d.status === "published" || showDrafts);
@@ -53,6 +81,13 @@ export function handleDocuments(request, env, url) {
   if (p === "/documents/feed.xml") {
     return new Response(renderFeed(docs.filter((d) => d.status === "published")), {
       headers: { "content-type": "application/atom+xml; charset=utf-8", "cache-control": "public, max-age=3600" },
+    });
+  }
+
+  if (p.startsWith("/documents/audio/")) return serveAudio(request, env, p.slice("/documents/audio/".length));
+  if (p === "/documents/podcast.xml") {
+    return new Response(renderPodcast(docs.filter((d) => d.status === "published" && d.audio)), {
+      headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=3600" },
     });
   }
 

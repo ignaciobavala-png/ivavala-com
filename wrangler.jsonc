@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portafolio",
+  "account_id": "0b9fa37fb6f4e91c4c1bf33b77ae1d13",
   "main": "worker.js",
   "compatibility_date": "2026-08-01",
   "workers_dev": true,
@@ -11,6 +12,9 @@
   },
   "send_email": [
     { "name": "SEND_EMAIL", "destination_address": "ignaciobavala@gmail.com" }
+  ],
+  "r2_buckets": [
+    { "binding": "DOCS_BUCKET", "bucket_name": "ivavala-documents" }
   ],
   "d1_databases": [
     {

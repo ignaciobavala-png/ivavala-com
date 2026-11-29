@@ -1116,7 +1116,7 @@ async function route(request, env, ctx) {
     // para verificar deploys, pero no compiten en el indice.
     if (!isCanonical && url.hostname.endsWith(".workers.dev")) {
       if (url.pathname === "/robots.txt") return text(ROBOTS_BLOCK, "text/plain");
-      const res = isDocumentsPath(url.pathname) ? handleDocuments(request, env, url) : await env.ASSETS.fetch(request);
+      const res = isDocumentsPath(url.pathname) ? await handleDocuments(request, env, url) : await env.ASSETS.fetch(request);
       const out = new Response(res.body, res);
       out.headers.set("x-robots-tag", "noindex, nofollow");
       return out;

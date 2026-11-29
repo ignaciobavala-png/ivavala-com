@@ -17,7 +17,13 @@ diseño especulativo. Todavía sin documentos publicados.
   Mientras no haya documentos publicados, el archivo es `noindex` y no está en el sitemap.
 - Borradores solo en local (`ENV=dev`); en producción, 404. Especimen `000` como borrador
   para revisar la plantilla.
-- Link "documents" en el dock de `/proyectos/` (desde 420px de ancho).
+- Link "documents" en el dock de `/proyectos/` (desde 420px de ancho) y ahora también en
+  los docks de las homes ES/EN y en el menú mobile.
+- Reproductor con texto sincronizado: `audio.mjs` sintetiza el guion oración por oración,
+  guarda `cues` (inicio/fin de cada bloque y de cada oración) y el documento pinta la palabra
+  que está sonando. Si faltan `cues`, el audio sigue funcionando sin resaltado.
+- Diccionario fonético movido a `editorial/narration.mjs`: siglas, nombres propios y frases
+  que Piper leía mal. El documento 001 se regeneró (6:31) con esas correcciones.
 
 ## 2026-11-23 (noche) — Fuera las herramientas gratis
 
