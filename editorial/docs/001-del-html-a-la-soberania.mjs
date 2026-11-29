@@ -20,7 +20,7 @@ export default {
     { t: "h2", text: "El documento: HTML" },
     {
       t: "p",
-      html: "En 1989 Tim Berners-Lee, que trabajaba en el CERN, propuso un sistema para compartir documentos entre computadoras conectadas. En 1991 ese sistema ya estaba en línea: un servidor, un navegador y un lenguaje para marcar texto, el <em>HyperText Markup Language</em>.<sup><a href=\"#ref-1\">1</a></sup> <a href=\"http://info.cern.ch/hypertext/WWW/TheProject.html\" target=\"_blank\" rel=\"noopener\">La primera página</a> explicaba el propio proyecto. El CERN la volvió a publicar en 2013 en su dirección original, y todavía se abre en cualquier navegador actual.<sup><a href=\"#ref-2\">2</a></sup>",
+      html: "En 1989 Tim Berners-Lee, que trabajaba en el CERN, propuso un sistema para compartir documentos entre computadoras conectadas. En 1991 ese sistema ya estaba en línea: un servidor, un navegador y un lenguaje para marcar texto, el <em>HyperText Markup Language</em>.<sup><a href=\"#ref-1\">1</a></sup> La primera página explicaba el propio proyecto. El CERN la volvió a publicar en 2013 en su dirección original, y todavía se abre en cualquier navegador actual.<sup><a href=\"#ref-2\">2</a></sup>",
     },
     {
       t: "p",
@@ -120,8 +120,8 @@ export default {
     },
   ],
   references: [
-    { title: "info.cern.ch — the website of the world's first-ever web server", url: "http://info.cern.ch/", publisher: "CERN" },
-    { title: "The World Wide Web project (primera página web, restaurada)", url: "http://info.cern.ch/hypertext/WWW/TheProject.html", publisher: "CERN" },
+    { title: "info.cern.ch — the website of the world's first-ever web server", publisher: "CERN" },
+    { title: "The World Wide Web project (primera página web, restaurada)", publisher: "CERN" },
     { title: "RFC 1866: Hypertext Markup Language — 2.0", url: "https://www.rfc-editor.org/rfc/rfc1866", publisher: "IETF", date: "1995" },
     { title: "HTML Living Standard", url: "https://html.spec.whatwg.org/", publisher: "WHATWG" },
     { title: "Cascading HTML style sheets — a proposal", url: "https://www.w3.org/People/howcome/p/cascade.html", publisher: "Håkon Wium Lie", date: "1994" },

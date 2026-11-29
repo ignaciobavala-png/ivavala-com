@@ -1,5 +1,13 @@
 # Cambios del portafolio
 
+## 2026-11-29 — Fuera los enlaces a info.cern.ch
+
+- `info.cern.ch` solo responde por HTTP y con el certificado inválido: el
+  navegador lo marca como no seguro. Se quita el hipervínculo de "La primera
+  página" en el texto del 001 y las dos referencias a ese dominio quedan como
+  fuente impresa (título y editorial, sin URL). La frase sigue igual.
+- Los marcadores de cita y la numeración de referencias no cambian.
+
 ## 2026-11-29 — Documents: la temática en lugar del número
 
 - Se borra la sección "Qué se publica" (Investigación y opinión / Proyectos
