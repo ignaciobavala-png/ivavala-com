@@ -168,9 +168,13 @@ a.dc-row-a:hover .dc-row-arr{color:var(--c-blue);transform:translateX(6px)}
 .dc-row--empty .dc-row-a{grid-template-areas:". main ." ". main .";padding-top:clamp(12px,2vw,24px)}
 .dc-row--empty .dc-row-t{font-weight:500;color:var(--c-ink)}
 @media (max-width:820px){
-  .dc-row-a{grid-template-columns:1fr 1.2rem;grid-template-areas:"meta arr" "main main";row-gap:.8rem}
-  .dc-row-theme{grid-area:meta;justify-self:start;padding-top:0}
-  .dc-row--empty .dc-row-a{grid-template-areas:"main main main"}
+  /* Tema y datos en dos renglones, no en la misma celda: si comparten area se
+     dibujan uno encima del otro (frases "colapsadas" en el telefono). */
+  .dc-row-a{grid-template-columns:minmax(0,1fr) 1.2rem;grid-template-areas:"theme arr" "meta arr" "main main";row-gap:.35rem}
+  .dc-row-theme{grid-area:theme;justify-self:start;padding-top:0}
+  .dc-row-meta{grid-area:meta;margin-top:.15rem}
+  .dc-row-main{grid-area:main;margin-top:.55rem}
+  .dc-row--empty .dc-row-a{grid-template-areas:"main main"}
 }
 .dc-colophon{margin:clamp(72px,10vw,152px) 0 0;font:500 .88rem var(--mono);letter-spacing:.08em;color:var(--c-dim)}
 .dc-colophon::before{content:"";display:inline-block;width:28px;height:2px;margin-right:.8rem;vertical-align:middle;background:var(--c-blue)}

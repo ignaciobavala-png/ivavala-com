@@ -1,5 +1,14 @@
 # Cambios del portafolio
 
+## 2026-11-29 — Portada propia para compartir el doc 001
+
+- `ogImage` del documento 001: la lámina de las cuatro capas (HTML, CSS,
+  JavaScript, frameworks) sobre el hormigón, recortada a 1200×630 y comprimida a
+  149 KB (`img/documents/001-og.jpg`). Antes el artículo se compartía con el
+  `og.png` genérico del sitio.
+- El resto del sitio sigue con `/og.png?v=2`; el campo `ogImage` es por documento,
+  así que cada uno puede tener su portada.
+
 ## 2026-11-29 — Doc 001: marcas de las tecnologías, primera persona y "la lógica"
 
 - **Marcas oficiales.** Bloque nuevo `{ t: "stack", items: [...] }`: al cierre de

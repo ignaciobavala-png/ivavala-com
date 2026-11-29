@@ -8,6 +8,7 @@ export default {
   lang: "es",
   category: "industry",
   theme: "Historia de la web",
+  ogImage: "/img/documents/001-og.jpg",
   date: "2026-11-29",
   title: "Del HTML a la soberanía",
   subtitle:
