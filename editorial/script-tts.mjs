@@ -1,12 +1,16 @@
 // Guion hablado de un documento para un TTS externo (ElevenLabs), no para Piper.
 //
-//   node editorial/script-tts.mjs 001                 # imprime el guion completo
+//   node editorial/script-tts.mjs 001                 # guion literal (recomendado)
+//   node editorial/script-tts.mjs 001 --siglas        # expande las siglas a mano
 //   node editorial/script-tts.mjs 001 --segmentos     # ids y orden, para alinear
 //
-// Diferencias con narration.mjs: aca NO van las respellings que necesita Piper
-// para los nombres en ingles (Yese Yeims, Netskeip, freimworks...). Un TTS
-// moderno lee esos nombres bien y las respellings solo ensucian el texto. Lo que
-// se mantiene es lo que ningun TTS en espanol resuelve solo: las siglas.
+// Dos diferencias con narration.mjs:
+//  1. No van las respellings que necesita Piper para los nombres en ingles
+//     (Yese Yeims, Netskeip, freimworks...). Un TTS moderno los lee bien.
+//  2. Por defecto el texto sale LITERAL: HTML dice HTML. Expandirlo a "hache te
+//     eme ele" en el texto hace que el motor lo lea como un tartamudeo ("ht
+//     emee"). Si una sigla suena mal, se corrige con el diccionario de
+//     pronunciacion del servicio, no reescribiendo el guion.
 import { DOCUMENTS } from "./index.mjs";
 import { clean, cueId, splitSentences } from "./narration.mjs";
 import { pad } from "./model.mjs";
@@ -29,17 +33,25 @@ const SIGLAS = [
   [/\bIVAVALA\b/g, "Ivávala"],
 ];
 
+const expandir = process.argv.includes("--siglas");
+
 const spoken = (text) => {
-  const s = SIGLAS.reduce(
-    (acc, [re, to]) =>
-      acc.replace(re, (m, off) => {
-        // Al empezar una oración, la sigla expandida va en mayúscula: si no,
-        // el guion queda con minúscula después del punto.
-        const start = off === 0 || /[.!?»]\s+$/.test(acc.slice(Math.max(0, off - 4), off));
-        return start ? to[0].toUpperCase() + to.slice(1) : to;
-      }),
-    clean(text),
-  );
+  let s = clean(text);
+  if (expandir) {
+    s = SIGLAS.reduce(
+      (acc, [re, to]) =>
+        acc.replace(re, (m, off) => {
+          // Al empezar una oración, la sigla expandida va en mayúscula: si no,
+          // el guion queda con minúscula después del punto.
+          const start = off === 0 || /[.!?»]\s+$/.test(acc.slice(Math.max(0, off - 4), off));
+          return start ? to[0].toUpperCase() + to.slice(1) : to;
+        }),
+      s,
+    );
+  } else {
+    // Solo la marca: "IVAVALA" en mayúsculas se lee letra por letra.
+    s = s.replace(/\bIVAVALA\b/g, "Ivávala");
+  }
   return s && !/[.:!?]$/.test(s) ? s + "." : s;
 };
 
