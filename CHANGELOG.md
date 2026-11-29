@@ -1,5 +1,22 @@
 # Cambios del portafolio
 
+## 2026-11-29 — Documents responsive: el índice ya no se monta sobre el texto
+
+- **El bug grande:** el índice lateral (sticky) arrancaba a 1100px, donde la
+  columna de al lado mide ~155px y el texto del índice no entra: se dibujaba
+  encima del cuerpo del documento. Ahora entra recién a 1340px, cuando el carril
+  tiene ancho real; entre 1100 y 1340 el índice queda en el flujo, arriba del
+  texto, como en el celular.
+- **Fecha y número de documento:** `time` y `.dc-no` con `white-space:nowrap`
+  (la fecha se cortaba entre el mes y el año: "29 NOV" / "2026"). `.dc-meta`
+  pasa a flex con wrap para que cada dato baje como unidad.
+- **Reproductor a 320–400px:** la hora se partía en dos renglones ("0:00 /" y
+  "6:31"). El reloj va en un bloque que no rompe, se achica el padding de la
+  píldora y el enlace al podcast se oculta a 400px o menos (sigue en el pie y en
+  el feed, y el MP3 queda). `documents.css?v=28`.
+- Verificado con capturas en 320, 360, 390, 480, 600, 768, 1024, 1100, 1340 y
+  1440: sin desborde horizontal (`scrollWidth === clientWidth`) en ninguna.
+
 ## 2026-11-29 — Fuera las preguntas frecuentes de las homes
 
 - Se quita la sección "Preguntas frecuentes" de `/` y `/en/`: el asistente que ya

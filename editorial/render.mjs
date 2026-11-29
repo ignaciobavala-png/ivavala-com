@@ -4,7 +4,7 @@ import { CATEGORIES, docPath, pad } from "./model.mjs";
 import { cueId } from "./narration.mjs";
 
 export const ORIGIN = "https://ivavala.com";
-const CSS = "/documents.css?v=27";
+const CSS = "/documents.css?v=28";
 const SECTION = "IVAVALA DOCUMENTS";
 const TAGLINE = "Un archivo de ideas, investigaciones, observaciones y cosas que construimos.";
 const AUTHOR = "Ignacio Vavala";
@@ -384,7 +384,7 @@ ${
 <div class="dc-listen-body">
 <p class="dc-listen-t">${en ? "Listen" : "Escuchar"} <span>· ${mins} min</span></p>
 <input class="dc-seek" type="range" min="0" max="${d.audio.seconds}" value="0" step="1" aria-label="${en ? "Position" : "Posición"}">
-<p class="dc-listen-meta"><span class="dc-time">0:00</span> / ${Math.floor(d.audio.seconds / 60)}:${String(d.audio.seconds % 60).padStart(2, "0")}<a href="/documents/podcast.xml">Podcast</a><a href="${esc(d.audio.src)}" download>MP3</a></p>
+<p class="dc-listen-meta"><span class="dc-clock"><span class="dc-time">0:00</span> / ${Math.floor(d.audio.seconds / 60)}:${String(d.audio.seconds % 60).padStart(2, "0")}</span><a href="/documents/podcast.xml">Podcast</a><a href="${esc(d.audio.src)}" download>MP3</a></p>
 </div>
 <button class="dc-speed" type="button" aria-label="${en ? "Speed" : "Velocidad"}">1×</button>
 <audio class="dc-audio" controls preload="none" src="${esc(d.audio.src)}"></audio>
