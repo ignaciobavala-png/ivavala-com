@@ -18,13 +18,13 @@ export default {
     { t: "h2", text: "Texto corrido" },
     {
       t: "p",
-      html: "El cuerpo va en una serif del sistema, a un ancho de línea pensado para leer de corrido. Los <a href=\"/documents/\">links</a> van en el azul de la marca, igual que los números de documento, las notas y las referencias. Se puede usar <em>énfasis</em>, <strong>negrita</strong> y <code>código en línea</code> sin salir del párrafo.",
+      html: "El cuerpo va en la sans del sistema, la misma de la home, a un ancho de línea pensado para leer de corrido. Los <a href=\"/documents/\">links</a> van en el azul de la marca, igual que los números de documento, las notas y las referencias. Se puede usar <em>énfasis</em>, <strong>negrita</strong> y <code>código en línea</code> sin salir del párrafo.",
     },
     {
       t: "p",
       html: "Un segundo párrafo para ver el ritmo vertical entre bloques del mismo tipo. El texto tiene que poder leerse diez minutos seguidos sin que la textura del fondo moleste, y por eso el grano queda por debajo de lo que se percibe a la distancia de lectura.<sup><a href=\"#ref-1\">1</a></sup>",
     },
-    { t: "note", label: "Nota", html: "Las notas van al margen en pantallas anchas y en línea en el teléfono. Sirven para aclaraciones que no cortan el argumento." },
+    { t: "note", label: "Nota", html: "Las notas van en línea, con un filete azul a la izquierda. Sirven para aclaraciones que no cortan el argumento." },
     { t: "h3", text: "Un subtítulo de tercer nivel" },
     {
       t: "ul",

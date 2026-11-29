@@ -3,7 +3,7 @@
 import { CATEGORIES, docPath, pad } from "./model.mjs";
 
 export const ORIGIN = "https://ivavala.com";
-const CSS = "/documents.css?v=1";
+const CSS = "/documents.css?v=2";
 const SECTION = "IVAVALA DOCUMENTS";
 const TAGLINE = "Un archivo de ideas, investigaciones, observaciones y cosas que construimos.";
 const AUTHOR = "Ignacio Vavala";
@@ -182,7 +182,7 @@ export function renderIndex(docs, { filter, dev }) {
   const body = `<div class="dc-wrap">
 <header class="dc-mast">
 <p class="dc-kick"><span class="dc-pip" aria-hidden="true"></span> Archivo editorial · ${published.length ? `${published.length} ${published.length === 1 ? "documento" : "documentos"}` : "Nº 000"}</p>
-<h1 class="dc-mast-t"><span>IVAVALA</span> <span>Documents</span></h1>
+<h1 class="dc-mast-t"><span class="dc-vh">IVAVALA </span>Documents</h1>
 <p class="dc-mast-lede">${TAGLINE}</p>
 <p class="dc-mast-intro">Investigaciones, ensayos, observaciones técnicas, revisiones de proyectos, casos y exploraciones de diseño especulativo. Textos largos, escritos para leerse con tiempo, numerados en el orden en que se publican.</p>
 <dl class="dc-purp">

@@ -56,7 +56,7 @@ export const BLOCKS = {
   ul: "{ items: [html, …] }",
   ol: "{ items: [html, …] }",
   code: "{ code, lang?, caption? }",
-  note: "{ html, label? }  — anotacion al margen del texto",
+  note: "{ html, label? }  — anotacion en linea, con filete azul",
   hr: "{}",
 };
 
