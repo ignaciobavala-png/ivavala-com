@@ -1,9 +1,9 @@
 // IVAVALA DOCUMENTS — plantillas. Todo sale como HTML completo desde el Worker:
 // sin JS de cliente para leer (solo el beacon de analitica), sin dependencias.
+import DOCS_CSS from "./documents.css";
 import { CATEGORIES, docPath, pad } from "./model.mjs";
 
 export const ORIGIN = "https://ivavala.com";
-const CSS = "/documents.css?v=32";
 const SECTION = "IVAVALA DOCUMENTS";
 const TAGLINE = "Un archivo de ideas, investigaciones, observaciones y cosas que construimos.";
 const AUTHOR = "Ignacio Vavala";
@@ -88,7 +88,7 @@ function page({ lang = "es", title, description, path, ogType = "website", ogIma
 ${robots ? `<meta name="robots" content="${robots}">\n` : ""}<link rel="canonical" href="${url}">
 <link rel="preload" href="/fonts/space-grotesk-300-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono-100-900-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${CSS}">
+<style>${DOCS_CSS}</style>
 <link rel="alternate" type="application/atom+xml" title="${SECTION}" href="${ORIGIN}/documents/feed.xml">
 <meta name="theme-color" content="#e4e0d9">
 <meta property="og:site_name" content="IVAVALA">
@@ -300,11 +300,15 @@ function caption(n, b, lang) {
 function citer() {
   const seen = new Set();
   return (html) =>
-    String(html).replace(/<sup><a href="#ref-(\d+)">/g, (m, n) => {
-      if (seen.has(n)) return m;
-      seen.add(n);
-      return `<sup><a id="cite-${n}" href="#ref-${n}" aria-label="Referencia ${n}">`;
-    });
+    String(html)
+      // La llamada a la referencia va antes del signo, no detras: "...Language." +
+      // sup queda como un 1 pegado al punto vacio. Se mueve adelante.
+      .replace(/([.,;:!?])(\s*<sup><a href="#ref-\d+">)/g, "$2$1")
+      .replace(/<sup><a href="#ref-(\d+)">/g, (m, n) => {
+        if (seen.has(n)) return m;
+        seen.add(n);
+        return `<sup><a id="cite-${n}" href="#ref-${n}" aria-label="Referencia ${n}">`;
+      });
 }
 
 function renderBlocks(blocks, lang) {

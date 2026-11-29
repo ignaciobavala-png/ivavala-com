@@ -25,9 +25,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
 document.documentElement.className+=' js';
-(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();
+document.documentElement.setAttribute('data-theme','dark');
 </script>
 <style>
+/* Dos voces, repartidas por funcion. Space Grotesk dice lo que dice una
+   persona (el nombre, la promesa, los titulos); Geist Mono dice lo que dice la
+   maquina (nav, botones, etiquetas, stack). Los parrafos largos siguen en la
+   sans del sistema, mas comoda para leer de corrido.
+   Autoalojadas: sin pedido a Google, sin filtrar la IP del visitante. */
 @font-face {font-family: 'Space Grotesk'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(/fonts/space-grotesk-300-700-normal-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
 @font-face {font-family: 'Space Grotesk'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(/fonts/space-grotesk-300-700-normal-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 @font-face {font-family: 'Geist Mono'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/geist-mono-100-900-normal-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
@@ -81,9 +86,108 @@ body{background:var(--bg) radial-gradient(120% 70% at 50% -5%,var(--bg2),var(--b
 body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:140px 140px}
 a{color:var(--link);text-decoration:none;font-weight:500}a:hover{text-decoration:underline}
 ul{padding:0}li{list-style:none}
+hr{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
 
 .page{position:relative}
-.main{max-width:1280px;margin:0 auto;padding:112px 40px 120px;position:relative;z-index:2}
+
+.main{max-width:1280px;margin:0 auto;padding:0 40px 140px;position:relative;z-index:2}
+.header{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+
+/* La foto estaba arriba del nombre, de 42px, al lado del cartel de
+   disponible: a ese tamano no se ve una cara, se ve un punto. Pasa a la
+   izquierda del titulo, donde el nombre ocupa dos lineas y deja una columna
+   alta libre; ahi entra grande sin robarle aire a nada. */
+.hero-id{display:flex;align-items:center;gap:clamp(1rem,2.6vw,2.2rem)}
+.hero-id-text{min-width:0}
+.hero-head{margin-bottom:1rem}
+.avatar{width:clamp(84px,11vw,168px);height:clamp(84px,11vw,168px);border-radius:50%;object-fit:cover;object-position:center 22%;flex-shrink:0;border:1px solid var(--border);box-shadow:0 14px 40px rgba(0,0,0,.32)}
+@media (max-width:560px){
+  .hero-id{gap:1rem}
+  .avatar{width:72px;height:72px}
+}
+.hero-kicker{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.hero-kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;animation:pulse 2.4s ease-in-out infinite}
+.hero-name{font-family:var(--display);font-weight:700;letter-spacing:-.04em;line-height:.86;font-size:clamp(3rem,10vw,8rem);color:var(--text)}
+.hero-name .w{display:block;overflow:hidden}
+.hero-name .wi{display:inline-block}
+/* El nombre entra con una animacion CSS que arranca en el primer paint: antes
+   esperaba a que JS le pusiera .in y el texto mas grande del hero (el LCP)
+   quedaba atado a que se liberara el hilo principal. */
+.hero-name .wi{animation:hero-in .95s cubic-bezier(.2,.7,.3,1) both}
+@keyframes hero-in{from{transform:translateY(120%)}}
+.hero-name .w:nth-child(2) .wi{animation-delay:.14s}
+@keyframes blink{50%{opacity:0}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2.5rem 3.5rem;align-items:start;margin-top:2.4rem}
+.hero-main{max-width:34rem}
+.sub{font-size:clamp(1.02rem,2.4vw,1.18rem);color:var(--dim);font-weight:400;line-height:1.55;text-wrap:pretty}
+.hero-side{border-left:1px solid var(--border);padding-left:2.2rem}
+.hero-facts{margin-top:1.5rem;border-top:1px solid var(--border)}
+.hero-facts li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--border);font-size:.85rem;color:var(--dim)}
+.hero-facts .n{font-family:var(--display);font-size:1.45rem;letter-spacing:-.02em;color:var(--text);white-space:nowrap}
+@media (max-width:760px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-side{border-left:none;padding-left:0}
+  .hero-main{max-width:none}
+}
+@media (max-width:640px){
+  .main{padding:0 20px 120px}
+  .hero-name{line-height:.9}
+}
+.sub b{color:var(--accent);font-weight:700;font-family:var(--display);font-size:.94em;letter-spacing:-.02em}
+.tw-caret{display:inline-block;width:.5ch;height:1.02em;vertical-align:-.15em;margin-left:.08em;background:var(--accent);animation:blink 1.05s steps(1) infinite}
+.punch{color:var(--text);font-size:clamp(1.02rem,2.5vw,1.12rem);line-height:1.6;letter-spacing:-.01em;text-wrap:pretty;margin-top:1.1rem}
+
+h2{font-family:var(--display);text-wrap:balance;margin:.35rem 0 1rem;font-size:clamp(1.9rem,5.5vw,2.9rem);font-weight:700;letter-spacing:-.03em;line-height:1;text-transform:uppercase;color:var(--text)}
+.sect{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:.5rem;margin:3rem 0 0}
+.sect::after{content:"";flex:0 0 28px;height:1px;background:var(--border)}
+
+.tag{font-family:var(--mono);font-size:.65rem;color:var(--accent2);letter-spacing:.03em}
+.note{color:var(--dim);font-size:.9rem;line-height:1.7;text-wrap:pretty}
+
+/* ── formulario ── */
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.4rem 1.4rem 1.2rem;margin-top:1rem}
+.form-card p{color:var(--dim);font-size:.9rem;line-height:1.6}
+.form-card label{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:1.1rem 0 .3rem}
+.form-card input,.form-card textarea,.form-card select{width:100%;box-sizing:border-box;background:var(--input-bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:.55rem .7rem;font-family:var(--sans);font-size:.95rem;outline:none;transition:border-color .15s}
+.form-card select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%23777'/></svg>");background-repeat:no-repeat;background-position:right .7rem center}
+.form-card input:focus,.form-card textarea:focus,.form-card select:focus{border-color:var(--accent)}
+.form-card textarea{resize:vertical;min-height:84px}
+.form-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.form-card .btn{display:inline-flex;align-items:center;justify-content:center;width:auto;background:var(--accent);color:var(--btn-text);border:none;border-radius:6px;padding:.75rem 1.4rem;font-family:var(--mono);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:filter .15s}
+.form-card .btn:hover{filter:brightness(1.15)}
+.form-card .btn:active{filter:brightness(.9)}
+.form-card .btn[disabled]{opacity:.5;cursor:wait}
+.form-card label .opt{text-transform:none;letter-spacing:0;opacity:.7}
+.form-card .hp{display:none!important}
+.form-card .btn-alt{display:inline-flex;align-items:center;justify-content:center;width:auto;background:none;color:var(--dim);border:1px solid var(--border);border-radius:6px;padding:.65rem 1.1rem;font-family:var(--mono);font-size:.7rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:color .15s,border-color .15s}
+.form-card .btn-alt:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.form-row label{margin-top:0}
+@media (max-width:520px){.form-row{grid-template-columns:1fr}}
+
+.form-status{margin-top:.9rem;font-family:var(--mono);font-size:.8rem;line-height:1.5}
+.form-status.ok{color:var(--accent)}
+.form-status.err{color:#f87171}
+.alt-contact{margin-top:.9rem;font-size:.85rem;color:var(--dim)}
+.form-card .wa-q{color:var(--text);font-size:1rem;margin:0 0 .8rem}
+.wa-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.wa-chip{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.5rem .85rem;border:1px solid var(--border);border-radius:999px;color:var(--text);font-size:.88rem;line-height:1.25;text-decoration:none;transition:border-color .15s,color .15s}
+.wa-chip:hover,.wa-chip.on{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.form-card .wa-main{display:flex;width:100%;margin-top:1rem;text-decoration:none}
+.form-card .wa-note{margin:.6rem 0 0;font-size:.8rem}
+.alt-form{margin-top:1.1rem;border-top:1px solid var(--border);padding-top:.9rem}
+.alt-form summary{cursor:pointer;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.alt-form summary:hover{color:var(--accent)}
+.alt-contact a{margin-right:.6rem}
+
+.now{display:inline-block;font-family:var(--mono);font-size:.7rem;color:var(--accent);border:1px solid var(--accent);padding:.15rem .5rem;border-radius:2px;margin-bottom:.5rem;letter-spacing:.06em;text-transform:uppercase}
+
+.group{font-family:var(--mono);font-size:.65rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:2rem 0 .5rem}
+.group::after{content:" —";color:var(--dim)}
+
+.work-all{margin-top:1.8rem}
+.work-all a{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);border:1px solid var(--border);border-radius:6px;padding:.65rem 1.1rem;text-decoration:none;transition:color .15s,border-color .15s}
+.work-all a:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
 
 /* ── dock de navegacion ──────────────────────────────────────────────
    Antes era una barra pegada arriba de punta a punta, con los links en
@@ -151,23 +255,60 @@ ul{padding:0}li{list-style:none}
   .nav--flat .nav-links a,.nav--flat .nav-here{padding:7px 9px;font-size:.63rem;letter-spacing:.05em}
   .nav--flat .nav-tools{margin-left:0}
 }
-/* Documents entra en el dock desde 420px; mas angosto empuja afuera el tema y EN. */
-@media (max-width:420px){.nav--flat .nav-links a[href="/documents/"]{display:none}}
 html{scroll-padding-top:92px}
 
-/* cabecera */
-.hero-head{display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem}
-.hero-kicker{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.hero-kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;animation:pulse 2.4s ease-in-out infinite}
-.page-title{font-family:var(--display);font-weight:700;letter-spacing:-.04em;line-height:.9;font-size:clamp(2.6rem,7vw,5rem);color:var(--text)}
-.sub{font-size:clamp(1.02rem,2.4vw,1.18rem);color:var(--dim);font-weight:400;line-height:1.55;text-wrap:pretty;margin-top:1rem;max-width:40ch}
-.note{color:var(--dim);font-size:.9rem;line-height:1.7;text-wrap:pretty}
+/* ── secciones de la home ────────────────────────────────────────────────
+   Antes cada seccion era un <details> cerrado: entraban todas en una pantalla,
+   pero la home se leia como una pila de barras negras y no se veia nada sin
+   hacer clic. Ahora estan abiertas y cada una usa el ancho: grilla para lo que
+   se compara (proyectos, servicios, stack) y columna angosta para lo que se
+   lee de corrido. Ensanchar la prosa a 110 caracteres por linea la empeora. */
+.sec{padding-top:4.5rem;scroll-margin-top:88px}
+.sec-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.sec-head h2{margin:0}
+.sec-meta{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.hero-kick{display:block;margin-top:1.1rem;font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.14em;line-height:1.5;text-transform:uppercase;color:var(--dim);-webkit-text-fill-color:currentColor}
+.sec>.note{max-width:68ch}
 
-/* filtros */
-.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
-.filter-btn{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:none;border:1px solid var(--border);border-radius:999px;padding:.5rem 1rem;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
-.filter-btn:hover{color:var(--accent);border-color:var(--accent)}
-.filter-btn.on{color:var(--btn-text);background:var(--accent);border-color:var(--accent)}
+/* servicios: cuatro en 2x2 en vez de cuatro filas apiladas */
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.svc-grid{grid-template-columns:1fr}}
+.svc-card{position:relative;display:flex;flex-direction:column;gap:.5rem;overflow:hidden;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem 1.6rem;text-decoration:none;color:var(--text);transition:border-color .2s,transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s}
+.svc-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(110% 80% at 0% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 62%)}
+.svc-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.24);text-decoration:none}
+.svc-card:hover::before{opacity:1}
+.svc-card:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+.svc-card>*{position:relative}
+.svc-top{display:flex;align-items:center;justify-content:space-between}
+.svc-top .idx{font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.1em;color:var(--dim)}
+.svc-top .arr{font-family:var(--mono);font-size:1.1rem;line-height:1;color:var(--dim);transition:color .2s,transform .25s cubic-bezier(.2,.7,.3,1)}
+.svc-card:hover .arr{color:var(--accent);transform:translateX(4px)}
+.svc-card .svc-title{margin:0;font-family:var(--display);font-size:clamp(1.3rem,2.3vw,1.75rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--text);transition:color .2s}
+.svc-card:hover .svc-title{color:var(--accent)}
+.svc-card .svc-desc{font-size:.92rem;color:var(--dim);line-height:1.55;text-wrap:pretty}
+.svc-foot{margin-top:1.2rem;font-size:.88rem;color:var(--dim)}
+.work-foot{margin-top:2rem;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+
+
+/* cierre: las objeciones a la izquierda, el formulario al lado y pegado.
+   Mientras se leen las respuestas el form nunca se va de la pantalla. */
+.hero-me{display:flex;align-items:center;gap:.8rem;margin:1.3rem 0 0}
+.hero-me img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);box-shadow:0 8px 24px rgba(37,71,245,.25);flex-shrink:0}
+.hero-me span{display:flex;flex-direction:column;line-height:1.35;font-size:.86rem;color:var(--dim)}
+.hero-me b{font-family:var(--display);font-size:1rem;color:var(--text);letter-spacing:-.01em}
+/* hero: foto al lado de "Soy Ignacio" */
+.hero-intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.3rem;align-items:center;margin-top:1.2rem}
+.hero-intro img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:center 30%;border:3px solid var(--accent);box-shadow:0 14px 40px rgba(37,71,245,.28)}
+.hero-intro .sub{margin:0}
+@media (max-width:640px){.hero-intro{grid-template-columns:1fr;gap:.9rem}.hero-intro img{width:96px;height:96px}}
+.direct{margin-top:1.2rem;text-align:center;font-size:.92rem;color:var(--dim)}
+.close-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:0 3.5rem;align-items:start}
+@media (max-width:940px){.close-grid{grid-template-columns:1fr;gap:0}}
+/* El formulario se pega solo si entra entero en la ventana: pegado y cortado
+   por abajo es peor que quieto, porque el boton de enviar queda fuera. */
+@media (min-width:941px) and (min-height:760px){.close-grid .sec-sticky{position:sticky;top:96px}}
+/* En la columna angosta nombre y mail no entran lado a lado. */
+@media (min-width:941px){.close-grid .form-row{grid-template-columns:1fr}}
 
 /* grilla de proyectos
    Antes era una lista de filas a la izquierda y una foto sticky a la derecha
@@ -206,13 +347,40 @@ html{scroll-padding-top:92px}
   .work-card:hover .wc-shot img{transform:none}
 }
 
-/* cta final */
-.projects-cta{margin-top:3rem;padding:2rem 0 0;border-top:1px solid var(--border)}
-.projects-cta .note{margin-bottom:1rem}
-.projects-cta a{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--btn-text);background:var(--accent);border-radius:6px;padding:.8rem 1.2rem;text-decoration:none;transition:filter .15s}
-.projects-cta a:hover{filter:brightness(1.13);text-decoration:none}
+@media (prefers-reduced-motion:reduce){
+  .rail svg{animation:none}
+  .tw-caret{animation:none}
+}
 
-/* líneas verticales */
+/* ── movimiento ── */
+.js .rv{opacity:0;transform:translateY(16px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+.now::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:.45rem;vertical-align:.05em;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--rail-glow)}50%{opacity:.35;box-shadow:0 0 0 4px transparent}}
+.sect::after{transition:flex-basis .5s ease .1s}
+.rv.in.sect::after{flex-basis:28px}
+.js .rv.sect::after{flex-basis:0}
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none}
+  .now::before{animation:none}
+  .hero-kicker .dot{animation:none}
+  .hero-name .wi{animation:none;transform:none}
+}
+
+
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.3rem}
+.hero-cta a{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:.7rem 1.1rem;border-radius:6px;text-decoration:none;transition:filter .15s,color .15s,border-color .15s}
+.hero-cta .p{background:var(--accent);color:var(--btn-text)}
+.hero-cta .p:hover{filter:brightness(1.13);text-decoration:none}
+.hero-cta .s{border:1px solid var(--accent);color:var(--accent);font-weight:700}
+.hero-cta .s:hover{background:var(--accent);color:var(--btn-text);border-color:var(--accent);text-decoration:none}
+.cta-pill{position:fixed;right:22px;bottom:22px;z-index:30;display:inline-flex;align-items:center;gap:.45rem;background:var(--accent);color:var(--btn-text);font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.75rem 1.1rem;border-radius:999px;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.38);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.cta-pill.on{opacity:1;transform:none;pointer-events:auto}
+.cta-pill:hover{filter:brightness(1.13);text-decoration:none}
+@media (max-width:640px){.cta-pill{left:16px;right:16px;bottom:16px;justify-content:center;border-radius:8px}}
+@media (prefers-reduced-motion:reduce){.cta-pill{transition:none}}
+
+/* ── líneas verticales ── */
 .rail{position:fixed;top:0;bottom:0;width:48px;overflow:hidden;pointer-events:none;z-index:1}
 .rail.l{left:0}.rail.r{right:0}
 .rail svg{position:absolute;left:0;top:0;width:100%;height:200%;animation:rail-fall linear infinite}
@@ -224,24 +392,60 @@ html{scroll-padding-top:92px}
 .rail.r .b{animation-duration:12s}
 .rail.r .e{animation-duration:17s}
 @keyframes rail-fall{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@media (max-width:640px){.rail{width:24px;opacity:.4}}
-
-/* movimiento */
-.js .rv{opacity:0;transform:translateY(16px)}
-.js .rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
-@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--rail-glow)}50%{opacity:.35;box-shadow:0 0 0 4px transparent}}
-@media (prefers-reduced-motion:reduce){
-  .rail svg{animation:none}
-  .hero-kicker .dot{animation:none}
-  .js .rv{opacity:1;transform:none}
-}
 @media (max-width:640px){
-  .main{padding:88px 20px 100px}
+  .rail{width:24px;opacity:.4}
 }
 .aurora{position:fixed;top:0;right:0;width:0;height:100vh;transform:rotate(10deg);transform-origin:top right;z-index:1;pointer-events:none;opacity:.3;overflow:visible}
 .aurora i{position:absolute;top:0;right:0;height:100vh;width:0;animation:aurora-slide linear infinite;will-change:transform}
 @keyframes aurora-slide{from{transform:translateX(25vw)}to{transform:translateX(-125vw)}}
 @media (prefers-reduced-motion:reduce){.aurora{display:none}}
+/* ── precios ── */
+.pl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+@media (max-width:900px){.pl-grid{grid-template-columns:1fr}}
+.pl{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem 1.4rem 1.3rem}
+.pl.is-hot{border-color:var(--accent)}
+.pl-who{font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.pl-name{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.02em;margin:.4rem 0 .2rem}
+.pl-price{font-family:var(--display);font-size:clamp(2rem,4.4vw,2.5rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.pl-inc{margin:1rem 0 1.2rem;flex:1}
+.pl-inc li{position:relative;padding:.32rem 0 .32rem 1.2rem;font-size:.92rem;color:var(--dim);line-height:1.5}
+.pl-inc li::before{content:"";position:absolute;left:0;top:.95em;width:.5rem;height:1px;background:var(--accent)}
+.pl-go{display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--btn-text);border-radius:6px;padding:.8rem 1rem;font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.pl-go:hover{text-decoration:none;filter:brightness(1.12)}
+.pl-alt{display:block;margin-top:.7rem;text-align:center;font-size:.85rem}
+.pl-mant{margin-top:1rem;padding:1rem 1.2rem;border-radius:10px;background:rgba(37,71,245,.07);border:1px solid rgba(37,71,245,.18);color:var(--dim);font-size:.92rem;line-height:1.6}
+.pl-mant b{color:var(--text)}
+.pl-price small{display:block;font-size:.38em;font-weight:600;letter-spacing:.02em;line-height:1.2;color:var(--dim)}
+.pl-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:1.6rem 0 .4rem;padding:0;counter-reset:none}
+.pl-steps li{position:relative;display:flex;flex-direction:column;gap:.35rem;padding:0 1.6rem 0 0}
+.pl-steps li+li{padding-left:1.6rem;border-left:1px solid var(--border)}
+.pl-steps b{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.pl-steps strong{font-family:var(--display);font-size:clamp(1.2rem,2vw,1.55rem);font-weight:700;letter-spacing:-.025em;line-height:1.15;color:var(--text)}
+.pl-steps span{font-size:.95rem;line-height:1.5;color:var(--dim)}
+@media (max-width:760px){.pl-steps{grid-template-columns:1fr;gap:1.1rem}.pl-steps li,.pl-steps li+li{padding:0 0 0 1rem;border-left:2px solid var(--accent)}}
+.pl-note{margin-top:1.4rem;padding:1.1rem 1.2rem;border:1px dashed var(--border);border-radius:10px;color:var(--dim);font-size:.9rem;line-height:1.65}
+.pl-note b{color:var(--text)}
+</style>
+<link rel="stylesheet" href="/motion.css?v=63">
+<style>
+/* ── lo propio de la lista de proyectos ─────────────────────────────────── */
+.page-title{margin:.4rem 0 0;font-family:var(--display);font-weight:500;font-size:clamp(3.2rem,9vw,7rem);line-height:.92;letter-spacing:-.055em;color:var(--text)}
+.head .sub{max-width:46ch;margin-top:1.1rem;color:var(--dim);font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.5}
+.filters{display:inline-flex;flex-wrap:wrap;gap:.25rem;margin-top:1.9rem;padding:.3rem;border:1px solid var(--border);border-radius:999px;background:var(--card);box-shadow:0 10px 30px rgba(15,23,42,.05)}
+.filter-btn{font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);background:none;border:0;border-radius:999px;padding:.62rem 1rem;cursor:pointer;transition:background .2s,color .2s}
+.filter-btn:hover{color:var(--text)}
+.filter-btn.on{background:var(--accent);color:var(--btn-text)}
+.filter-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.head{max-width:var(--wrap,1480px);margin:0 auto;padding:clamp(96px,13vw,150px) var(--gut,clamp(20px,5vw,56px)) clamp(28px,4vw,48px)}
+.projects-cta{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.4rem;margin:clamp(56px,8vw,96px) auto 0;padding-top:1.6rem;border-top:1px solid var(--border);max-width:var(--wrap,1480px)}
+.projects-cta .note{margin:0;color:var(--dim);font-size:1.05rem}
+.projects-cta a{font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:500;letter-spacing:-.03em;color:var(--text);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:.1rem;transition:color .2s}
+.projects-cta a:hover{color:var(--accent)}
+@media (max-width:640px){
+  .head{padding-top:calc(64px + env(safe-area-inset-top,0px))}
+  .filters{gap:.15rem;padding:.25rem}
+  .filter-btn{font-size:.66rem;padding:.5rem .7rem}
+}
 </style>
 <!-- Google tag (gtag.js): el script externo se carga diferido, la cola arranca ya -->
 <script>
@@ -290,9 +494,9 @@ html{scroll-padding-top:92px}
 <div class="aurora" id="aurora" aria-hidden="true"></div>
 <nav class="nav nav--flat on" id="nav">
 <div class="nav-inner">
-<a class="nav-brand" href="/" aria-label="Ignacio Vavala &#8212; inicio"><span class="mk" aria-hidden="true">IV</span><span class="nm">Ignacio Vavala</span></a>
+<a class="nav-brand" href="/" aria-label="IVAVALA &#8212; inicio"><span class="mk" aria-hidden="true">IV</span><span class="nm">IVAVALA</span></a>
 <div class="nav-links" id="nav-links"><span class="nav-ind" id="nav-ind" aria-hidden="true"></span><a href="/">inicio</a><a class="nav-here-a" href="/proyectos/">proyectos</a><a href="/documents/">documents</a><a href="/#contacto">contacto</a></div>
-<div class="nav-tools"><button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">&#9681;</button><a href="/en/proyectos/">EN</a></div>
+<div class="nav-tools"><a href="/en/proyectos/">EN</a></div>
 <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
 </div>
 </nav>
@@ -383,17 +587,6 @@ html{scroll-padding-top:92px}
 <svg class="e" viewBox="0 0 60 1200" preserveAspectRatio="none"><path d="M30 0 Q6 150 30 300 Q54 450 30 600 Q6 750 30 900 Q54 1050 30 1200"/></svg>
 </div>
 <script>
-var toggle=document.getElementById('theme-toggle');
-var syncToggle=function(){toggle.innerHTML=document.documentElement.getAttribute('data-theme')==='light'?'&#9680;':'&#9681;'};
-toggle.addEventListener('click',function(){
-  var cur=document.documentElement.getAttribute('data-theme');
-  var next=cur==='light'?'dark':'light';
-  document.documentElement.setAttribute('data-theme',next);
-  try{localStorage.setItem('theme',next)}catch(e){}
-  syncToggle();
-});
-syncToggle();
-
 /* ── dock de navegacion ─────────────────────────────────────────────── */
 // Tres cosas en un mismo handler de scroll, para no encadenar listeners:
 // mostrar el dock cuando el hero se fue, correr el indicador a la seccion
@@ -545,5 +738,6 @@ syncToggle();
 })();
 
 </script>
+<script src="/motion.js?v=28"></script>
 </body>
 </html>
