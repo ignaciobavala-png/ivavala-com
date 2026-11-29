@@ -43,18 +43,17 @@ body.dc{
   font-size:1.125rem;
   line-height:1.65;
   -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
   background-color:var(--c-bg);
-  /* Tres capas de material, de arriba hacia abajo:
-     1. poros: puntos chicos y oscuros muy dispersos (el aire atrapado del colado)
-     2. manchas: variacion tonal amplia y lenta, como un pano de hormigon
-     3. luz: un degrade calido muy abierto para que el centro respire */
+  /* Material: poros finos sobre un degradé cálido, los dos enganchados al
+     documento. Nada de `background-attachment: fixed`: en el teléfono obliga a
+     repintar el fondo en cada frame de scroll. Y una sola capa de ruido: la de
+     "manchas" era un fractal de 640px a 4 octavas y no se notaba de más. */
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='1' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .15 0 0 0 18 -13.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.5'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='m' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0045' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .32 0 0 0 0 .27 0 0 0 .34 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
-    radial-gradient(120% 80% at 50% 0%,var(--c-bg-hi),var(--c-bg) 60%,var(--c-bg-lo));
-  background-size:320px 320px,640px 640px,100% 100%;
-  background-attachment:scroll,scroll,fixed;
+    radial-gradient(140% 60% at 50% 0%,var(--c-bg-hi),var(--c-bg) 55%,var(--c-bg-lo));
+  background-size:320px 320px,100% 100%;
+  background-attachment:scroll,scroll;
+  background-repeat:repeat,no-repeat;
 }
 /* Grano fino: estaba en una capa fija con mix-blend-mode:multiply. El blend
    sobre toda la ventana obliga a recomponer el documento en cada frame de
@@ -231,7 +230,7 @@ a.dc-row-a:hover .dc-row-arr{color:var(--c-blue);transform:translateX(6px)}
 .dc-headgrid{font-size:1rem;line-height:1.6}
 .dc-text>.dc-wide{grid-column:1/-1;max-width:1000px;justify-self:center;width:100%}
 .dc-text{font-size:clamp(1.25rem,1.1rem + .5vw,1.45rem);line-height:1.68;color:var(--c-ink)}
-.dc-text>p,.dc-text>.dc-ul,.dc-text>.dc-ol{margin-top:1.15em;text-wrap:pretty;hanging-punctuation:first}
+.dc-text>p,.dc-text>.dc-ul,.dc-text>.dc-ol{margin-top:1.15em;text-wrap:pretty;}
 .dc-intro{font-size:1.18em;line-height:1.55;color:var(--c-ink);text-wrap:pretty}
 .dc-intro::first-letter{font-family:var(--display);font-weight:600;color:var(--c-blue);float:left;font-size:3.5em;line-height:.82;margin:.06em .1em 0 -.02em}
 .dc-text h2{margin-top:2.6em;padding-top:1.1rem;border-top:2px solid var(--c-line-2);font:600 clamp(1.65rem,3vw,2.3rem)/1.12 var(--display);letter-spacing:-.035em;text-wrap:balance;scroll-margin-top:24px}
