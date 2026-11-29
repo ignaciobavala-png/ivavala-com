@@ -1,0 +1,84 @@
+// Guion hablado de un documento para un TTS externo (ElevenLabs), no para Piper.
+//
+//   node editorial/script-tts.mjs 001                 # imprime el guion completo
+//   node editorial/script-tts.mjs 001 --segmentos     # ids y orden, para alinear
+//
+// Diferencias con narration.mjs: aca NO van las respellings que necesita Piper
+// para los nombres en ingles (Yese Yeims, Netskeip, freimworks...). Un TTS
+// moderno lee esos nombres bien y las respellings solo ensucian el texto. Lo que
+// se mantiene es lo que ningun TTS en espanol resuelve solo: las siglas.
+import { DOCUMENTS } from "./index.mjs";
+import { clean, cueId, splitSentences } from "./narration.mjs";
+import { pad } from "./model.mjs";
+
+const SIGLAS = [
+  [/\bHTML5\b/g, "hache te eme ele cinco"],
+  [/\bHTML\b/g, "hache te eme ele"],
+  [/\bCSS\b/g, "ce ese ese"],
+  [/\bW3C\b/g, "doble ve tres ce"],
+  [/\bWHATWG\b/g, "uát uig"],
+  [/\bIETF\b/g, "i e te efe"],
+  [/\bRFC\b/g, "erre efe ce"],
+  [/\bAPI\b/g, "a pe i"],
+  [/\bJSON\b/g, "yeison"],
+  [/\bURL\b/g, "u erre ele"],
+  [/\bHTTP\b/g, "hache te te pe"],
+  [/\bHTTPS\b/g, "hache te te pe ese"],
+  [/\bPDF\b/g, "pe de efe"],
+  [/\bES6\b/g, "e ese seis"],
+  [/\bIVAVALA\b/g, "Ivávala"],
+];
+
+const spoken = (text) => {
+  const s = SIGLAS.reduce(
+    (acc, [re, to]) =>
+      acc.replace(re, (m, off) => {
+        // Al empezar una oración, la sigla expandida va en mayúscula: si no,
+        // el guion queda con minúscula después del punto.
+        const start = off === 0 || /[.!?»]\s+$/.test(acc.slice(Math.max(0, off - 4), off));
+        return start ? to[0].toUpperCase() + to.slice(1) : to;
+      }),
+    clean(text),
+  );
+  return s && !/[.:!?]$/.test(s) ? s + "." : s;
+};
+
+// Mismo orden y mismos ids que segments() de narration.mjs: la alineacion del
+// audio depende de eso.
+export function segments(doc) {
+  const out = [];
+  const add = (id, text) => {
+    const t = spoken(text);
+    if (t) out.push({ id, text: t });
+  };
+  add(cueId.title, doc.title);
+  add(cueId.subtitle, doc.subtitle);
+  add(cueId.intro, doc.intro);
+  (doc.body || []).forEach((b, i) => {
+    if (b.t === "h2" || b.t === "h3") add(cueId.block(i), b.text);
+    else if (b.t === "p") add(cueId.block(i), b.html);
+    else if (b.t === "ul" || b.t === "ol") (b.items || []).forEach((item, j) => add(cueId.item(i, j), item));
+    else if (b.t === "quote") add(cueId.block(i), `${clean(b.html)}${b.cite ? " " + clean(b.cite) : ""}`);
+    else if (b.t === "note") add(cueId.block(i), b.html);
+  });
+  return out;
+}
+
+const [num, flag] = process.argv.slice(2);
+const doc = DOCUMENTS.find((x) => pad(x.number) === pad(Number(num)));
+if (!doc) throw new Error(`No existe el documento ${num}`);
+const segs = segments(doc);
+
+if (flag === "--segmentos") {
+  console.log(JSON.stringify(segs.map((s) => ({ id: s.id, sentences: splitSentences(s.text).length })), null, 2));
+} else {
+  // Apertura y cierre no se muestran en la pagina, pero ocupan tiempo del audio:
+  // las marcas de la pagina se calculan sobre el archivo completo.
+  console.log(spoken(`Ivavala Documents. Documento ${doc.number}.`));
+  console.log("");
+  for (const s of segs) {
+    console.log(s.text);
+    console.log("");
+  }
+  console.log(spoken("Las referencias y fuentes de este documento están en ivavala punto com, barra documents."));
+}
