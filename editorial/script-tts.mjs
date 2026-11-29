@@ -11,6 +11,7 @@
 //     eme ele" en el texto hace que el motor lo lea como un tartamudeo ("ht
 //     emee"). Si una sigla suena mal, se corrige con el diccionario de
 //     pronunciacion del servicio, no reescribiendo el guion.
+import { readFileSync } from "node:fs";
 import { DOCUMENTS } from "./index.mjs";
 import { clean, cueId, splitSentences } from "./narration.mjs";
 import { pad } from "./model.mjs";
@@ -76,21 +77,46 @@ export function segments(doc) {
   return out;
 }
 
-const [num, flag] = process.argv.slice(2);
-const doc = DOCUMENTS.find((x) => pad(x.number) === pad(Number(num)));
-if (!doc) throw new Error(`No existe el documento ${num}`);
-const segs = segments(doc);
+// Bloques del guion, en orden: apertura, un bloque por segmento, cierre. Los
+// extremos no se ven en la pagina pero ocupan tiempo del MP3, y las marcas se
+// calculan sobre el archivo completo.
+export function blocks(doc) {
+  return [
+    spoken(`Ivavala Documents. Documento ${doc.number}.`),
+    ...segments(doc).map((s) => s.text),
+    spoken("Las referencias y fuentes de este documento están en ivavala punto com, barra documents."),
+  ];
+}
 
-if (flag === "--segmentos") {
-  console.log(JSON.stringify(segs.map((s) => ({ id: s.id, sentences: splitSentences(s.text).length })), null, 2));
-} else {
-  // Apertura y cierre no se muestran en la pagina, pero ocupan tiempo del audio:
-  // las marcas de la pagina se calculan sobre el archivo completo.
-  console.log(spoken(`Ivavala Documents. Documento ${doc.number}.`));
-  console.log("");
-  for (const s of segs) {
-    console.log(s.text);
-    console.log("");
+// node editorial/script-tts.mjs 001 --check guion.txt
+// Compara un guion pegado a mano contra el literal del documento. Sirve para
+// cazar la clase de error que ya cometimos: alguien "arreglo" una sigla o una
+// palabra y el seguimiento de la voz se cae sin avisar.
+function check(doc, file) {
+  const got = readFileSync(file, "utf8").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+  const want = blocks(doc);
+  if (got.length !== want.length) throw new Error(`${got.length} bloques en el archivo, ${want.length} en el documento`);
+  got.forEach((b, i) => {
+    if (b !== want[i]) {
+      const a = want[i].split(" ");
+      const c = b.split(" ");
+      const at = a.findIndex((w, j) => w !== c[j]);
+      throw new Error(`bloque ${i + 1} distinto en la palabra ${at + 1}: "${c[at] ?? ""}" donde va "${a[at] ?? ""}"`);
+    }
+  });
+  console.log(`ok: ${got.length} bloques, texto identico al documento`);
+}
+
+if (import.meta.main) {
+  const [num, flag, arg] = process.argv.slice(2);
+  const doc = DOCUMENTS.find((x) => pad(x.number) === pad(Number(num)));
+  if (!doc) throw new Error(`No existe el documento ${num}`);
+
+  if (flag === "--segmentos") {
+    console.log(JSON.stringify(segments(doc).map((s) => ({ id: s.id, sentences: splitSentences(s.text).length })), null, 2));
+  } else if (flag === "--check") {
+    check(doc, arg);
+  } else {
+    console.log(blocks(doc).join("\n\n"));
   }
-  console.log(spoken("Las referencias y fuentes de este documento están en ivavala punto com, barra documents."));
 }
