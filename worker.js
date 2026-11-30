@@ -35,6 +35,7 @@ const LLMS = `# Ignacio Vavala
 > Desarrollador web full-stack. Construye sitios y sistemas a medida, se hace
 > cargo del mantenimiento y trabaja en remoto con cualquier huso horario.
 > Espanol e ingles. Contacto: ignacio@ivavala.com · WhatsApp +54 9 11 2734-3775
+> Instagram: @ivavalatech (https://www.instagram.com/ivavalatech/)
 
 ## Precios (pesos argentinos, precio cerrado, para profesionales y pymes)
 
@@ -774,7 +775,8 @@ const EVENTS = new Set([
   "flor:jugar", "flor:final", "flor:share",
   "form:start", "form:ok",
   "cta:hero", "cta:pill", "cta:nav", "cta:svcfoot", "cta:proyectos",
-  "out:whatsapp", "out:mail", "out:github",
+  "out:whatsapp", "out:mail", "out:github", "out:instagram",
+  "instagram_click:nav", "instagram_click:menu", "instagram_click:contact", "instagram_click:other",
   "whatsapp_click:hero", "whatsapp_click:floating", "whatsapp_click:contact", "whatsapp_click:other",
   "tool:wa:link", "tool:wa:copy", "tool:wa:snippet", "tool:wa:cartel", "tool:wa:qr",
   "tool:mon:check", "tool:mon:sub", "tool:mon:confirm", "tool:mon:off",
