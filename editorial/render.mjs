@@ -354,7 +354,7 @@ const LAYER_STEPS = [
 function layersBlock(b) {
   const data = JSON.stringify(LAYER_STEPS.map((x, i) => ({ ...x, doc: layerDoc(i + 1) }))).replace(/</g, "\\u003c");
   return `<figure class="dc-layers dc-wide" data-l="3">
-<div class="dc-layers-head"><p class="dc-layers-k">Probalo</p><p class="dc-layers-t">Una página web son capas. Sacale y ponele capas a esta:</p>
+<div class="dc-layers-head"><p class="dc-layers-k">Probalo</p><p class="dc-layers-t">Una página web se arma por capas. Tocá cada botón y mirá cómo cambia:</p>
 <div class="dc-layers-ctl" role="group" aria-label="Capas de la página">${LAYER_STEPS.map((x, i) => `<button type="button" data-l="${i + 1}" aria-pressed="${i === 2}"><span>${i + 1}</span>${esc(x.k)}</button>`).join("")}</div></div>
 <div class="dc-layers-stage"><iframe title="Demo: una página con sus capas" sandbox="allow-scripts" loading="lazy" srcdoc="${esc(layerDoc(3))}"></iframe></div>
 <figcaption class="dc-layers-cap" aria-live="polite">${esc(LAYER_STEPS[2].txt)}</figcaption>
