@@ -6,7 +6,7 @@ import { CATEGORIES, docPath, pad } from "./model.mjs";
 
 export const ORIGIN = "https://ivavala.com";
 const SECTION = "IVAVALA DOCUMENTS";
-const TAGLINE = "Historias de internet y de cómo se construye, contadas para cualquiera.";
+const TAGLINE = "Historias de internet y de cómo se construye, para entender lo que hay detrás de cada web.";
 const AUTHOR = "Ignacio Vavala";
 
 export const esc = (s) =>
@@ -254,7 +254,7 @@ ${SPECULATION}`;
 
   return page({
     title: `${SECTION} — Archivo editorial | IVAVALA`,
-    description: "Historias de internet y de cómo se construye, contadas para cualquiera, con demos que se pueden tocar. Por Ignacio Vavala, desarrollador web.",
+    description: "Historias de internet y de cómo se construye, para entender lo que hay detrás de cada web, con demos que se pueden tocar. Por Ignacio Vavala, desarrollador web.",
     path: "/documents/",
     current: "index",
     // Las vistas filtradas canonizan al archivo entero y no se indexan solas.
