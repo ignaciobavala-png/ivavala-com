@@ -6,7 +6,7 @@ import { CATEGORIES, docPath, pad } from "./model.mjs";
 
 export const ORIGIN = "https://ivavala.com";
 const SECTION = "IVAVALA DOCUMENTS";
-const TAGLINE = "Un archivo de ideas, investigaciones, observaciones y cosas que construimos.";
+const TAGLINE = "Historias de internet y de cómo se construye, contadas para cualquiera.";
 const AUTHOR = "Ignacio Vavala";
 
 export const esc = (s) =>
@@ -150,21 +150,30 @@ function row(d) {
 </li>`;
 }
 
-function featuredBlock(d) {
-  const c = d.cover;
-  return `<article class="dc-feat">
-<a class="dc-feat-a" href="${docPath(d)}">
-${c ? `<span class="dc-feat-img"><img src="${esc(c.src)}" alt="${esc(c.alt)}" width="${c.width}" height="${c.height}"${c.srcset ? ` srcset="${esc(c.srcset)}" sizes="${esc(c.sizes || "(min-width:1000px) 560px, 100vw")}"` : ""} decoding="async" fetchpriority="high"></span>` : ""}
-<span class="dc-feat-body">
-<span class="dc-kick">${d.lang === "en" ? "Featured" : "Destacado"}</span>
-<span class="dc-feat-theme">${esc(d.theme || catLabel(d))}</span>
-<span class="dc-meta">${metaLine(d)}</span>
-<span class="dc-feat-t">${esc(d.title)}</span>
-<span class="dc-feat-ab">${esc(d.subtitle || d.abstract)}</span>
-<span class="dc-more">${d.lang === "en" ? "Read" : "Leer"} &#8594;</span>
+// Ilustraciones de portada, en CSS: no pesan nada y se ven nítidas en
+// cualquier pantalla. "layers" son las cuatro capas de la web apiladas como
+// hojas; en el archivo se abren al pasar el puntero.
+function posterArt(d) {
+  const art = d.poster && d.poster.art;
+  if (art === "layers")
+    return `<span class="dc-art dc-art--layers" aria-hidden="true"><span class="dc-sh dc-sh1" style="--i:0"><b class="dc-sh-l">HTML · 1991</b><i class="dc-sh-g"><span>World Wide <u>Web</u></span></i></span><span class="dc-sh dc-sh2" style="--i:1"><b class="dc-sh-l">CSS · 1996</b><i class="dc-sh-g">Aa</i></span><span class="dc-sh dc-sh3" style="--i:2"><b class="dc-sh-l">JavaScript · 1995</b><i class="dc-sh-g"><span>onclick()</span></i></span><span class="dc-sh dc-sh4" style="--i:3"><b class="dc-sh-l">Frameworks · 2010</b><i class="dc-sh-g">&lt;App /&gt;</i></span></span>`;
+  return `<span class="dc-art dc-art--num" aria-hidden="true"><span>${pad(d.number)}</span></span>`;
+}
+
+function card(d, { big = false } = {}) {
+  const en = d.lang === "en";
+  const hook = d.poster && d.poster.hook;
+  return `<li class="dc-card${big ? " dc-card--big" : ""}">
+<a class="dc-card-a" href="${docPath(d)}"${d.lang !== "es" ? ` hreflang="${d.lang}"` : ""}>
+<span class="dc-card-art">${posterArt(d)}</span>
+<span class="dc-card-body"${d.lang !== "es" ? ` lang="${d.lang}"` : ""}>
+<span class="dc-card-meta"><span class="dc-no">${esc(d.theme || catLabel(d))}</span><span>${readingMinutes(d)} min</span>${d.independent ? `<span class="dc-flag">${en ? "Independent" : "Independiente"}</span>` : ""}${d.status === "draft" ? '<span class="dc-flag dc-flag--draft">Borrador</span>' : ""}</span>
+${hook ? `<span class="dc-card-hook">${esc(hook)}</span><span class="dc-card-t">${esc(d.title)}</span>` : `<span class="dc-card-hook">${esc(d.title)}</span>`}
+<span class="dc-card-ab">${esc(d.abstract)}</span>
+<span class="dc-card-go">${en ? "Read it" : "Leelo"} <span aria-hidden="true">&#8594;</span></span>
 </span>
 </a>
-</article>`;
+</li>`;
 }
 
 // Destreza, solo en el archivo. Sin "reducir movimiento" y con mouse:
@@ -196,8 +205,6 @@ const SPECULATION = `<script type="speculationrules">{"prefetch":[{"where":{"hre
 export function renderIndex(docs, { filter, dev }) {
   const inUse = [...new Set(docs.map((d) => d.category))];
   const list = filter ? docs.filter((d) => d.category === filter) : docs;
-  const featured = !filter && docs.length > 2 ? docs.find((d) => d.featured) : null;
-  const rest = featured ? list.filter((d) => d !== featured) : list;
   const published = docs.filter((d) => d.status === "published");
 
   const filters =
@@ -218,33 +225,36 @@ export function renderIndex(docs, { filter, dev }) {
 
   const body = `<div class="dc-wrap">
 <header class="dc-mast">
-<p class="dc-kick"><span class="dc-pip" aria-hidden="true"></span> Archivo editorial · ${published.length ? `${published.length} ${published.length === 1 ? "documento" : "documentos"}` : "en preparación"}</p>
+<p class="dc-kick"><span class="dc-pip" aria-hidden="true"></span> Cultura de internet · ${published.length ? `${published.length} ${published.length === 1 ? "documento" : "documentos"}` : "en preparación"}</p>
 <h1 class="dc-mast-t"><span class="dc-vh">IVAVALA </span>Documents</h1>
 <div class="dc-mast-body">
 <p class="dc-mast-lede">${TAGLINE}</p>
-<p class="dc-mast-intro">Investigaciones, ensayos, observaciones técnicas, casos de proyectos y exploraciones de diseño. Textos largos, escritos para leerse con tiempo.</p>
+<p class="dc-mast-intro">Cada documento explica una idea con la misma tecnología de la que habla: se puede tocar, no solo leer. Los escribe Ignacio Vavala, el desarrollador detrás de IVAVALA.</p>
 </div>
 
 </header>
 ${dev && docs.some((d) => d.status === "draft") ? `<p class="dc-devnote">Vista local: los borradores aparecen marcados y no salen en producción. <a href="/documents/?vista=publica">Ver como producción</a></p>` : ""}
-${featured ? featuredBlock(featured) : ""}
 <section class="dc-archive" aria-labelledby="dc-archive-h">
 <div class="dc-archive-head">
-<h2 id="dc-archive-h" class="dc-archive-t">${filter ? esc(CATEGORIES[filter].label) : "Archivo"}</h2>
+<h2 id="dc-archive-h" class="dc-archive-t">${filter ? esc(CATEGORIES[filter].label) : "Para leer y tocar"}</h2>
 ${filters}
 </div>
-<ol class="dc-list" reversed>
-${rest.length ? rest.map(row).join("\n") : filter ? `<li class="dc-row dc-row--empty"><div class="dc-row-a"><span class="dc-row-main"><span class="dc-row-ab">No hay documentos de este tipo todavía. <a href="/documents/">Ver todos</a></span></span></div></li>` : empty}
-</ol>
+${list.length ? `<ol class="dc-cards" reversed>${list.map((d, i) => card(d, { big: i === 0 && !filter })).join("\n")}</ol>` : filter ? `<ol class="dc-list"><li class="dc-row dc-row--empty"><div class="dc-row-a"><span class="dc-row-main"><span class="dc-row-ab">No hay documentos de este tipo todavía. <a href="/documents/">Ver todos</a></span></span></div></li></ol>` : `<ol class="dc-list">${empty}</ol>`}
 </section>
+<aside class="dc-bridge">
+<p class="dc-bridge-k">¿Y esto de qué te sirve?</p>
+<p class="dc-bridge-t">Lo que se cuenta acá es lo que uso para construir los sitios de mis clientes: rápidos, tuyos y hechos para durar.</p>
+<p class="dc-bridge-go"><a class="dc-btn" href="/#precios">Ver planes y precios <span aria-hidden="true">&#8594;</span></a><a class="dc-btn dc-btn--ghost" href="/proyectos/">Ver proyectos</a></p>
+</aside>
 <p class="dc-colophon">Cálido y resistente, como nuestras ideas.</p>
 </div>
 ${INDEX_FX}
+<script>document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.dc-bridge a')){var b=JSON.stringify({n:'cta:documents',p:location.pathname,l:'es',r:document.referrer});try{navigator.sendBeacon('/api/e',new Blob([b],{type:'application/json'}))}catch(err){}}})</script>
 ${SPECULATION}`;
 
   return page({
     title: `${SECTION} — Archivo editorial | IVAVALA`,
-    description: "Archivo editorial de IVAVALA: investigaciones, ensayos, observaciones técnicas, casos de proyectos reales y exploraciones de diseño.",
+    description: "Historias de internet y de cómo se construye, contadas para cualquiera, con demos que se pueden tocar. Por Ignacio Vavala, desarrollador web.",
     path: "/documents/",
     current: "index",
     // Las vistas filtradas canonizan al archivo entero y no se indexan solas.
@@ -294,12 +304,88 @@ function citer() {
     String(html)
       // La llamada a la referencia va antes del signo, no detras: "...Language." +
       // sup queda como un 1 pegado al punto vacio. Se mueve adelante.
-      .replace(/([.,;:!?])(\s*<sup><a href="#ref-\d+">)/g, "$2$1")
+      .replace(/([.,;:!?])\s*(<sup><a href="#ref-\d+">\d+<\/a><\/sup>)/g, "$2$1")
       .replace(/<sup><a href="#ref-(\d+)">/g, (m, n) => {
         if (seen.has(n)) return m;
         seen.add(n);
         return `<sup><a id="cite-${n}" href="#ref-${n}" aria-label="Referencia ${n}">`;
       });
+}
+
+// ── demo de capas ──────────────────────────────────────────────────────────
+// Una misma pagina chica (una panaderia de barrio) en tres estados: solo HTML,
+// HTML + CSS, y HTML + CSS + JavaScript. Va en un iframe con srcdoc: en la capa
+// 1 el navegador la dibuja con sus estilos de fabrica, como en 1991, sin que la
+// hoja del sitio se meta. sandbox sin allow-same-origin: el demo no ve la pagina.
+const LAYER_HTML = `<header><h1>Panadería del Barrio</h1><p>Pan de masa madre, todos los días desde las 7.</p></header>
+<h2>Hoy en el mostrador</h2>
+<ul>
+<li><span>Hogaza de masa madre</span> <b>$4.500</b> <button type="button">Agregar</button></li>
+<li><span>Medialunas, la docena</span> <b>$6.000</b> <button type="button">Agregar</button></li>
+<li><span>Pan de campo</span> <b>$3.800</b> <button type="button">Agregar</button></li>
+</ul>
+<p id="pedido">Tu pedido está vacío.</p>`;
+const LAYER_CSS = `body{margin:0;padding:22px;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6efe4;color:#2a2018}
+header{background:#2547f5;color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:18px}
+h1{margin:0;font-size:22px;letter-spacing:-.02em}
+header p{margin:4px 0 0;opacity:.85;font-size:14px}
+h2{margin:0 0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a7560}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:#fff;box-shadow:0 1px 0 rgba(42,32,24,.08)}
+li span{flex:1}
+b{font-variant-numeric:tabular-nums}
+button{border:0;border-radius:999px;background:#2a2018;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 13px;cursor:pointer;transition:background .2s}
+button:hover{background:#2547f5}
+#pedido{margin:16px 0 0;padding:10px 12px;border:1px dashed #c9b8a3;border-radius:10px;font-size:14px;color:#5b4a3a}`;
+const LAYER_JS = `var n=0,t=0,el=document.getElementById('pedido');
+document.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+var li=b.parentNode;n++;t+=+li.querySelector('b').textContent.replace(/\\D/g,'');
+el.textContent='Tu pedido: '+n+(n===1?' producto':' productos')+' · $'+t.toLocaleString('es-AR');
+b.textContent='Sumado';setTimeout(function(){b.textContent='Agregar'},900);
+parent.postMessage('dc-layers','*');});});`;
+const layerDoc = (l) =>
+  `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${l >= 2 ? `<style>${LAYER_CSS}</style>` : ""}</head><body>${LAYER_HTML}${l >= 3 ? `<script>${LAYER_JS}</script>` : ""}</body></html>`;
+const LAYER_STEPS = [
+  { k: "HTML", txt: "Solo HTML: el navegador ya sabe qué es un título, una lista y un botón. Se ve como en 1991, pero se entiende. El botón todavía no hace nada." },
+  { k: "+ CSS", txt: "Con CSS: el mismo documento, vestido. No cambió ni una línea del HTML; cambió cómo se ve." },
+  { k: "+ JavaScript", txt: "Con JavaScript: ahora el botón suma al pedido. La lógica va solo donde hace falta." },
+];
+
+function layersBlock(b) {
+  const data = JSON.stringify(LAYER_STEPS.map((x, i) => ({ ...x, doc: layerDoc(i + 1) }))).replace(/</g, "\\u003c");
+  return `<figure class="dc-layers dc-wide" data-l="3">
+<div class="dc-layers-head"><p class="dc-layers-k">Probalo</p><p class="dc-layers-t">Una página web son capas. Sacale y ponele capas a esta:</p>
+<div class="dc-layers-ctl" role="group" aria-label="Capas de la página">${LAYER_STEPS.map((x, i) => `<button type="button" data-l="${i + 1}" aria-pressed="${i === 2}"><span>${i + 1}</span>${esc(x.k)}</button>`).join("")}</div></div>
+<div class="dc-layers-stage"><iframe title="Demo: una página con sus capas" sandbox="allow-scripts" loading="lazy" srcdoc="${esc(layerDoc(3))}"></iframe></div>
+<figcaption class="dc-layers-cap" aria-live="polite">${esc(LAYER_STEPS[2].txt)}</figcaption>
+<script type="application/json" class="dc-layers-data">${data}</script>
+</figure>`;
+}
+
+// ── vida de cada tecnologia ───────────────────────────────────────────────
+function lifespanBlock(b, lang) {
+  const from = b.from, to = b.to, span = to - from;
+  const pct = (y) => (((y - from) / span) * 100).toFixed(2);
+  const ticks = [];
+  for (let y = Math.ceil(from / 10) * 10; y <= to; y += 10) ticks.push(`<span style="left:${pct(y)}%">${y}</span>`);
+  const now = lang === "en" ? "today" : "hoy";
+  return `<figure class="dc-life dc-wide">
+<ol class="dc-life-rows">${b.items
+    .map((it) => {
+      const alive = !it.end;
+      const end = it.end || to;
+      return `<li class="dc-life-row${alive ? " is-alive" : " is-dead"}"><span class="dc-life-n">${esc(it.name)}<small>${it.start}${alive ? ` &#8594; ${now}` : `–${it.end}`}</small></span><span class="dc-life-track"><span class="dc-life-bar" style="left:${pct(it.start)}%;width:${(((end - it.start) / span) * 100).toFixed(2)}%"></span></span></li>`;
+    })
+    .join("")}</ol>
+<div class="dc-life-axis" aria-hidden="true"><span class="dc-life-pad"></span><span class="dc-life-ticks">${ticks.join("")}</span></div>
+${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}
+</figure>`;
+}
+
+// ── cierre que lleva a contratar ──────────────────────────────────────────
+function ctaBlock(b) {
+  const a = (x, cls) => `<a class="${cls}" href="${esc(x.href)}"${linkAttrs(x.href)}>${esc(x.label)}${cls === "dc-btn" ? ' <span aria-hidden="true">&#8594;</span>' : ""}</a>`;
+  return `<aside class="dc-cta dc-wide"><p class="dc-cta-k"><span class="dc-mk" aria-hidden="true">IV</span> Ignacio Vavala · desarrollo web</p><p class="dc-cta-t">${esc(b.title)}</p><p class="dc-cta-p">${b.html}</p><p class="dc-cta-go">${a(b.primary, "dc-btn")}${b.secondary ? a(b.secondary, "dc-btn dc-btn--ghost") : ""}</p></aside>`;
 }
 
 function renderBlocks(blocks, lang) {
@@ -318,6 +404,9 @@ function renderBlocks(blocks, lang) {
           while (ids.has(id)) id += "-2";
           ids.add(id);
           if (b.t === "h2") toc.push({ id, text: b.text });
+          // Capitulo: el año grande arriba y el titulo con el aspecto de su capa.
+          if (b.t === "h2" && (b.year || b.era))
+            return `<h2 id="${id}" class="dc-ch"${b.era ? ` data-era="${esc(b.era)}"` : ""}>${b.year ? `<span class="dc-ch-y">${esc(b.year)}</span>` : ""}<span class="dc-ch-t">${esc(b.text)}</span></h2>`;
           return `<${b.t} id="${id}">${esc(b.text)}</${b.t}>`;
         }
         case "figure":
@@ -369,6 +458,12 @@ function renderBlocks(blocks, lang) {
             .join("")}</ul>`;
         case "hr":
           return `<hr class="dc-hr">`;
+        case "layers":
+          return layersBlock(b);
+        case "lifespan":
+          return lifespanBlock(b, lang);
+        case "cta":
+          return ctaBlock(b);
         default:
           return "";
       }
@@ -391,8 +486,10 @@ export function renderDocument(d, all, { dev }) {
   const subject = d.independent && esc(d.independent.subject);
   const pub = d.status === "published";
 
-  const header = `<header class="dc-dhead">
+  const header = `<header class="dc-dhead${d.poster ? " dc-dhead--art" : ""}">
+<div class="dc-dhead-tx">
 <p class="dc-meta">${metaLine(d, { minutes: true })}</p>
+${d.poster && d.poster.hook ? `<p class="dc-hook">${esc(d.poster.hook)}</p>` : ""}
 <h1 class="dc-title">${esc(d.title)}</h1>
 ${d.subtitle ? `<p class="dc-thesis">${esc(d.subtitle)}</p>` : ""}
 ${d.project ? `<p class="dc-project">${en ? "Project" : "Proyecto"}: <a href="${esc(d.project.url)}"${linkAttrs(d.project.url)}>${esc(d.project.name)} &#8599;</a></p>` : ""}
@@ -405,6 +502,8 @@ ${
       }</p>`
     : ""
 }
+</div>
+${d.poster ? `<div class="dc-dhead-art">${posterArt(d)}</div>` : ""}
 </header>`;
 
 
@@ -418,6 +517,31 @@ ${
       : "";
 
   // Marca en el indice la seccion que se esta leyendo (solo si hay indice).
+  // Lo que se mueve en el documento esta atado a la lectura, nada ambiental:
+  // - barra de progreso arriba;
+  // - el demo de capas (botones que cambian el srcdoc del iframe);
+  // - las barras de "vida" crecen cuando entran a la vista;
+  // - una llamada a referencia abre la fuente ahi mismo, sin saltar al pie;
+  // - los clics del cierre se miden (beacon propio + conversion de WhatsApp).
+  const docJs = `<script>(function(){
+var d=document,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ev(n){var b=JSON.stringify({n:n,p:location.pathname,l:d.documentElement.lang==='en'?'en':'es',r:d.referrer});try{if(navigator.sendBeacon&&navigator.sendBeacon('/api/e',new Blob([b],{type:'application/json'})))return}catch(e){}try{fetch('/api/e',{method:'POST',body:b,headers:{'content-type':'application/json'},keepalive:true})}catch(e){}}
+var bar=d.createElement('div');bar.className='dc-prog';bar.setAttribute('aria-hidden','true');d.body.appendChild(bar);
+var art=d.querySelector('.dc-doc'),raf=0;function prog(){raf=0;var r=art.getBoundingClientRect(),h=r.height-innerHeight;bar.style.transform='scaleX('+Math.max(0,Math.min(1,h>0?-r.top/h:1))+')'}
+addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(prog)},{passive:true});prog();
+[].forEach.call(d.querySelectorAll('.dc-layers'),function(f){var data=JSON.parse(f.querySelector('.dc-layers-data').textContent),fr=f.querySelector('iframe'),cap=f.querySelector('.dc-layers-cap'),bs=f.querySelectorAll('.dc-layers-ctl button'),used=0;
+f.classList.add('is-live');
+[].forEach.call(bs,function(b){b.addEventListener('click',function(){var l=+b.getAttribute('data-l');if(+f.getAttribute('data-l')===l)return;f.setAttribute('data-l',l);[].forEach.call(bs,function(x){x.setAttribute('aria-pressed',x===b)});fr.srcdoc=data[l-1].doc;cap.textContent=data[l-1].txt;if(!used){used=1;ev('doc:layers')}})})});
+addEventListener('message',function(e){if(e.data==='dc-layers'&&!window.__dcl){window.__dcl=1;ev('doc:layers:js')}});
+var lifes=d.querySelectorAll('.dc-life');if(lifes.length&&'IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -20% 0px'});[].forEach.call(lifes,function(l){l.classList.add('arm');io.observe(l)})}
+var pop=d.createElement('div');pop.className='dc-pop';pop.setAttribute('role','dialog');pop.hidden=true;d.body.appendChild(pop);var cur=null;
+function close(){pop.hidden=true;if(cur)cur.setAttribute('aria-expanded','false');cur=null}
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('sup a[href^="#ref-"]');if(a){var li=d.getElementById(a.getAttribute('href').slice(1));if(!li)return;e.preventDefault();if(cur===a){close();return}close();cur=a;a.setAttribute('aria-expanded','true');var c=li.cloneNode(true);var bk=c.querySelector('.dc-ref-back');if(bk)bk.remove();pop.innerHTML='<span class="dc-pop-n">['+a.textContent+']</span>'+c.innerHTML;pop.hidden=false;var r=a.getBoundingClientRect(),w=Math.min(340,innerWidth-24);pop.style.width=w+'px';pop.style.left=Math.max(12,Math.min(r.left+scrollX-w/2,scrollX+innerWidth-w-12))+'px';pop.style.top=(r.bottom+scrollY+10)+'px';return}if(cur&&!pop.contains(e.target))close();
+var ct=e.target.closest&&e.target.closest('.dc-cta a');if(ct){if(/wa\.me/.test(ct.href)){ev('whatsapp_click:documents');try{gtag('event','conversion',{send_to:'AW-18493149456/27xPCOGooJkdEJCinPJE'});gtag('event','whatsapp_click')}catch(err){}}else ev('cta:documents')}
+var br=e.target.closest&&e.target.closest('.dc-bridge a');if(br)ev('cta:documents')});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur){var a=cur;close();a.focus()}});
+})();</script>`;
+
   const tocJs = tocHtml
     ? `<script>(function(){if(!('IntersectionObserver' in window))return;var links={};[].forEach.call(document.querySelectorAll('.dc-toc a'),function(a){links[a.getAttribute('href').slice(1)]=a});var cur;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(cur)cur.removeAttribute('aria-current');cur=links[e.target.id];if(cur)cur.setAttribute('aria-current','true')}})},{rootMargin:'0px 0px -70% 0px'});[].forEach.call(document.querySelectorAll('.dc-text h2[id]'),function(h){if(links[h.id])io.observe(h)})})();</script>`
     : "";
@@ -469,7 +593,8 @@ ${signature}
 ${relatedHtml}
 ${pager}
 </div>
-${tocJs}`;
+${tocJs}
+${docJs}`;
 
   const url = ORIGIN + docPath(d);
   return page({

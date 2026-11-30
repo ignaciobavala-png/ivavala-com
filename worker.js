@@ -777,6 +777,7 @@ const EVENTS = new Set([
   "cta:hero", "cta:pill", "cta:nav", "cta:svcfoot", "cta:proyectos",
   "out:whatsapp", "out:mail", "out:github", "out:instagram",
   "instagram_click:nav", "instagram_click:menu", "instagram_click:contact", "instagram_click:other",
+  "whatsapp_click:documents", "cta:documents", "doc:layers", "doc:layers:js",
   "whatsapp_click:hero", "whatsapp_click:floating", "whatsapp_click:contact", "whatsapp_click:other",
   "tool:wa:link", "tool:wa:copy", "tool:wa:snippet", "tool:wa:cartel", "tool:wa:qr",
   "tool:mon:check", "tool:mon:sub", "tool:mon:confirm", "tool:mon:off",

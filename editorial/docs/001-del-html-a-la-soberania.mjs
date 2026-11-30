@@ -9,6 +9,7 @@ export default {
   category: "industry",
   theme: "Historia de la web",
   ogImage: "/img/documents/001-og.jpg",
+  poster: { hook: "¿Por qué la primera página web del mundo todavía se abre?", art: "layers" },
   date: "2026-11-29",
   title: "Del HTML a la soberanía",
   subtitle:
@@ -18,7 +19,10 @@ export default {
   intro:
     "Toda página web, por más compleja que parezca, es en el fondo un documento de texto con etiquetas. Esa idea tiene treinta y cinco años y sigue intacta. Encima de ella se apilaron capas: primero el estilo, después la lógica, después las herramientas para fabricar todo lo anterior más rápido. Entender ese orden ayuda a decidir sobre qué conviene construir hoy.",
   body: [
-    { t: "h2", text: "El documento: HTML" },
+    {
+      t: "layers",
+    },
+    { t: "h2", text: "El documento: HTML", year: "1991", era: "html" },
     {
       t: "p",
       html: "En 1989 Tim Berners-Lee, que trabajaba en el CERN, propuso un sistema para compartir documentos entre computadoras conectadas. En 1991 ese sistema ya estaba en línea: un servidor, un navegador y un lenguaje para marcar texto, el <em>HyperText Markup Language</em>.<sup><a href=\"#ref-1\">1</a></sup> La primera página explicaba el propio proyecto. El CERN la volvió a publicar en 2013 en su dirección original, y todavía se abre en cualquier navegador actual.<sup><a href=\"#ref-2\">2</a></sup>",
@@ -44,7 +48,7 @@ export default {
     },
 
     { t: "stack", items: ["html5"] },
-    { t: "h2", text: "El estilo: CSS" },
+    { t: "h2", text: "El estilo: CSS", year: "1996", era: "css" },
     {
       t: "p",
       html: "Mientras la web crecía, la gente quería páginas que además se vieran de cierta forma. Los navegadores empezaron a sumar etiquetas de presentación, como colores y tipografías metidas dentro del propio HTML, y el documento se fue ensuciando. En 1994 Håkon Wium Lie <a href=\"https://www.w3.org/People/howcome/p/cascade.html\" target=\"_blank\" rel=\"noopener\">propuso separar las dos cosas</a>: el HTML diría qué es cada parte y una hoja de estilos aparte diría cómo se ve.<sup><a href=\"#ref-5\">5</a></sup> En diciembre de 1996 <a href=\"https://www.w3.org/TR/REC-CSS1-961217\" target=\"_blank\" rel=\"noopener\">CSS nivel 1</a> se publicó como recomendación del W3C.<sup><a href=\"#ref-6\">6</a></sup>",
@@ -56,7 +60,7 @@ export default {
     { t: "pull", text: "Separar qué es una cosa de cómo se ve es la decisión de diseño más duradera de la web." },
 
     { t: "stack", items: ["css"] },
-    { t: "h2", text: "La lógica: JavaScript" },
+    { t: "h2", text: "La lógica: JavaScript", year: "1995", era: "js" },
     {
       t: "p",
       html: "En 1995 Netscape quería que las páginas pudieran reaccionar sin volver a pedirle todo al servidor. Brendan Eich escribió el primer prototipo de un lenguaje para el navegador en unos diez días. Se llamó Mocha, después LiveScript y, por razones de marketing, JavaScript. Llegó con Netscape Navigator 2.0.",
@@ -71,7 +75,7 @@ export default {
     },
 
     { t: "stack", items: ["javascript"] },
-    { t: "h2", text: "Las herramientas: librerías y frameworks" },
+    { t: "h2", text: "Las herramientas: librerías y frameworks", year: "2006", era: "tools" },
     {
       t: "p",
       html: "Cuando las páginas empezaron a parecerse a aplicaciones, escribir todo a mano se volvió lento, y las diferencias entre navegadores lo hacían peor. Aparecieron las librerías para tapar esas diferencias. jQuery, publicada en 2006, se volvió casi universal: una forma corta y uniforme de buscar elementos, reaccionar a eventos y pedir datos, que funcionaba igual en todos lados.",
@@ -94,17 +98,32 @@ export default {
       t: "stack",
       items: ["jquery", "nodedotjs", { name: "AngularJS", icon: "angular" }, "react", { name: "Vue", icon: "vue" }],
     },
-    { t: "h2", text: "Lo que dura y lo que no" },
+    { t: "h2", text: "Lo que dura y lo que no", year: "2020" },
     {
       t: "p",
       html: "La historia de la web también es una lista de cosas que desaparecieron. GeoCities, que alojaba millones de páginas personales, cerró en 2009. Google Reader, donde mucha gente leía la web, <a href=\"https://googleblog.blogspot.com/2013/03/a-second-spring-of-cleaning.html\" target=\"_blank\" rel=\"noopener\">cerró en 2013</a>.<sup><a href=\"#ref-12\">12</a></sup> Flash, que durante años fue la forma de hacer animación e interactividad en el navegador, <a href=\"https://www.adobe.com/products/flashplayer/end-of-life.html\" target=\"_blank\" rel=\"noopener\">dejó de tener soporte</a> a fines de 2020.<sup><a href=\"#ref-13\">13</a></sup> En los tres casos, lo que se había construido encima dependía de que un tercero siguiera queriendo sostenerlo.",
+    },
+    {
+      t: "lifespan",
+      from: 1990,
+      to: 2026,
+      caption: "Años de vida de cada tecnología. Las abiertas siguen; las que dependían de una empresa, no.",
+      items: [
+        { name: "HTML", start: 1991 },
+        { name: "GeoCities", start: 1994, end: 2009 },
+        { name: "JavaScript", start: 1995 },
+        { name: "Flash", start: 1996, end: 2020 },
+        { name: "CSS", start: 1996 },
+        { name: "Google Reader", start: 2005, end: 2013 },
+        { name: "AngularJS", start: 2010, end: 2021 },
+      ],
     },
     {
       t: "p",
       html: "Lo que sobrevivió tiene algo en común: no le pertenece a nadie. HTML, CSS y JavaScript son especificaciones abiertas, implementadas por varios navegadores que compiten entre sí, y con un compromiso explícito de no romper lo que ya existe. Una página escrita con esos estándares hace veinte años, en general, todavía se ve.",
     },
 
-    { t: "h2", text: "Soberanía sobre tu sitio" },
+    { t: "h2", text: "Soberanía sobre tu sitio", year: "Hoy" },
     {
       t: "p",
       html: "De todo esto saqué una regla para mi trabajo: el cimiento de un sitio tiene que ser lo que no depende de nadie. En la práctica eso significa algunas cosas concretas.",
@@ -125,6 +144,13 @@ export default {
     {
       t: "p",
       html: "Por eso, cuando un proyecto lo permite, empiezo por la base: HTML que dice qué es cada cosa, CSS que la presenta y JavaScript solo donde hace falta lógica. Las herramientas más grandes entran cuando el producto las necesita, no por costumbre. Un sitio construido así tarda más en envejecer, porque está hecho de lo único que en treinta y cinco años no dejó de funcionar.",
+    },
+    {
+      t: "cta",
+      title: "Esta página está hecha con lo mismo que te acabo de contar.",
+      html: "HTML, CSS y un poco de JavaScript, sin plataformas en el medio. Así construyo los sitios de mis clientes: el dominio y el código son tuyos, y duran. Si tu negocio necesita uno, hablemos.",
+      primary: { label: "Escribime por WhatsApp", href: "https://wa.me/5491127343775?text=Hola%20Ignacio%2C%20le%C3%AD%20el%20documento%20sobre%20HTML%20en%20ivavala.com%20y%20quer%C3%ADa%20consultarte%20por%20una%20web." },
+      secondary: { label: "Ver planes y precios", href: "/#precios" },
     },
   ],
   references: [

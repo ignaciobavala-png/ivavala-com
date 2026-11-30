@@ -18,6 +18,8 @@
 //   subtitle: "…",                  // tesis o bajada, opcional
 //   abstract: "…",                  // 1-2 oraciones: listado y meta description
 //   featured: false,                // destacado arriba del archivo
+//   poster: { hook: "¿…?", art: "layers" },  // portada del archivo: pregunta
+//                                   // gancho + ilustracion en CSS (ver POSTERS)
 //   cover: { src, alt, width, height, srcset?, sizes? },   // opcional
 //   ogImage: "/img/documents/…/og.jpg",                    // opcional (1200x630)
 //   independent: { subject: "Marca X" },  // estudio especulativo no encargado
@@ -47,7 +49,7 @@ export const CATEGORIES = {
 // Bloques del cuerpo. Cada uno es { t: "<tipo>", ...campos }.
 export const BLOCKS = {
   p: "{ html }",
-  h2: "{ text, id? }  — seccion; con 3 o mas se arma el indice",
+  h2: "{ text, id?, year?, era? }  — seccion; con 3 o mas se arma el indice. year: dato grande del capitulo; era: html|css|js|tools — el titulo toma el aspecto de esa capa",
   h3: "{ text, id? }",
   figure: "{ src, alt, width, height, caption?, credit?, wide?, srcset?, sizes? }",
   video: "{ sources: [{ src, type }], poster?, width, height, caption?, wide?, loop?, muted? }",
@@ -60,7 +62,13 @@ export const BLOCKS = {
   note: "{ html, label? }  — anotacion en linea, con filete azul",
   stack: "{ items: [\"html5\", { name, icon }] }  — marcas de tecnologias (editorial/icons.mjs)",
   hr: "{}",
+  layers: "{ caption? }  — demo en vivo: la misma pagina con solo HTML, + CSS y + JavaScript",
+  lifespan: "{ from, to, items: [{ name, start, end? }], caption? }  — vida de cada tecnologia; sin end sigue viva",
+  cta: "{ title, html, primary: { label, href }, secondary?: { label, href } }  — cierre que lleva a contratar",
 };
+
+// Ilustraciones de portada disponibles (en CSS, sin imagen): poster.art.
+export const POSTERS = ["layers"];
 
 export const pad = (n) => String(n).padStart(3, "0");
 export const docPath = (d) => `/documents/${pad(d.number)}-${d.slug}`;
@@ -78,11 +86,14 @@ export function validate(docs) {
     if (!CATEGORIES[d.category]) throw new Error(`${where}: categoria desconocida "${d.category}"`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date || "")) throw new Error(`${where}: date tiene que ser AAAA-MM-DD`);
     if (!d.title || !d.abstract) throw new Error(`${where}: faltan title o abstract`);
+    if (d.poster && d.poster.art && !POSTERS.includes(d.poster.art)) throw new Error(`${where}: poster.art desconocido "${d.poster.art}"`);
     if (!["draft", "published"].includes(d.status)) throw new Error(`${where}: status tiene que ser draft o published`);
     for (const b of d.body || []) {
       if (!BLOCKS[b.t]) throw new Error(`${where}: bloque desconocido "${b.t}"`);
       if ((b.t === "figure" || b.t === "video") && !(b.width && b.height)) throw new Error(`${where}: ${b.t} sin width/height`);
       if (b.t === "figure" && !("alt" in b)) throw new Error(`${where}: figure sin alt`);
+      if (b.t === "lifespan" && !(b.items || []).every((i) => i.name && Number.isInteger(i.start))) throw new Error(`${where}: lifespan con items sin name/start`);
+      if (b.t === "cta" && !(b.title && b.primary && b.primary.href)) throw new Error(`${where}: cta sin title o primary.href`);
     }
   }
   return docs;

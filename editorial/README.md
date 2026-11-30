@@ -15,7 +15,7 @@ sirve como archivo estático.
 
 ## Publicar un documento
 
-1. Crear `docs/001-slug.mjs` copiando la forma de `docs/000-especimen.mjs` (la
+1. Crear `docs/NNN-slug.mjs` copiando la forma de `docs/001-del-html-a-la-soberania.mjs` (la
    lista completa de campos está comentada en `model.mjs`). Arrancar con
    `status: "draft"`.
 2. Importarlo en `index.mjs` y sumarlo a la lista.
@@ -27,6 +27,26 @@ sirve como archivo estático.
 
 Si algo está mal armado (categoría inexistente, figura sin `alt` o sin medidas,
 número repetido) el Worker no arranca: falla en local, no en producción.
+
+## Formato visual (desde el 30/11/2026)
+
+Documents no es un archivo académico: cada documento se recorre como una muestra
+y termina llevando a contratar. Las piezas:
+
+- **Tapa en el archivo**: `poster: { hook, art }`. `hook` es la pregunta que
+  engancha (va grande en la tapa y arriba del título); `art` es una ilustración
+  en CSS (`"layers"` por ahora, ver `POSTERS` en `model.mjs`). Sin `poster`, la
+  tapa muestra el número.
+- **Capítulos**: un `h2` con `year` muestra el año grande arriba; con `era`
+  (`html`, `css`, `js`, `tools`) el título toma el aspecto de esa capa.
+- **`layers`**: demo en vivo de una página con solo HTML, + CSS y + JavaScript.
+- **`lifespan`**: barras con los años de vida de cada tecnología; sin `end`, sigue viva.
+- **`cta`**: cierre en azul con botón a WhatsApp (mide `whatsapp_click:documents`
+  y la conversión de Ads) y uno secundario (`cta:documents`).
+- Las llamadas a referencia abren la fuente en el lugar, sin saltar al pie.
+
+Lo que se mueve está atado a la lectura (barra de progreso, barras que crecen al
+entrar, el demo). Nada ambiental: ver la decisión de no usar gotas ni humedad.
 
 ## Imágenes y video
 
