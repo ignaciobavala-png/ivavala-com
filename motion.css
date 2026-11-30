@@ -598,6 +598,23 @@ body.flow-on::after{opacity:.35}
 .tr-track a{font-family:var(--display);font-size:clamp(1.7rem,3.6vw,3rem);font-weight:600;letter-spacing:-.04em;white-space:nowrap;color:var(--text);opacity:.78;text-decoration:none;transition:opacity .2s,color .2s}
 .tr-track a:hover{opacity:1;color:var(--accent);text-decoration:none}
 @keyframes tr-slide{to{transform:translateX(-50%)}}
+/* Logos en vez de nombres. Cada archivo es solo la silueta (alfa) y se pinta
+   con el color del texto vía mask: todas las marcas quedan de una tinta, en
+   cualquier tema, y en hover toman el acento. Alto por logo (--h, en px a
+   escala 1) compensado a ojo: un wordmark ancho y fino necesita menos alto que
+   un símbolo cuadrado y macizo para pesar lo mismo. --r = ancho/alto. */
+.tr-belt{--s:.82}
+@media(min-width:700px){.tr-belt{--s:1}}
+@media(min-width:1200px){.tr-belt{--s:1.18}}
+.tr-track a.tr-lg{display:flex;align-items:center;gap:calc(10px*var(--s));font-size:calc(17px*var(--s));letter-spacing:-.03em}
+.tr-logo{display:block;flex:none;height:calc(var(--h)*1px*var(--s));aspect-ratio:var(--r);background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.tr-sonica{--m:url(/img/clientes/sonica.webp);--h:38;--r:4.188}
+.tr-labitconf{--m:url(/img/clientes/labitconf.webp);--h:28;--r:7.846}
+.tr-manso{--m:url(/img/clientes/manso.webp);--h:40;--r:1.539}
+.tr-pampa{--m:url(/img/clientes/pampa.webp);--h:40;--r:4.38}
+.tr-malasana{--m:url(/img/clientes/malasana.webp);--h:32;--r:2.824}
+.tr-reunata{--m:url(/img/clientes/reunata.webp);--h:40;--r:4.4}
+.tr-torres{--m:url(/img/clientes/torres.webp);--h:34;--r:1.436}
 @media(prefers-reduced-motion:reduce){.tr-track{animation:none;flex-wrap:wrap;width:auto}.tr-track ul:nth-child(2){display:none}.tr-belt{-webkit-mask-image:none;mask-image:none}}
 
 /* ── Tipografía: Unbounded (ancha, tech) + grano de película ─────────────── */
