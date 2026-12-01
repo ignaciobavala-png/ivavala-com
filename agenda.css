@@ -1,34 +1,94 @@
-/* Modal de agenda de videollamada. Usa las variables de la home. */
-.ag{margin:auto;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;font-family:var(--sans)}
-.ag::backdrop{background:rgba(4,10,16,.72)}
-.ag-in{padding:1.4rem 1.4rem 1.2rem;display:flex;flex-direction:column;gap:1rem}
-.ag-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
-.ag-h{font-family:var(--display);font-size:1.25rem;font-weight:600;margin:0}
-.ag-sub{margin:.25rem 0 0;color:var(--dim);font-size:.85rem;line-height:1.45}
-.ag-x{background:none;border:1px solid var(--border);color:var(--dim);border-radius:6px;width:2rem;height:2rem;cursor:pointer;font-size:1.1rem;line-height:1;flex:none}
+/* Momento de agendar. Usa las variables de la home (tema claro y oscuro). */
+.ag{margin:auto;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:16px;padding:0;width:min(500px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;overscroll-behavior:contain;font-family:var(--sans);box-shadow:0 30px 80px -20px rgba(4,10,16,.45)}
+.ag::backdrop{background:rgba(4,10,16,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ag[open]{animation:ag-in .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes ag-in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.ag-in{padding:1.25rem 1.4rem 1.3rem;display:flex;flex-direction:column;gap:1.1rem}
+
+/* Quien esta del otro lado */
+.ag-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.ag-me{display:flex;align-items:center;gap:.75rem;min-width:0}
+.ag-me b{display:block;font-size:.95rem;font-weight:650}
+.ag-me span{display:block;font-size:.8rem;color:var(--dim)}
+.ag-av{position:relative;flex:none;width:48px;height:48px}
+.ag-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--card);box-shadow:0 0 0 1px var(--border)}
+.ag-av i{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid var(--card)}
+.ag-x{background:none;border:1px solid var(--border);color:var(--dim);border-radius:50%;width:2.2rem;height:2.2rem;cursor:pointer;font-size:1.15rem;line-height:1;flex:none}
 .ag-x:hover{color:var(--text);border-color:var(--dim)}
-.ag-k{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 .5rem}
-.ag-days{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.35rem;scrollbar-width:thin}
-.ag-day,.ag-t{font-family:var(--mono);font-size:.74rem;background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:6px;cursor:pointer;padding:.55rem .7rem;text-align:center}
-.ag-day{flex:none;min-width:4.4rem;line-height:1.3}
-.ag-day b{display:block;font-size:.85rem}
+
+.ag-body{display:flex;flex-direction:column;gap:1.05rem}
+.ag-h{text-transform:none;font-family:var(--display);font-size:clamp(1.45rem,4.6vw,1.75rem);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:0}
+.ag-chip{align-self:flex-start;margin:-.35rem 0 0;padding:.3rem .65rem;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.04em}
+.ag-gets{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.ag-gets li{position:relative;padding-left:1.5rem;font-size:.9rem;line-height:1.4;color:var(--text)}
+.ag-gets li::before{content:"";position:absolute;left:.1rem;top:.32em;width:.75rem;height:.42rem;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+
+.ag-k{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 .5rem}
+.ag-days{display:flex;gap:.45rem;overflow-x:auto;padding:.1rem .1rem .4rem;scrollbar-width:thin;scroll-snap-type:x proximity}
+.ag-day,.ag-t,.ag-more{font-family:var(--mono);font-size:.78rem;background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:10px;cursor:pointer;padding:.6rem .7rem;text-align:center;transition:border-color .15s,background .15s,transform .15s}
+.ag-day{flex:none;min-width:4.3rem;line-height:1.3;scroll-snap-align:start}
+.ag-day span{font-size:.68rem;color:var(--dim)}
+.ag-day b{display:block;font-size:1.05rem}
 .ag-day:hover,.ag-t:hover{border-color:var(--accent)}
 .ag-day[aria-pressed="true"],.ag-t[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--btn-text);font-weight:700}
-.ag-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2rem,1fr));gap:.4rem}
+.ag-day[aria-pressed="true"] span{color:inherit;opacity:.85}
+.ag-t[aria-pressed="true"]{transform:scale(1.04)}
+.ag-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
 .ag-t small{display:block;font-size:.62rem;opacity:.7;margin-top:.1rem}
+.ag-more{grid-column:1/-1;background:none;border-style:dashed;color:var(--dim)}
+.ag-more:hover{color:var(--text)}
+.ag-times.nudge{animation:ag-nudge .4s}
+@keyframes ag-nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
 .ag-f{display:flex;flex-direction:column;gap:.6rem}
-.ag-f input,.ag-f textarea{width:100%;box-sizing:border-box;background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:.7rem .8rem;font:inherit;font-size:.9rem}
-.ag-f input:focus,.ag-f textarea:focus{outline:none;border-color:var(--accent)}
-.ag-f textarea{min-height:4.2rem;resize:vertical}
+.ag-lab{display:flex;flex-direction:column;gap:.3rem}
+.ag-lab span{font-size:.78rem;color:var(--dim)}
+.ag-f input,.ag-f textarea{width:100%;box-sizing:border-box;background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:.75rem .85rem;font:inherit;font-size:16px}
+.ag-f input:focus,.ag-f textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.ag-f textarea{resize:vertical}
 .ag-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
-.ag-pick{margin:0;padding:.6rem .8rem;border:1px dashed var(--border);border-radius:6px;font-family:var(--mono);font-size:.78rem;color:var(--accent)}
-.ag-go{background:var(--accent);color:var(--btn-text);border:0;border-radius:6px;padding:.85rem 1rem;font-family:var(--mono);font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.ag-go:hover:not(:disabled){filter:brightness(1.12)}
+.ag-go{display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--btn-text);border:0;border-radius:10px;padding:.95rem 1rem;font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.06em;cursor:pointer;opacity:.55;transition:opacity .2s,filter .2s;text-decoration:none}
+.ag-go.is-ready{opacity:1}
+.ag-go:hover:not(:disabled){filter:brightness(1.1);text-decoration:none}
 .ag-go:disabled{opacity:.5;cursor:default}
-.ag-st{margin:0;font-size:.82rem;color:var(--dim);min-height:1.2em}
+.ag-st{margin:0;font-size:.84rem;color:var(--dim);min-height:1.2em}
+.ag-st:empty{display:none}
 .ag-st.err{color:var(--accent2)}
-.ag-st a{color:var(--link)}
-.ag-ok{text-align:center;padding:1.2rem .4rem}
-.ag-ok b{display:block;font-family:var(--display);font-size:1.15rem;margin-bottom:.4rem}
-.ag-ok p{margin:.3rem 0;color:var(--dim);font-size:.88rem;line-height:1.5}
+.ag-alt{margin:0;padding-top:.9rem;border-top:1px solid var(--border);font-size:.88rem;color:var(--dim);text-align:center}
+.ag-alt a{color:var(--link);font-weight:600}
 .ag-empty{color:var(--dim);font-size:.88rem;margin:0}
+
+/* Confirmacion: el momento que tiene que sentirse bien */
+.ag-ok{display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center;padding:.6rem 0 .2rem}
+.ag-ck{width:64px;height:64px}
+.ag-ck circle{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:151;stroke-dashoffset:151;animation:ag-draw .55s ease-out forwards}
+.ag-ck path{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:36;stroke-dashoffset:36;animation:ag-draw .35s .45s ease-out forwards}
+@keyframes ag-draw{to{stroke-dashoffset:0}}
+.ag-okh{text-transform:none;font-family:var(--display);font-size:clamp(1.35rem,4.4vw,1.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0;outline:none}
+.ag-okh::first-letter{text-transform:uppercase}
+.ag-ticket{display:grid;grid-template-columns:auto 1fr;width:100%;border:1px solid var(--border);border-radius:14px;overflow:hidden;text-align:left;animation:ag-in .5s .3s both cubic-bezier(.2,.8,.2,1)}
+.ag-ticket>div:first-child{display:flex;flex-direction:column;justify-content:center;gap:.1rem;padding:1rem 1.2rem;background:var(--accent);color:var(--btn-text);font-family:var(--mono)}
+.ag-ticket>div:first-child span{font-size:.72rem;opacity:.85}
+.ag-ticket>div:first-child b{font-size:1.5rem;letter-spacing:-.02em}
+.ag-ticket>div:last-child{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:.7rem;align-items:center;padding:1rem;border-left:2px dashed var(--border)}
+.ag-ticket .ag-av{grid-row:1/3;width:40px;height:40px}
+.ag-ticket>div:last-child b{font-size:.92rem}
+.ag-ticket>div:last-child a{font-size:.82rem;color:var(--link)}
+.ag-okp{margin:0;color:var(--dim);font-size:.88rem;line-height:1.5}
+.ag-acts{display:grid;gap:.5rem;width:100%}
+.ag-ghost{background:none;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:.85rem 1rem;font-family:var(--mono);font-size:.78rem;cursor:pointer}
+.ag-ghost:hover{border-color:var(--dim)}
+
+/* En el telefono: hoja que sube desde abajo, con el pulgar a mano */
+@media (max-width:560px){
+ .ag{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:18px 18px 0 0;border-bottom:0;max-height:92svh}
+ .ag[open]{animation:ag-up .34s cubic-bezier(.2,.8,.2,1)}
+ .ag-in{padding:1.1rem 1.1rem calc(1.1rem + env(safe-area-inset-bottom))}
+ .ag-times{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@keyframes ag-up{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){
+ .ag[open],.ag-ticket,.ag-times.nudge{animation:none}
+ .ag-ck circle,.ag-ck path{animation:none;stroke-dashoffset:0}
+ .ag-t[aria-pressed="true"]{transform:none}
+}
