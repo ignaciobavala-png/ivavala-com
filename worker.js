@@ -786,6 +786,10 @@ const EVENTS = new Set([
   "advisor:start", "advisor:ask", "advisor:lead",
   "advisor:plan:landing", "advisor:plan:backend", "advisor:plan:comercio",
   "advisor:call:landing", "advisor:call:backend", "advisor:call:comercio", "advisor:call:chat",
+  // Embudo del momento de contacto (agenda.js): abrir, elegir dia y hora,
+  // reservar, o salir por WhatsApp desde el modal.
+  "agenda:open", "agenda:day", "agenda:slot", "agenda:booked", "agenda:error", "agenda:expand", "agenda:wa",
+  "whatsapp_click:agenda",
 ]);
 
 // Del referrer se guarda solo el host: alcanza para saber de donde llega la

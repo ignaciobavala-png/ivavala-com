@@ -758,8 +758,12 @@ watch(hero,'hero');watch(form,'form');
     var t = e.target && e.target.closest ? e.target : null;
     if(!t) return;
     if(t.closest('.pl-go')) ev('call:' + t.closest('.pl').getAttribute('data-plan'));
-    if(t.closest('a[href*="wa.me"]')){
+    // Book buttons are wa.me links that agenda.js turns into the booking modal:
+    // not a WhatsApp exit and not a conversion.
+    var wa = t.closest('.pl-go, .g2-call') ? null : t.closest('a[href*="wa.me"]');
+    if(wa){
       ev('out:whatsapp');
+      if(wa.closest('.ag')) ev('whatsapp_click:agenda');
       // Conversion de Ads por clic en WhatsApp: unico listener que la manda.
       if(!e.__waConv){ e.__waConv = 1; try{ gtag('event','conversion',{send_to:'AW-18493149456/27xPCOGooJkdEJCinPJE'}); gtag('event','whatsapp_click'); }catch(err){} }
     }
@@ -819,7 +823,7 @@ watch(hero,'hero');watch(form,'form');
 
 <script src="/motion.js?v=28"></script>
 <script src="/assistant.js?v=13" defer></script>
-<script src="/agenda.js?v=4" defer></script>
+<script src="/agenda.js?v=5" defer></script>
 <script src="/carousel.js?v=6"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsInit&amp;render=explicit" async defer></script>
 </body>

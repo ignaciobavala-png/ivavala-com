@@ -96,7 +96,7 @@
    b.append(el('span',null,wd.replace('.','')),el('b',null,dn),el('span',null,mo.replace('.','')));
    b.addEventListener('click',function(){
     [].forEach.call(days.children,function(x){x.setAttribute('aria-pressed','false')});
-    b.setAttribute('aria-pressed','true');drawTimes(k);
+    b.setAttribute('aria-pressed','true');drawTimes(k);track('agenda:day');
    });
    days.append(b);
   });
@@ -108,7 +108,7 @@
    if(!sameTz)b.append(el('small',null,L.yours+' '+fLocal.format(d)));
    b.addEventListener('click',function(){
     [].forEach.call(times.children,function(x){x.setAttribute('aria-pressed','false')});
-    b.setAttribute('aria-pressed','true');slot=s;
+    b.setAttribute('aria-pressed','true');slot=s;track('agenda:slot');
     pickEl.textContent=L.slotWord+': '+fDay.format(d)+' · '+fHour.format(d)+' (AR)';pickEl.hidden=false;
    });
    times.append(b);
@@ -123,7 +123,7 @@
   if(!slot){st.className='ag-st err';st.textContent=L.pick;return}
   if(!nombre||(!okMail&&!okTel)){st.className='ag-st err';st.textContent=L.bad;return}
   go.disabled=true;st.textContent=L.sending;
-  var fail=function(msg){go.disabled=false;st.className='ag-st err';st.textContent=msg||L.err;if(!msg){st.append(' ',waLink())}};
+  var fail=function(msg){go.disabled=false;track('agenda:error');st.className='ag-st err';st.textContent=msg||L.err;if(!msg){st.append(' ',waLink())}};
   var post=function(token){
    fetch('/api/agenda',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
     slot:slot,nombre:nombre,contacto:c,nota:f.nota.value.trim(),plan:planName,lang:EN?'en':'es',

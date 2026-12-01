@@ -771,12 +771,14 @@ watch(hero,'hero');watch(form,'form');
   document.addEventListener('click', function(e){
     var t = e.target && e.target.closest ? e.target : null;
     if(!t) return;
-    var wa = t.closest('a[href*="wa.me"]');
+    // Los botones de agendar son links a wa.me que agenda.js intercepta para
+    // abrir el modal: no son una salida a WhatsApp ni una conversion.
+    var wa = t.closest('.pl-go, .g2-call') ? null : t.closest('a[href*="wa.me"]');
     if(t.closest('.pl-go')) ev('call:' + t.closest('.pl').getAttribute('data-plan'));
     if(wa){
       ev('out:whatsapp');
       // De que puerta salio: el total de out:whatsapp queda igual que antes.
-      ev(wa.closest('.hero-cta') ? 'whatsapp_click:hero' : wa.closest('#cta-pill') ? 'whatsapp_click:floating' : wa.closest('#contacto') ? 'whatsapp_click:contact' : 'whatsapp_click:other');
+      ev(wa.closest('.ag') ? 'whatsapp_click:agenda' : wa.closest('.hero-cta') ? 'whatsapp_click:hero' : wa.closest('#cta-pill') ? 'whatsapp_click:floating' : wa.closest('#contacto') ? 'whatsapp_click:contact' : 'whatsapp_click:other');
       // Conversion de Ads por clic en WhatsApp (otra accion que la del
       // formulario). Este es el unico listener que la manda; la marca en el
       // evento corta cualquier segundo paso del mismo clic.
@@ -845,7 +847,7 @@ watch(hero,'hero');watch(form,'form');
 
 <script src="/motion.js?v=28"></script>
 <script src="/assistant.js?v=13" defer></script>
-<script src="/agenda.js?v=4" defer></script>
+<script src="/agenda.js?v=5" defer></script>
 <script src="/carousel.js?v=6"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsInit&amp;render=explicit" async defer></script>
 </body>
