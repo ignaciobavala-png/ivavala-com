@@ -1,5 +1,30 @@
 # Cambios del portafolio
 
+## 2026-12-02 — Portal de clientes, fase 1 (`/clientes`)
+
+- Módulo nuevo `portal/` (handler, render, paquetes, fechas, CSS), conectado en
+  `worker.js` y excluido de los assets en `.assetsignore`.
+- Solo entran **invitados**: el mail tiene que tener un proyecto activo. Ingreso
+  por link mágico (30 min, un solo uso; el de la invitación vale 7 días). El GET
+  del link muestra un botón y el POST lo canjea, igual que `/baja`, para que los
+  antivirus no gasten el link. Sesión de 30 días en cookie HttpOnly; en D1 solo
+  el sha256. CSRF por `Origin` en todo POST.
+- Admin = `PORTAL_ADMINS` (lista separada por comas) o, sin esa var, `DEST`.
+- **Paquetes con plazos fijos** en `portal/paquetes.mjs` (Landing 13, Landing con
+  backend 26, Comercio grande 41 días hábiles). Las etapas se copian al crear el
+  proyecto: cambiar el paquete no mueve los proyectos en curso.
+- Cada etapa tiene **turno**: si es mío, el plazo corre; si es del cliente
+  (aprobación o pausa porque espero material), mi plazo no corre. Reanudar una
+  pausa corre el vencimiento lo que duró la pausa. "Pedir cambios" me da 2 días
+  hábiles y después la aprobación vuelve con su plazo completo.
+- Material por checklist del paquete, en R2 privado (`ivavala-portal`, binding
+  `PORTAL`): 25 MB por archivo, tipo validado por extensión, descarga siempre
+  como adjunto con `CSP: sandbox`. Las imágenes no se comprimen a propósito:
+  son el material fuente del sitio.
+- Hilo por proyecto con la bitácora (aprobaciones, pausas, plazos movidos)
+  intercalada. Mails al cliente por Resend; avisos a mí por el binding.
+- Migración `0008_portal.sql`. Feriados todavía no se descuentan.
+
 ## 2026-11-29 — Fuera el enlace "Feed" del pie de Documents
 
 - El pie tenía un "Feed" que apuntaba a `/documents/feed.xml`: para un lector de

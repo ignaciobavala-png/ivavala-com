@@ -5,6 +5,7 @@ import { CAMPANA_HOTELES_FRIO } from "./private/campana-hoteles-frio.mjs";
 import { CAMPANA_HOSTELS_PATAGONIA } from "./private/campana-hostels-patagonia.mjs";
 import { handleChat, handleChatLead, handleChatBrief } from "./chatbot.mjs";
 import { handleDocuments, isDocumentsPath, documentsSitemap } from "./editorial/handler.mjs";
+import { handlePortal, isPortalPath } from "./portal/handler.mjs";
 // Redirige HTTP -> HTTPS y www -> apex, sirve robots.txt / sitemap.xml,
 // y mantiene fuera del indice cualquier hostname que no sea el canonico.
 const CANONICAL = "ivavala.com";
@@ -22,6 +23,7 @@ User-agent: *
 Content-Signal: search=yes,ai-input=yes
 Allow: /
 Disallow: /panel
+Disallow: /clientes
 Disallow: /api/
 
 Sitemap: ${ORIGIN}/sitemap.xml
@@ -680,8 +682,17 @@ const chatDeps = (env, ctx) => ({
   acuseReply: ACUSE_REPLY,
 });
 
+// Portal de clientes: lo mismo que usa el resto del sitio, inyectado.
+// Los mails al cliente salen por Resend; los avisos a mi, por el binding.
+const portalDeps = (env, ctx, url) => ({
+  allowRate, ipOf, oneLine, isEmail, DEST,
+  origin: env.ENV === "dev" ? url.origin : ORIGIN,
+  enviarResend: (m) => enviarResend(env, m),
+  notifyMe: (m) => notifyChatLead(env, m),
+});
+
 // ── rate limit y utilidades compartidas ───────────────────────────────
-const RATE = { throw: 5, fish: 8, admin: 5, ev: 80, contacto: 3, mon: 6, monsub: 3, montok: 30, chat: 20, chatg: 250, chatlead: 2, chatmail: 1, chatbrief: 4, agenda: 3 };// por IP cada 5 minutos
+const RATE = { throw: 5, fish: 8, admin: 5, ev: 80, contacto: 3, mon: 6, monsub: 3, montok: 30, chat: 20, chatg: 250, chatlead: 2, chatmail: 1, chatbrief: 4, agenda: 3, portal_login: 6, portal_mail: 3 };// por IP cada 5 minutos
 
 const safeEqual = (a, b) => {
   if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
@@ -1184,6 +1195,8 @@ async function route(request, env, ctx) {
     if (url.pathname === "/robots.txt") return text(ROBOTS_OK, "text/plain");
     if (url.pathname === "/llms.txt") return text(LLMS, "text/plain");
     if (url.pathname === "/sitemap.xml") return text(SITEMAP.replace("</urlset>", documentsSitemap() + "</urlset>"), "application/xml");
+
+    if (isPortalPath(url.pathname)) return handlePortal(request, env, ctx, portalDeps(env, ctx, url));
 
     // IVAVALA DOCUMENTS: archivo editorial renderizado desde editorial/.
     if (isDocumentsPath(url.pathname)) return handleDocuments(request, env, url);
