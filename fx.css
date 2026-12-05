@@ -169,12 +169,20 @@
  .pc-word{order:-2;font-size:clamp(2.6rem,15vw,4.4rem);margin-bottom:.4rem}
  .js .pc-steps{min-height:0;display:grid;gap:1.4rem}
  .js .pc-steps li{position:relative;opacity:.45;transform:none;filter:none}
- /* placas pegadas arriba mientras los pasos pasan por debajo: sin esto la
-    animación se iba de pantalla antes de terminar de leer */
+ /* misma mecánica que Servicios en el celular: la pila queda fija arriba en
+    una franja de alto acotado, los pasos pasan por debajo (todos legibles) y
+    se activa el que cruza el centro. La palabra grande sobra: las etiquetas
+    de las placas ya dicen la etapa. */
+ .pc-word{display:none}
  .pc-info{z-index:1}
- .js .pc-stack{position:sticky;top:62px;z-index:3;background:#121116;box-shadow:0 22px 22px -8px #121116}
- .js .pc-steps li{min-height:42svh}
- .js .pc-steps li:last-child{min-height:30svh}
+ .js .pc-stack{--h:min(38svh,300px);position:sticky;top:74px;z-index:3;height:var(--h);--g:calc(var(--h)*.13);margin-bottom:10px;background:#121116}
+ .js .pc-stack::before{content:"";position:absolute;left:-20px;right:-20px;bottom:100%;height:26px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);pointer-events:none}
+ .js .pc-stack::after{content:"";position:absolute;left:-20px;right:-20px;top:100%;height:22px;background:linear-gradient(#121116,transparent);pointer-events:none}
+ .js .pc-plate{width:calc(var(--h)*.42)}
+ .js .pc-lab{left:calc(40% + var(--h)*.31)}
+ .js .pc-steps{gap:0}
+ .js .pc-steps li{min-height:34svh;padding:6px 0 24px;transition:opacity .4s}
+ .js .pc-steps li:last-child{min-height:40svh}
  .js .pc-steps li.on{opacity:1}
  .pc-count{display:none}
 }

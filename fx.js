@@ -23,7 +23,7 @@
 
 /* Proceso: el avance del scroll dentro de .pc-track elige el paso activo,
    escribe la palabra letra a letra y arma la pila (--e de 1 a 0 en el último
-   paso). En el celular la sección no se fija y avanza con una línea al 60%. */
+   paso). En el celular la pila queda fija y avanza con una línea al 57%. */
 (()=>{
  const track=document.querySelector('.pc-track');
  if(!track)return;
@@ -60,8 +60,8 @@
    k=Math.min(n-1,Math.floor(p*n));lp=Math.min(1,p*n-k);
   }else{
    // celular: las placas quedan pegadas arriba y los pasos pasan por debajo;
-   // manda el paso que cruzó la línea al 62% de la pantalla
-   const line=innerHeight*.62;k=0;
+   // manda el paso que cruzó la franja del centro (igual que Servicios)
+   const line=innerHeight*.57;k=0;
    steps.forEach((el,j)=>{if(el.getBoundingClientRect().top<line)k=j});
    const lr=steps[k].getBoundingClientRect();
    lp=cl((line-lr.top)/Math.max(lr.height,innerHeight*.3));p=(k+lp)/n;
