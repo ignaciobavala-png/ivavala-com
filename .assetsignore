@@ -25,6 +25,5 @@ backups/**
 
 private/**
 chatbot.mjs
-editorial/**
 portal/**
 mcp/**

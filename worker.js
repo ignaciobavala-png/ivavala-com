@@ -4,7 +4,6 @@ import { CAMPANA_PROFESIONALES } from "./private/campana-profesionales-landing.m
 import { CAMPANA_HOTELES_FRIO } from "./private/campana-hoteles-frio.mjs";
 import { CAMPANA_HOSTELS_PATAGONIA } from "./private/campana-hostels-patagonia.mjs";
 import { handleChat, handleChatLead, handleChatBrief } from "./chatbot.mjs";
-import { handleDocuments, isDocumentsPath, documentsSitemap } from "./editorial/handler.mjs";
 import { handlePortal, isPortalPath } from "./portal/handler.mjs";
 // Redirige HTTP -> HTTPS y www -> apex, sirve robots.txt / sitemap.xml,
 // y mantiene fuera del indice cualquier hostname que no sea el canonico.
@@ -93,8 +92,6 @@ const LLMS = `# Ignacio Vavala
 - ${ORIGIN}/privacidad/ — politica de privacidad
 - ${ORIGIN}/proyectos/ — proyectos en produccion, filtrables por tipo
 - ${ORIGIN}/en/proyectos/ — projects (english)
-- ${ORIGIN}/documents/ — IVAVALA DOCUMENTS, archivo editorial (investigacion,
-  ensayos, casos de proyectos y diseno especulativo). Feed: ${ORIGIN}/documents/feed.xml
 `;
 
 const ROBOTS_BLOCK = `User-agent: *
@@ -788,7 +785,6 @@ const EVENTS = new Set([
   "cta:hero", "cta:pill", "cta:nav", "cta:svcfoot", "cta:proyectos",
   "out:whatsapp", "out:mail", "out:github", "out:instagram",
   "instagram_click:nav", "instagram_click:menu", "instagram_click:contact", "instagram_click:other",
-  "whatsapp_click:documents", "cta:documents", "doc:layers", "doc:layers:js",
   "whatsapp_click:hero", "whatsapp_click:floating", "whatsapp_click:contact", "whatsapp_click:other",
   "tool:wa:link", "tool:wa:copy", "tool:wa:snippet", "tool:wa:cartel", "tool:wa:qr",
   "tool:mon:check", "tool:mon:sub", "tool:mon:confirm", "tool:mon:off",
@@ -1134,7 +1130,7 @@ async function route(request, env, ctx) {
     // para verificar deploys, pero no compiten en el indice.
     if (!isCanonical && url.hostname.endsWith(".workers.dev")) {
       if (url.pathname === "/robots.txt") return text(ROBOTS_BLOCK, "text/plain");
-      const res = isDocumentsPath(url.pathname) ? await handleDocuments(request, env, url) : await env.ASSETS.fetch(request);
+      const res = await env.ASSETS.fetch(request);
       const out = new Response(res.body, res);
       out.headers.set("x-robots-tag", "noindex, nofollow");
       return out;
@@ -1188,18 +1184,16 @@ async function route(request, env, ctx) {
 
     // La botella se dio de baja: 410 para que los buscadores la saquen del
     // indice en vez de seguir reintentando como con un 404.
-    if (/^\/(en\/)?piezas\/botella(\.html)?\/?$/.test(url.pathname) || url.pathname.startsWith("/api/juegos/botella")) {
+    // Lo mismo para IVAVALA DOCUMENTS, que se saco el 05/12/2026.
+    if (/^\/(en\/)?piezas\/botella(\.html)?\/?$/.test(url.pathname) || url.pathname.startsWith("/api/juegos/botella") || /^\/documents(\/|$)/.test(url.pathname)) {
       return new Response("Gone", { status: 410, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex" } });
     }
 
     if (url.pathname === "/robots.txt") return text(ROBOTS_OK, "text/plain");
     if (url.pathname === "/llms.txt") return text(LLMS, "text/plain");
-    if (url.pathname === "/sitemap.xml") return text(SITEMAP.replace("</urlset>", documentsSitemap() + "</urlset>"), "application/xml");
+    if (url.pathname === "/sitemap.xml") return text(SITEMAP, "application/xml");
 
     if (isPortalPath(url.pathname)) return handlePortal(request, env, ctx, portalDeps(env, ctx, url));
-
-    // IVAVALA DOCUMENTS: archivo editorial renderizado desde editorial/.
-    if (isDocumentsPath(url.pathname)) return handleDocuments(request, env, url);
 
     return withAssetCache(url, await env.ASSETS.fetch(request));
   }

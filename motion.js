@@ -313,7 +313,7 @@
   vec2 r=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*1.3),fbm(p+3.*q+vec2(8.3,2.8)-t));
   float f=fbm(p+3.*r);
   vec2 mp=(M-.5)*vec2(R.x/R.y,1.)*pk;float m=exp(-length(p-mp)*1.6);f+=m*.22;
-  vec3 base=vec3(.965,.969,.984),cob=vec3(.145,.278,.96),vio=vec3(.49,.36,1.),sky=vec3(.22,.74,.97);
+  vec3 base=vec3(.969,.961,.941),cob=vec3(.36,.44,.86),vio=vec3(.62,.56,.93),sky=vec3(.97,.72,.55);
   vec3 c=base;
   c=mix(c,cob,min(1.,smoothstep(.35,.95,f)*.33*Q));
   c=mix(c,vio,min(1.,smoothstep(.45,1.,r.x)*.26*Q));

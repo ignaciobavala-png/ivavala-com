@@ -61,7 +61,7 @@
  function shortDay(d){return fDay.format(d).replace(/[.,]/g,'')}
  function longDay(d){return fLong.format(d).replace(/,/g,'')}
 
- var link=document.createElement('link');link.rel='stylesheet';link.href='/agenda.css?v=4';document.head.appendChild(link);
+ var link=document.createElement('link');link.rel='stylesheet';link.href='/agenda.css?v=5';document.head.appendChild(link);
 
  var dlg,days,times,form,st,go,chip,waA,okBox,body,planName='',days_by={},keys=[],slot=null,tsId=null,built=false;
 
