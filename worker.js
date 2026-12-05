@@ -9,6 +9,7 @@ import { handlePortal, isPortalPath } from "./portal/handler.mjs";
 // y mantiene fuera del indice cualquier hostname que no sea el canonico.
 const CANONICAL = "ivavala.com";
 const ORIGIN = "https://" + CANONICAL;
+const WA_NUMBER = "5491127343775"; // solo vive aca: el sitio enlaza a /wa
 
 // Un solo grupo "User-agent: *" a proposito. Un crawler que encuentra un grupo
 // con SU nombre usa solo ese y descarta el general: si se agregaran bloques por
@@ -24,6 +25,7 @@ Allow: /
 Disallow: /panel
 Disallow: /clientes
 Disallow: /api/
+Disallow: /wa
 
 Sitemap: ${ORIGIN}/sitemap.xml
 `;
@@ -35,7 +37,7 @@ const LLMS = `# Ignacio Vavala
 
 > Desarrollador web full-stack. Construye sitios y sistemas a medida, se hace
 > cargo del mantenimiento y trabaja en remoto con cualquier huso horario.
-> Espanol e ingles. Contacto: ignacio@ivavala.com · WhatsApp +54 9 11 2734-3775
+> Espanol e ingles. Contacto: ignacio@ivavala.com · WhatsApp ${ORIGIN}/wa
 > Instagram: @ivavalatech (https://www.instagram.com/ivavalatech/)
 
 ## Precios (pesos argentinos, precio cerrado, para profesionales y pymes)
@@ -1189,6 +1191,15 @@ async function route(request, env, ctx) {
     // Lo mismo para IVAVALA DOCUMENTS, que se saco el 05/12/2026.
     if (/^\/(en\/)?piezas\/botella(\.html)?\/?$/.test(url.pathname) || url.pathname.startsWith("/api/juegos/botella") || /^\/documents(\/|$)/.test(url.pathname)) {
       return new Response("Gone", { status: 410, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex" } });
+    }
+
+    // WhatsApp sin el numero en el HTML: los botones apuntan a /wa?text=... y
+    // el numero recien aparece en esta redireccion. Frena a los scrapers que
+    // levantan telefonos del codigo de la pagina para spamear.
+    if (url.pathname === "/wa") {
+      const t = (url.searchParams.get("text") || "").slice(0, 600);
+      const to = "https://wa.me/" + WA_NUMBER + (t ? "?text=" + encodeURIComponent(t) : "");
+      return new Response(null, { status: 302, headers: { location: to, "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
     }
 
     if (url.pathname === "/robots.txt") return text(ROBOTS_OK, "text/plain");

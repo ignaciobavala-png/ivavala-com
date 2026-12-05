@@ -8,7 +8,7 @@
  var EN=document.documentElement.lang==='en';
  var TZ='America/Argentina/Buenos_Aires';
  var TS_KEY='0x4AAAAAAEd2UwMVyDyHqSFZ';
- var WA='https://wa.me/5491127343775';
+ var WA='/wa';
  var MEET='https://meet.google.com/hsy-kjhg-zsh';
  var SHOW=6; // horarios visibles por dia antes de "ver mas"
  var L=EN?{

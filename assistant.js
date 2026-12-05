@@ -10,7 +10,7 @@
  var root=document.getElementById('chat');
  if(!root)return;
  var EN=document.documentElement.lang==='en';
- var WA='https://wa.me/5491127343775';
+ var WA='/wa';
  var TS_KEY='0x4AAAAAAEd2UwMVyDyHqSFZ';
  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
