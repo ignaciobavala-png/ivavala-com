@@ -442,6 +442,7 @@
 .ht .hl{display:block;overflow:visible;padding-bottom:0;white-space:nowrap}
 .ht .hl-a{font-weight:700;color:var(--accent);font-size:.62em;line-height:1.08}
 .ht .hl-a:nth-child(3){margin-top:.22em}
+.ht .hl.hl-a{white-space:normal}
 .ht .w{display:inline-block;animation:ht-in .9s cubic-bezier(.2,.7,.2,1) calc(var(--i)*75ms + .08s) both}
 .ht .hl-a .w{animation-name:ht-in,ht-wt;animation-duration:.9s,1.1s;animation-delay:calc(var(--i)*75ms + .08s),calc(var(--i)*75ms + .2s)}
 @keyframes ht-in{from{opacity:0;transform:translateY(.4em);filter:blur(12px)}}
