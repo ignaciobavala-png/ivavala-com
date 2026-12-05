@@ -272,6 +272,22 @@
    --dim. Se escanea leyendo solo lo resaltado. */
 .pl .pl-inc li b{font-weight:600;color:var(--text)}
 .pl.is-hot .pl-inc li b{color:#f1ece3}
+/* Escala de las tarjetas de planes (05/12/26): los rótulos en mono estaban en
+   .58-.66rem y la lista en .93rem, ilegibles. Piso de .7rem para lo mono y
+   1rem para el texto corrido. */
+.pl .pl-who{font-size:.74rem;letter-spacing:.1em}
+.pl .pl-badge{font-size:.66rem}
+.pl .pl-name{font-size:clamp(1.8rem,2.6vw,2.3rem)}
+.pl .pl-pitch{font-size:1.08rem}
+.pl .pl-k{font-size:.78rem;letter-spacing:.12em;color:var(--text)}
+.pl.is-hot .pl-k{color:#f1ece3}
+.pl .pl-plus{font-size:1rem}
+.pl .pl-inc{gap:.7rem;align-content:start}
+.pl .pl-inc li{font-size:1.03rem;line-height:1.5;padding-left:1.75rem}
+.pl .pl-proof{font-size:.88rem}
+.pl .pl-proof b{font-size:.7rem}
+.pl .pl-go{font-size:.82rem}
+.pl .pl-alt{font-size:.94rem}
 
 /* ── CTA del hero (05/12/26) ─────────────────────────────────────────────────
    Antes era un botón plano "Ver planes". Ahora la acción principal es
