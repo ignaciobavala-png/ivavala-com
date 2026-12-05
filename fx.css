@@ -156,7 +156,8 @@
 .js .pc-word .pc-l.v{opacity:1;filter:blur(0);transform:none}
 
 @media(max-width:900px){
- .pc-pin{grid-template-columns:1fr;grid-template-rows:auto;gap:0}
+ /* flex y no grid: en grid el sticky de .pc-stack queda confinado a su celda */
+ .pc-pin{display:flex;flex-direction:column;align-items:stretch;gap:0}
  .js .pc-track{height:auto}
  .js .pc-pin{position:static;height:auto;min-height:0}
  .pc-stack{grid-row:auto;order:-1;height:330px;min-height:0;--g:50px;margin-bottom:.6rem}
@@ -170,7 +171,8 @@
  .js .pc-steps li{position:relative;opacity:.45;transform:none;filter:none}
  /* placas pegadas arriba mientras los pasos pasan por debajo: sin esto la
     animación se iba de pantalla antes de terminar de leer */
- .js .pc-stack{position:sticky;top:62px;z-index:2;align-self:start;background:#121116;box-shadow:0 22px 22px -8px #121116}
+ .pc-info{z-index:1}
+ .js .pc-stack{position:sticky;top:62px;z-index:3;background:#121116;box-shadow:0 22px 22px -8px #121116}
  .js .pc-steps li{min-height:42svh}
  .js .pc-steps li:last-child{min-height:30svh}
  .js .pc-steps li.on{opacity:1}
