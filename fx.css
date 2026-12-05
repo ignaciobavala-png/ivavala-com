@@ -394,5 +394,19 @@
  .pl-grid::-webkit-scrollbar{display:none}
  .pl-grid>.pl{flex:0 0 min(84%,420px);scroll-snap-align:center}
  .js .pl-grid>.rv{opacity:1;transform:none}
+ /* tarjeta compacta: badge arriba y rubro en una línea (al lado del badge se
+    partía en tres), menos aire entre bloques. La letra respeta el piso de
+    .7rem mono / 1rem texto. */
+ .pl{padding:1.2rem 1.15rem 1.1rem}
+ .pl-top{flex-direction:column-reverse;align-items:flex-start;gap:.5rem}
+ .pl-top .pl-who{max-width:none}
+ .pl .pl-name{margin:.55rem 0 .35rem;font-size:1.75rem}
+ .pl .pl-pitch{font-size:1rem;line-height:1.42}
+ .pl .pl-k{margin-top:.9rem;padding-top:.8rem}
+ .pl .pl-plus{margin-top:.4rem}
+ .pl .pl-inc{gap:.45rem;margin:.55rem 0 .9rem}
+ .pl .pl-inc li{font-size:1rem;line-height:1.38}
+ .pl .pl-proof{margin-bottom:.8rem;padding:.55rem .7rem}
+ .pl .pl-alt{margin-top:.55rem}
 }
 @media(max-width:640px){.pl-grid{--rp:20px}}
