@@ -398,20 +398,11 @@
 .header .hero-cta a.hc-sec{border:0;border-bottom:1px solid color-mix(in srgb,var(--text) 25%,transparent);border-radius:0;padding:.6rem 0;background:none;box-shadow:none;font:600 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text)}
 .header .hero-cta a.hc-sec:hover{color:#3446c4;border-color:#3446c4}
 
-/* Planes en el celular: tira horizontal con swipe en vez de tres tarjetas
-   apiladas (eran ~3 pantallas de scroll). Arranca en la recomendada, con las
-   otras asomando a los costados, y los botones de arriba saltan a cada plan.
-   La tira sale hasta el borde de la pantalla y el scroll-padding repite el
-   margen de .main para que el imán no la pegue al borde. */
-.pl-tabs{display:none}
+/* Planes en el celular: tarjetas apiladas en vertical, compactas, con el
+   detalle desplegable (el estándar de los sitios de estudio; la tira con
+   swipe no se entendía). */
 @media(max-width:900px){
- .pl-tabs{display:flex;gap:6px;margin:1rem 0 0;overflow-x:auto;scrollbar-width:none}
- .pl-tabs::-webkit-scrollbar{display:none}
- .pl-tabs button{flex:none;padding:.55rem .9rem;border:1px solid var(--border);border-radius:999px;background:none;color:var(--dim);font:600 .74rem var(--mono);letter-spacing:.06em;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
- .pl-tabs button[aria-current="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
- .pl-grid{--rp:40px;position:relative;display:flex;gap:12px;margin:0 calc(-1*var(--rp));padding:18px var(--rp) 22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--rp);overscroll-behavior-x:contain;scrollbar-width:none}
- .pl-grid::-webkit-scrollbar{display:none}
- .pl-grid>.pl{flex:0 0 min(84%,420px);scroll-snap-align:center}
+ .pl-grid{display:grid;grid-template-columns:1fr;gap:16px}
  .js .pl-grid>.rv{opacity:1;transform:none}
  /* tarjeta compacta: badge arriba y rubro en una línea (al lado del badge se
     partía en tres), menos aire entre bloques. La letra respeta el piso de
@@ -428,7 +419,6 @@
  .pl .pl-proof{margin-bottom:.8rem;padding:.55rem .7rem}
  .pl .pl-alt{margin-top:.55rem}
 }
-@media(max-width:640px){.pl-grid{--rp:20px}}
 
 /* ── Título del hero (05/12/26) ──────────────────────────────────────────────
    Medía casi lo mismo que los títulos de sección y no mandaba. Ahora: cuatro
@@ -460,16 +450,20 @@
  /* width explícito y align-self:start: con stretch, el aspect-ratio sacaba el
     ancho del alto de la fila y las tarjetas se salían de su columna */
  .pl{width:100%;aspect-ratio:1;align-self:start}
+ .pl-more{margin-top:auto}
+ .pl.is-open{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+/* versión resumida (escritorio ancho y celular): rubro, nombre, bajada, 3
+   ítems en su frase clave y el botón; "Ver todo lo que incluye" despliega */
+@media(min-width:1200px),(max-width:900px){
  .pl:not(.is-open) .pl-k,.pl:not(.is-open) .pl-plus,.pl:not(.is-open) .pl-proof,.pl:not(.is-open) .pl-alt,.pl:not(.is-open) .pl-inc li:nth-child(n+4){display:none}
  .pl:not(.is-open) .pl-inc{margin-top:1.2rem;flex:0 0 auto}
  .pl:not(.is-open) .pl-inc li{font-size:0}
  .pl:not(.is-open) .pl-inc li b{font-size:1.03rem}
  .pl:not(.is-open) .pl-inc li::before{width:1.1rem;height:1.1rem;top:.2rem}
- .pl-more{display:block;margin:0 0 .9rem;padding:0;border:0;background:none;color:var(--accent);font:600 .78rem var(--mono);letter-spacing:.06em;text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+ .pl-more{display:block;margin-bottom:.9rem;padding:0;border:0;background:none;color:var(--accent);font:600 .78rem var(--mono);letter-spacing:.06em;text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
  .pl.is-hot .pl-more{color:#c9c3f2}
- .pl-more{margin-top:auto}
  .pl .pl-go{margin-top:0}
- .pl.is-open{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 }
 
 /* Planes en vidrio: fondo translúcido con desenfoque, filo de luz y sombra
@@ -493,10 +487,14 @@
 .cm-box{position:absolute;pointer-events:none;z-index:3}
 .hero-pic>.cm-box{inset:-8px -8px 52px;--cs:7px}
 .pl>.cm-box{inset:-5px;--cs:6px}
-.cm{position:absolute;width:var(--cs);height:var(--cs);background:var(--m);will-change:transform}
+.cm{position:absolute;z-index:5;width:var(--cs);height:var(--cs);background:var(--m);will-change:transform}
 .cm[data-c="tl"]{left:0;top:0}.cm[data-c="tr"]{right:0;top:0}.cm[data-c="bl"]{left:0;bottom:0}.cm[data-c="br"]{right:0;bottom:0}
 .cm-live::after{background:none!important}
 .hero-pic>.cm-box{--m:var(--accent)}
 .pl>.cm-box{--m:color-mix(in srgb,var(--dim) 55%,transparent)}
 .pl.is-hot>.cm-box,.pl:hover>.cm-box{--m:var(--accent)}
 .pl.is-hot>.cm-box{--m:#8b98ff}
+/* la foto tiene overflow visible pero las tarjetas recortan en .is-open:
+   mientras persiguen al cursor los cuadraditos van por encima de todo */
+.hero-pic,.pl{overflow:visible}
+.pl.is-open{overflow-y:auto}

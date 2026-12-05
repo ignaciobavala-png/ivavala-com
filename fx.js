@@ -89,55 +89,46 @@
  darks.forEach(d=>io.observe(d));
 })();
 
-/* Planes (celular): la tira arranca en la recomendada y los botones de arriba
-   llevan a cada plan y marcan cuál está a la vista. */
-(()=>{
- const grid=document.querySelector('.pl-grid'),tabs=[...document.querySelectorAll('.pl-tabs button')];
- if(!grid)return;
- const cards=[...grid.querySelectorAll('.pl')];
- const narrow=matchMedia('(max-width:900px)');
- const go=(c,smooth)=>grid.scrollTo({left:c.offsetLeft-(grid.clientWidth-c.offsetWidth)/2,behavior:smooth?'smooth':'auto'});
- const mark=c=>tabs.forEach(t=>t.setAttribute('aria-current',t.dataset.to===c.dataset.plan));
- tabs.forEach(t=>t.addEventListener('click',()=>{const c=cards.find(c=>c.dataset.plan===t.dataset.to);if(c){go(c,!matchMedia('(prefers-reduced-motion:reduce)').matches);mark(c)}}));
- let raf=0;
- grid.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const mid=grid.scrollLeft+grid.clientWidth/2;
-  mark(cards.reduce((a,c)=>Math.abs(c.offsetLeft+c.offsetWidth/2-mid)<Math.abs(a.offsetLeft+a.offsetWidth/2-mid)?c:a))})},{passive:true});
- const start=()=>{if(narrow.matches){const hot=grid.querySelector('.pl.is-hot')||cards[0];go(hot,false);mark(hot)}};
- start();narrow.addEventListener?.('change',start);
-})();
-
-/* Planes (escritorio ancho): "Ver todo lo que incluye" abre el detalle
-   dentro de la tarjeta cuadrada. */
+/* Planes: "Ver todo lo que incluye" despliega el detalle (en escritorio
+   ancho dentro de la tarjeta cuadrada, en el celular la tarjeta crece). */
 document.querySelectorAll('.pl-more').forEach(b=>{
  const open=b.textContent,close=document.documentElement.lang.startsWith('en')?'See less':'Ver menos';
  b.addEventListener('click',()=>{const c=b.closest('.pl'),on=c.classList.toggle('is-open');b.setAttribute('aria-expanded',on);b.textContent=on?close:open;if(!on)c.scrollTop=0});
 });
 
-/* Marcas de corte vivas: cada cuadradito tiene un resorte; si el puntero pasa
-   a menos de R px se estira hacia él (más cuanto más cerca, con tope) y al
-   alejarse vuelve a su lugar con un rebote. Solo mouse y sin reduce-motion. */
+/* Marcas de corte vivas: con el puntero encima de la foto o de una tarjeta,
+   los cuatro cuadraditos se despegan de sus esquinas y forman un recuadro
+   chico alrededor del cursor, siguiéndolo con resorte (cada uno con su
+   propia rigidez, así llegan escalonados). Al salir vuelven a su esquina con
+   un rebote. Solo mouse y sin reduce-motion. */
 (()=>{
  if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const hosts=[...document.querySelectorAll('.hero-pic,.pl')];
  if(!hosts.length)return;
- const R=170,MAX=26,K=.14,D=.74;
+ const GAP=16,MARGIN=24;
+ const STIFF={tl:.16,tr:.13,bl:.11,br:.09},D=.72;
  const marks=[];
  hosts.forEach(h=>{
   const box=document.createElement('span');box.className='cm-box';box.setAttribute('aria-hidden','true');
-  ['tl','tr','bl','br'].forEach(c=>{const i=document.createElement('i');i.className='cm';i.dataset.c=c;box.append(i);marks.push({el:i,c,box,x:0,y:0,vx:0,vy:0})});
+  ['tl','tr','bl','br'].forEach(c=>{const i=document.createElement('i');i.className='cm';i.dataset.c=c;box.append(i);marks.push({el:i,c,host:h,box,x:0,y:0,vx:0,vy:0})});
   h.append(box);h.classList.add('cm-live');
  });
  let mx=-1e4,my=-1e4,raf=0;
+ const inside=(r)=>mx>r.left-MARGIN&&mx<r.right+MARGIN&&my>r.top-MARGIN&&my<r.bottom+MARGIN;
  const step=()=>{
-  let moving=false;const rects=new Map();
+  let moving=false;const cache=new Map();
   for(const m of marks){
-   let r=rects.get(m.box);if(!r){r=m.box.getBoundingClientRect();rects.set(m.box,r)}
-   const s=m.el.offsetWidth;
-   const rx=(m.c[1]==='l'?r.left:r.right-s)+s/2,ry=(m.c[0]==='t'?r.top:r.bottom-s)+s/2;
-   const dx=mx-rx,dy=my-ry,d=Math.hypot(dx,dy);
+   let c=cache.get(m.box);
+   if(!c){const r=m.box.getBoundingClientRect();c={r,on:inside(m.host.getBoundingClientRect())};cache.set(m.box,c)}
+   const s=m.el.offsetWidth,r=c.r;
+   const restX=m.c[1]==='l'?r.left:r.right-s,restY=m.c[0]==='t'?r.top:r.bottom-s;
    let tx=0,ty=0;
-   if(d<R&&d>0){const f=Math.pow(1-d/R,1.6),pull=Math.min(MAX,d*.5)*f;tx=dx/d*pull;ty=dy/d*pull}
-   m.vx=(m.vx+(tx-m.x)*K)*D;m.vy=(m.vy+(ty-m.y)*K)*D;m.x+=m.vx;m.y+=m.vy;
+   if(c.on){
+    const gx=mx+(m.c[1]==='l'?-GAP-s:GAP),gy=my+(m.c[0]==='t'?-GAP-s:GAP);
+    tx=gx-restX;ty=gy-restY;
+   }
+   const k=STIFF[m.c];
+   m.vx=(m.vx+(tx-m.x)*k)*D;m.vy=(m.vy+(ty-m.y)*k)*D;m.x+=m.vx;m.y+=m.vy;
    if(Math.abs(m.vx)+Math.abs(m.vy)+Math.abs(tx-m.x)+Math.abs(ty-m.y)>.05)moving=true;
    m.el.style.transform=`translate(${m.x.toFixed(2)}px,${m.y.toFixed(2)}px)`;
   }
