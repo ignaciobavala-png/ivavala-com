@@ -80,11 +80,13 @@
  update();
 })();
 
-/* Navbar en modo oscuro mientras pasa por encima de #proceso. */
+/* Navbar en modo oscuro mientras pasa por encima de #proceso o del cierre. */
 (()=>{
- const dark=document.getElementById('proceso');
- if(!dark||!('IntersectionObserver' in window))return;
- new IntersectionObserver(es=>{document.documentElement.classList.toggle('nav-on-dark',es[0].isIntersecting)},{rootMargin:'-20px 0px -94% 0px'}).observe(dark);
+ const darks=[...document.querySelectorAll('#proceso,#contacto.ctx')];
+ if(!darks.length||!('IntersectionObserver' in window))return;
+ const on=new Set();
+ const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));document.documentElement.classList.toggle('nav-on-dark',on.size>0)},{rootMargin:'-20px 0px -94% 0px'});
+ darks.forEach(d=>io.observe(d));
 })();
 
 /* Planes (celular): la tira arranca en la recomendada y los botones de arriba
@@ -102,4 +104,47 @@
   mark(cards.reduce((a,c)=>Math.abs(c.offsetLeft+c.offsetWidth/2-mid)<Math.abs(a.offsetLeft+a.offsetWidth/2-mid)?c:a))})},{passive:true});
  const start=()=>{if(narrow.matches){const hot=grid.querySelector('.pl.is-hot')||cards[0];go(hot,false);mark(hot)}};
  start();narrow.addEventListener?.('change',start);
+})();
+
+/* Planes (escritorio ancho): "Ver todo lo que incluye" abre el detalle
+   dentro de la tarjeta cuadrada. */
+document.querySelectorAll('.pl-more').forEach(b=>{
+ const open=b.textContent,close=document.documentElement.lang.startsWith('en')?'See less':'Ver menos';
+ b.addEventListener('click',()=>{const c=b.closest('.pl'),on=c.classList.toggle('is-open');b.setAttribute('aria-expanded',on);b.textContent=on?close:open;if(!on)c.scrollTop=0});
+});
+
+/* Marcas de corte vivas: cada cuadradito tiene un resorte; si el puntero pasa
+   a menos de R px se estira hacia él (más cuanto más cerca, con tope) y al
+   alejarse vuelve a su lugar con un rebote. Solo mouse y sin reduce-motion. */
+(()=>{
+ if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const hosts=[...document.querySelectorAll('.hero-pic,.pl')];
+ if(!hosts.length)return;
+ const R=170,MAX=26,K=.14,D=.74;
+ const marks=[];
+ hosts.forEach(h=>{
+  const box=document.createElement('span');box.className='cm-box';box.setAttribute('aria-hidden','true');
+  ['tl','tr','bl','br'].forEach(c=>{const i=document.createElement('i');i.className='cm';i.dataset.c=c;box.append(i);marks.push({el:i,c,box,x:0,y:0,vx:0,vy:0})});
+  h.append(box);h.classList.add('cm-live');
+ });
+ let mx=-1e4,my=-1e4,raf=0;
+ const step=()=>{
+  let moving=false;const rects=new Map();
+  for(const m of marks){
+   let r=rects.get(m.box);if(!r){r=m.box.getBoundingClientRect();rects.set(m.box,r)}
+   const s=m.el.offsetWidth;
+   const rx=(m.c[1]==='l'?r.left:r.right-s)+s/2,ry=(m.c[0]==='t'?r.top:r.bottom-s)+s/2;
+   const dx=mx-rx,dy=my-ry,d=Math.hypot(dx,dy);
+   let tx=0,ty=0;
+   if(d<R&&d>0){const f=Math.pow(1-d/R,1.6),pull=Math.min(MAX,d*.5)*f;tx=dx/d*pull;ty=dy/d*pull}
+   m.vx=(m.vx+(tx-m.x)*K)*D;m.vy=(m.vy+(ty-m.y)*K)*D;m.x+=m.vx;m.y+=m.vy;
+   if(Math.abs(m.vx)+Math.abs(m.vy)+Math.abs(tx-m.x)+Math.abs(ty-m.y)>.05)moving=true;
+   m.el.style.transform=`translate(${m.x.toFixed(2)}px,${m.y.toFixed(2)}px)`;
+  }
+  raf=moving?requestAnimationFrame(step):0;
+ };
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(step)};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;kick()},{passive:true});
+ document.documentElement.addEventListener('mouseleave',()=>{mx=my=-1e4;kick()});
+ addEventListener('scroll',kick,{passive:true});
 })();
