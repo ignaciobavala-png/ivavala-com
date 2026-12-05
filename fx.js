@@ -52,13 +52,20 @@
  const update=()=>{
   raf=0;
   const r=track.getBoundingClientRect(),sticky=getComputedStyle(pin).position==='sticky';
-  let p;
+  const cl=x=>Math.min(1,Math.max(0,x));
+  let p,k,lp;
   if(sticky){
    const top=parseFloat(getComputedStyle(pin).top)||0,range=r.height-pin.offsetHeight;
-   p=range>0?(top-r.top)/range:0;
-  }else p=(innerHeight*.6-r.top)/r.height;
-  p=Math.min(1,Math.max(0,p));
-  const k=Math.min(n-1,Math.floor(p*n)),lp=Math.min(1,p*n-k);
+   p=cl(range>0?(top-r.top)/range:0);
+   k=Math.min(n-1,Math.floor(p*n));lp=Math.min(1,p*n-k);
+  }else{
+   // celular: las placas quedan pegadas arriba y los pasos pasan por debajo;
+   // manda el paso que cruzó la línea al 62% de la pantalla
+   const line=innerHeight*.62;k=0;
+   steps.forEach((el,j)=>{if(el.getBoundingClientRect().top<line)k=j});
+   const lr=steps[k].getBoundingClientRect();
+   lp=cl((line-lr.top)/Math.max(lr.height,innerHeight*.3));p=(k+lp)/n;
+  }
   set(k);
   // armado: en el último paso las capas se juntan
   const e=k<n-1?1:Math.max(0,1-lp*1.6);

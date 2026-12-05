@@ -63,11 +63,11 @@
 .pc-word .pc-l{display:inline-block;transition:opacity .35s,filter .5s,transform .5s cubic-bezier(.2,.7,.3,1)}
 
 /* pila */
-.pc-stack{grid-row:1;position:relative;height:min(56svh,470px);min-height:300px;--g:clamp(52px,8svh,86px)}
-.pc-iso{position:absolute;left:38%;top:50%;width:0;height:0}
-.pc-plate{position:absolute;left:0;top:0;width:clamp(150px,15vw,230px);aspect-ratio:1;
+.pc-stack{grid-row:1;position:relative;height:min(66svh,640px);min-height:320px;--g:clamp(64px,10.5svh,116px)}
+.pc-iso{position:absolute;left:36%;top:50%;width:0;height:0}
+.pc-plate{position:absolute;left:0;top:0;width:clamp(190px,22vw,340px);aspect-ratio:1;
  --gap:calc(var(--e,1)*var(--g) + 14px);
- transform:translate(-50%,-50%) translateY(calc((1.5 - var(--i))*var(--gap))) rotateX(58deg) rotateZ(-45deg);
+ transform:translate(-50%,-50%) translateY(calc((1.5 - var(--i))*var(--gap))) rotateX(50deg) rotateZ(-45deg);
  border:1px dashed rgba(241,236,227,.22);border-radius:10px;background:rgba(18,17,22,.55);
  transition:border-color .5s,background .5s,box-shadow .6s,opacity .5s;opacity:.4}
 /* contenido: la MISMA página en las cuatro capas, cada una en su etapa.
@@ -118,12 +118,16 @@
  background:linear-gradient(rgba(241,236,227,.45),rgba(241,236,227,.45)) 50% 6%/30% 3% no-repeat,linear-gradient(160deg,#f2c6a6,#d9622b 55%,#8b6cd9) 50% 14%/80% 26% no-repeat,linear-gradient(#f1ece3,#f1ece3) 18% 49%/64% 6% no-repeat,linear-gradient(rgba(241,236,227,.45),rgba(241,236,227,.45)) 18% 58%/50% 4% no-repeat,linear-gradient(#8b98ff,#8b98ff) 50% 70%/80% 8% no-repeat,linear-gradient(rgba(201,195,242,.35),rgba(201,195,242,.35)) 50% 90%/80% 12% no-repeat}
 /* entrada: las capas que todavía no llegaron muestran solo el contorno */
 .js .pc-plate:not(.done) .pg>i{opacity:0;transform:scale(.55)}
+/* capas armadas opacas (con placas grandes se pisan y se mezclaban); las que
+   faltan, solo contorno y sin fondo, para no velar lo que tienen debajo */
+.js .pc-plate.done{background:rgba(20,19,26,.94)}
+.js .pc-plate:not(.done){background:transparent}
 .js .pc-plate.s3:not(.cur) .pg-ping,.js .pc-plate.s3:not(.cur) .pg-wa{opacity:0;transform:scale(.55)}
 .js .pc-plate.s3:not(.cur) .pg-ping{transform:translateX(30%);opacity:0}
 /* etiquetas con línea guía, a la derecha de cada capa */
-.pc-lab{position:absolute;left:calc(38% + clamp(110px,11vw,170px));top:50%;display:flex;align-items:center;gap:.7rem;
+.pc-lab{position:absolute;left:calc(36% + clamp(140px,16vw,250px));top:50%;display:flex;align-items:center;gap:.7rem;
  transform:translateY(calc(-50% + (1.5 - var(--i))*(var(--e,1)*var(--g) + 14px)));
- font:500 .66rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);opacity:.45;transition:opacity .4s,color .4s,transform .1s linear}
+ font:500 clamp(.92rem,1.3vw,1.2rem) var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);opacity:.45;transition:opacity .4s,color .4s,transform .1s linear}
 .pc-lab::before{content:"";width:clamp(30px,5vw,70px);height:1px;background:currentColor;opacity:.6}
 .pc-lab i{font-style:normal;color:var(--text);opacity:.6}
 
@@ -158,12 +162,17 @@
  .pc-stack{grid-row:auto;order:-1;height:330px;min-height:0;--g:50px;margin-bottom:.6rem}
  .pc-iso{left:40%}
  .pc-plate{width:130px}
- .pc-lab{left:calc(40% + 96px);font-size:.58rem}
+ .pc-lab{left:calc(40% + 96px);font-size:.76rem;letter-spacing:.1em}
  .pc-lab::before{width:22px}
  .pc-info,.pc-word{grid-row:auto}
  .pc-word{order:-2;font-size:clamp(2.6rem,15vw,4.4rem);margin-bottom:.4rem}
  .js .pc-steps{min-height:0;display:grid;gap:1.4rem}
  .js .pc-steps li{position:relative;opacity:.45;transform:none;filter:none}
+ /* placas pegadas arriba mientras los pasos pasan por debajo: sin esto la
+    animación se iba de pantalla antes de terminar de leer */
+ .js .pc-stack{position:sticky;top:62px;z-index:2;align-self:start;background:#121116;box-shadow:0 22px 22px -8px #121116}
+ .js .pc-steps li{min-height:42svh}
+ .js .pc-steps li:last-child{min-height:30svh}
  .js .pc-steps li.on{opacity:1}
  .pc-count{display:none}
 }
@@ -180,7 +189,7 @@
 .header.hero2{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);min-height:86svh}
 .hero2 .hero-title{font-size:clamp(2.6rem,5.4vw,5.4rem)}
 .hero-pic{position:relative;margin:0;justify-self:end;width:min(100%,400px)}
-.hero-pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 28%;border-radius:18px;box-shadow:0 30px 70px color-mix(in srgb,var(--accent) 22%,transparent)}
+.hero-pic img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center;border-radius:18px;box-shadow:0 30px 70px color-mix(in srgb,var(--accent) 22%,transparent)}
 .hero-pic::after{content:"";position:absolute;inset:-8px -8px 52px;pointer-events:none;--m:var(--accent);
  background:linear-gradient(var(--m),var(--m)) 0 0/7px 7px no-repeat,linear-gradient(var(--m),var(--m)) 100% 0/7px 7px no-repeat,linear-gradient(var(--m),var(--m)) 0 100%/7px 7px no-repeat,linear-gradient(var(--m),var(--m)) 100% 100%/7px 7px no-repeat}
 .hero-pic figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:18px;font:600 .64rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
