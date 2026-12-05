@@ -218,9 +218,6 @@
 
 /* Planes: los tres pasos de contratación van debajo de las tarjetas, con su
    propio título (antes encabezaban la sección y parecían ser "los planes"). */
-.pl-how{margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid var(--border)}
-.pl-how-k{margin:0;font:600 .68rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.pl-how .pl-steps{margin-top:1.1rem}
 
 /* Rubros: grilla pareja 2×2 en vez del mosaico asimétrico (anchos 7/5 y 5/7
    que se cruzaban y dejaban tarjetas de alturas distintas). */

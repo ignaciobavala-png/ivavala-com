@@ -394,18 +394,7 @@ html{scroll-padding-top:92px}
 .pl-inc li::before{content:"";position:absolute;left:0;top:.95em;width:.5rem;height:1px;background:var(--accent)}
 .pl-go{display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--btn-text);border-radius:6px;padding:.8rem 1rem;font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:center}
 .pl-go:hover{text-decoration:none;filter:brightness(1.12)}
-.pl-mant{margin-top:1rem;padding:1rem 1.2rem;border-radius:10px;background:rgba(37,71,245,.07);border:1px solid rgba(37,71,245,.18);color:var(--dim);font-size:.92rem;line-height:1.6}
-.pl-mant b{color:var(--text)}
 .pl-price small{display:block;font-size:.38em;font-weight:600;letter-spacing:.02em;line-height:1.2;color:var(--dim)}
-.pl-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:1.6rem 0 .4rem;padding:0;counter-reset:none}
-.pl-steps li{position:relative;display:flex;flex-direction:column;gap:.35rem;padding:0 1.6rem 0 0}
-.pl-steps li+li{padding-left:1.6rem;border-left:1px solid var(--border)}
-.pl-steps b{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.1em;color:var(--accent)}
-.pl-steps strong{font-family:var(--display);font-size:clamp(1.2rem,2vw,1.55rem);font-weight:700;letter-spacing:-.025em;line-height:1.15;color:var(--text)}
-.pl-steps span{font-size:.95rem;line-height:1.5;color:var(--dim)}
-@media (max-width:760px){.pl-steps{grid-template-columns:1fr;gap:1.1rem}.pl-steps li,.pl-steps li+li{padding:0 0 0 1rem;border-left:2px solid var(--accent)}}
-.pl-note{margin-top:1.4rem;padding:1.1rem 1.2rem;border:1px dashed var(--border);border-radius:10px;color:var(--dim);font-size:.9rem;line-height:1.65}
-.pl-note b{color:var(--text)}
 .ig-card{display:flex;align-items:center;gap:1rem;max-width:560px;margin:1.6rem auto 0;padding:1rem 1.2rem;border:1px solid var(--glass-border);border-radius:14px;background:var(--glass);color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}
 .ig-card:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
 .ig-card .ig-mk{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;flex-shrink:0;background:var(--accent);color:var(--btn-text)}
@@ -515,19 +504,19 @@ html{scroll-padding-top:92px}
 <ol class="sx-list">
 <li class="sx-item is-on" data-sx="web">
 <h3 class="sx-title"><button type="button" class="sx-btn" id="sx-b-web" aria-expanded="true" aria-controls="sx-p-web"><span class="sx-idx">01</span><span class="sx-name">Websites and landing pages</span></button></h3>
-<div class="sx-panel" id="sx-p-web" role="region" aria-labelledby="sx-b-web"><div class="sx-panel-in"><p class="sx-pain">Does your site fail to explain what you do, or bring no inquiries?</p><p class="sx-desc">We build corporate sites and landing pages that present your company, explain your services and lead to an inquiry. You update them yourself from an admin panel, without depending on anyone.</p><a class="sx-cta" href="#contacto" data-svc="Website for my business">Ask about this &#8594;</a></div></div>
+<div class="sx-panel" id="sx-p-web" role="region" aria-labelledby="sx-b-web"><div class="sx-panel-in"><a class="sx-cta" href="#contacto" data-svc="Website for my business">Ask about this &#8594;</a></div></div>
 </li>
 <li class="sx-item" data-sx="ecommerce">
 <h3 class="sx-title"><button type="button" class="sx-btn" id="sx-b-ecommerce" aria-expanded="false" aria-controls="sx-p-ecommerce"><span class="sx-idx">02</span><span class="sx-name">Online stores</span></button></h3>
-<div class="sx-panel" id="sx-p-ecommerce" role="region" aria-labelledby="sx-b-ecommerce"><div class="sx-panel-in"><p class="sx-pain">Want to sell online without depending on a marketplace?</p><p class="sx-desc">A store built around your business: catalog, stock, MercadoPago payments or WhatsApp checkout, and prices and orders you manage simply.</p><a class="sx-cta" href="#contacto" data-svc="Online store with payments">Ask about this &#8594;</a></div></div>
+<div class="sx-panel" id="sx-p-ecommerce" role="region" aria-labelledby="sx-b-ecommerce"><div class="sx-panel-in"><a class="sx-cta" href="#contacto" data-svc="Online store with payments">Ask about this &#8594;</a></div></div>
 </li>
 <li class="sx-item" data-sx="custom">
 <h3 class="sx-title"><button type="button" class="sx-btn" id="sx-b-custom" aria-expanded="false" aria-controls="sx-p-custom"><span class="sx-idx">03</span><span class="sx-name">Custom systems</span></button></h3>
-<div class="sx-panel" id="sx-p-custom" role="region" aria-labelledby="sx-b-custom"><div class="sx-panel-in"><p class="sx-pain">Does your operation live in spreadsheets and chat messages?</p><p class="sx-desc">Tools built around the real processes of your company: bookings, orders, stock or finances, with the whole team looking at the same data at the same time.</p><a class="sx-cta" href="#contacto" data-svc="App or internal system">Ask about this &#8594;</a></div></div>
+<div class="sx-panel" id="sx-p-custom" role="region" aria-labelledby="sx-b-custom"><div class="sx-panel-in"><a class="sx-cta" href="#contacto" data-svc="App or internal system">Ask about this &#8594;</a></div></div>
 </li>
 <li class="sx-item" data-sx="events">
 <h3 class="sx-title"><button type="button" class="sx-btn" id="sx-b-events" aria-expanded="false" aria-controls="sx-p-events"><span class="sx-idx">04</span><span class="sx-name">Event systems</span></button></h3>
-<div class="sx-panel" id="sx-p-events" role="region" aria-labelledby="sx-b-events"><div class="sx-panel-in"><p class="sx-pain">Running events with paper lists and spreadsheets?</p><p class="sx-desc">Registration, tickets, payment and access control in a single system, from the first signup to the door.</p><a class="sx-cta" href="#contacto" data-svc="Event: registration, bar, tickets">Ask about this &#8594;</a></div></div>
+<div class="sx-panel" id="sx-p-events" role="region" aria-labelledby="sx-b-events"><div class="sx-panel-in"><a class="sx-cta" href="#contacto" data-svc="Event: registration, bar, tickets">Ask about this &#8594;</a></div></div>
 </li>
 </ol>
 <div class="sx-stage" id="sx-stage" aria-hidden="true"></div>
@@ -543,11 +532,6 @@ html{scroll-padding-top:92px}
 <article class="pl rv is-hot" data-plan="backend"><div class="pl-top"><p class="pl-who">Wholesalers, retailers and businesses with stock</p><span class="pl-badge">Best for selling</span></div><h3 class="pl-name">Landing with backend</h3><p class="pl-pitch">Your online catalog, updated by you, with orders that arrive sorted.</p><p class="pl-k">Includes</p><p class="pl-plus">Everything in Landing, plus:</p><ul class="pl-inc"><li>A panel to upload products, prices and photos</li><li>Stock and catalog always up to date</li><li>Orders sorted straight to your WhatsApp</li><li>Your own database, no monthly platform fees</li></ul><div class="pl-proof"><span class="pl-av"><img src="/img/trabajos/malasana.webp" alt="" loading="lazy" width="64" height="40"><img src="/img/trabajos/reunata.webp" alt="" loading="lazy" width="64" height="40"><img src="/img/trabajos/celulandia.webp" alt="" loading="lazy" width="64" height="40"></span><span><b>Already using it</b> Malasaña Boutique, Reunata and Celulandia</span></div><a class="pl-go" href="https://wa.me/5491127343775?text=Hi%20Ignacio%2C%20I%20come%20from%20ivavala.com.%20I%27m%20interested%20in%20the%20Landing%20with%20backend%20plan." target="_blank" rel="noopener noreferrer" data-plan-call="backend">I want to sell online &#8594;</a><a class="pl-alt" href="https://wa.me/5491127343775?text=Hi%20Ignacio%2C%20I%20come%20from%20ivavala.com.%20I%27m%20interested%20in%20the%20Landing%20with%20backend%20plan." data-agenda="Landing with backend">or pick a time for a video call</a></article>
 <article class="pl rv" data-plan="comercio"><div class="pl-top"><p class="pl-who">Businesses with more traffic</p><span class="pl-badge">Custom scope</span></div><h3 class="pl-name">Large business</h3><p class="pl-pitch">For when your business no longer fits in a WhatsApp chat: team, volume and 24/7 answers.</p><p class="pl-k">Includes</p><p class="pl-plus">Everything in Landing with backend, plus:</p><ul class="pl-inc"><li>AI assistant answering questions 24/7</li><li>Users and permissions for your team</li><li>Ready for more products, orders and visits</li><li>Final scope and price set on the call</li></ul><div class="pl-proof"><span class="pl-av"><img src="/img/trabajos/manso-club.webp" alt="" loading="lazy" width="64" height="40"><img src="/img/trabajos/labitconf.webp" alt="" loading="lazy" width="64" height="40"><img src="/img/trabajos/torres-del-paine.webp" alt="" loading="lazy" width="64" height="40"></span><span><b>Already using it</b> Manso Club, LABITCONF and Torres del Paine</span></div><a class="pl-go" href="https://wa.me/5491127343775?text=Hi%20Ignacio%2C%20I%20come%20from%20ivavala.com.%20I%27m%20interested%20in%20the%20Large%20business%20plan." target="_blank" rel="noopener noreferrer" data-plan-call="comercio">Let's talk about my business &#8594;</a><a class="pl-alt" href="https://wa.me/5491127343775?text=Hi%20Ignacio%2C%20I%20come%20from%20ivavala.com.%20I%27m%20interested%20in%20the%20Large%20business%20plan." data-agenda="Large business">or pick a time for a video call</a></article>
 </div>
-<div class="pl-how rv"><p class="pl-how-k">How hiring works</p>
-<ol class="pl-steps"><li><b>01</b><strong>Message me</strong><span>On WhatsApp, tell me what you do and what you need. I answer myself.</span></li><li><b>02</b><strong>Fixed price</strong><span>If needed, we go over it in a 20-minute video call.</span></li><li><b>03</b><strong>30% deposit and we start</strong><span>The rest is paid on delivery.</span></li></ol>
-</div>
-<p class="pl-mant rv"><b>Optional monthly maintenance</b> after the 3 included months. Your site online, security updates and up to 1 hour of changes per month. No contract: cancel anytime.</p>
-<p class="pl-note rv"><b>The plans are for independent professionals and small businesses.</b> I work on my own, without an agency structure: that keeps prices accessible. If you are a large company or the project needs a team, I quote it separately.</p>
 </section>
 <section class="sec" id="proyectos">
 <div class="sec-head rv"><h2>Cases</h2><p class="sec-meta">what each client needed and what we built</p></div>

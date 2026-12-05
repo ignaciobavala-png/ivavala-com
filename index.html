@@ -425,18 +425,7 @@ html{scroll-padding-top:92px}
 .pl-go{display:flex;align-items:center;justify-content:center;background:var(--cta);color:var(--cta-text);border-radius:6px;padding:.8rem 1rem;font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:center}
 .pl-go:hover{text-decoration:none;filter:brightness(1.12)}
 .pl-alt{display:block;margin-top:.7rem;text-align:center;font-size:.85rem}
-.pl-mant{margin-top:1rem;padding:1rem 1.2rem;border-radius:10px;background:color-mix(in srgb,var(--accent) 7%,transparent);border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);color:var(--dim);font-size:.92rem;line-height:1.6}
-.pl-mant b{color:var(--text)}
 .pl-price small{display:block;font-size:.38em;font-weight:600;letter-spacing:.02em;line-height:1.2;color:var(--dim)}
-.pl-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:1.6rem 0 .4rem;padding:0;counter-reset:none}
-.pl-steps li{position:relative;display:flex;flex-direction:column;gap:.35rem;padding:0 1.6rem 0 0}
-.pl-steps li+li{padding-left:1.6rem;border-left:1px solid var(--border)}
-.pl-steps b{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.1em;color:var(--accent)}
-.pl-steps strong{font-family:var(--display);font-size:clamp(1.2rem,2vw,1.55rem);font-weight:700;letter-spacing:-.025em;line-height:1.15;color:var(--text)}
-.pl-steps span{font-size:.95rem;line-height:1.5;color:var(--dim)}
-@media (max-width:760px){.pl-steps{grid-template-columns:1fr;gap:1.1rem}.pl-steps li,.pl-steps li+li{padding:0 0 0 1rem;border-left:2px solid var(--accent)}}
-.pl-note{margin-top:1.4rem;padding:1.1rem 1.2rem;border:1px dashed var(--border);border-radius:10px;color:var(--dim);font-size:.9rem;line-height:1.65}
-.pl-note b{color:var(--text)}
 </style>
 <link rel="stylesheet" href="/motion.css?v=68">
 <link rel="stylesheet" href="/fx.css?v=18">
@@ -529,19 +518,19 @@ html{scroll-padding-top:92px}
 <ol class="sx-list">
 <li class="sx-item is-on" data-sx="web">
 <h3 class="sx-title"><button type="button" class="sx-btn" id="sx-b-web" aria-expanded="true" aria-controls="sx-p-web"><span class="sx-idx">01</span><span class="sx-name">P&#225;ginas web y landing pages</span></button></h3>
-<div class="sx-panel" id="sx-p-web" role="region" aria-labelledby="sx-b-web"><div class="sx-panel-in"><p class="sx-pain">&#191;Tu web no transmite lo que hac&#233;s o no te trae consultas?</p><p class="sx-desc">Armo sitios y landing pages que presentan tu negocio, explican tus servicios y llevan a la consulta. Los actualiz&#225;s vos desde un panel, sin depender de nadie.</p><a class="sx-cta" href="#contacto" data-svc="Web para mi negocio">Consultar por esto &#8594;</a></div></div>
+<div class="sx-panel" id="sx-p-web" role="region" aria-labelledby="sx-b-web"><div class="sx-panel-in"><a class="sx-cta" href="#contacto" data-svc="Web para mi negocio">Consultar por esto &#8594;</a></div></div>
 </li>
 <li class="sx-item" data-sx="ecommerce">
 <h3 class="sx-title"><button type="button" class="sx-btn" id="sx-b-ecommerce" aria-expanded="false" aria-controls="sx-p-ecommerce"><span class="sx-idx">02</span><span class="sx-name">Tiendas online</span></button></h3>
-<div class="sx-panel" id="sx-p-ecommerce" role="region" aria-labelledby="sx-b-ecommerce"><div class="sx-panel-in"><p class="sx-pain">&#191;Quer&#233;s vender online sin depender de un marketplace?</p><p class="sx-desc">Una tienda pensada alrededor de tu negocio: cat&#225;logo, stock, cobro con MercadoPago o cierre por WhatsApp, y precios y pedidos que gestion&#225;s de forma simple.</p><a class="sx-cta" href="#contacto" data-svc="Tienda online con pagos">Consultar por esto &#8594;</a></div></div>
+<div class="sx-panel" id="sx-p-ecommerce" role="region" aria-labelledby="sx-b-ecommerce"><div class="sx-panel-in"><a class="sx-cta" href="#contacto" data-svc="Tienda online con pagos">Consultar por esto &#8594;</a></div></div>
 </li>
 <li class="sx-item" data-sx="custom">
 <h3 class="sx-title"><button type="button" class="sx-btn" id="sx-b-custom" aria-expanded="false" aria-controls="sx-p-custom"><span class="sx-idx">03</span><span class="sx-name">Sistemas a medida</span></button></h3>
-<div class="sx-panel" id="sx-p-custom" role="region" aria-labelledby="sx-b-custom"><div class="sx-panel-in"><p class="sx-pain">&#191;Tu operaci&#243;n vive en planillas y mensajes?</p><p class="sx-desc">Herramientas construidas alrededor de los procesos reales de tu empresa: reservas, pedidos, stock o finanzas, con todo el equipo viendo el mismo dato al mismo tiempo.</p><a class="sx-cta" href="#contacto" data-svc="App o sistema interno">Consultar por esto &#8594;</a></div></div>
+<div class="sx-panel" id="sx-p-custom" role="region" aria-labelledby="sx-b-custom"><div class="sx-panel-in"><a class="sx-cta" href="#contacto" data-svc="App o sistema interno">Consultar por esto &#8594;</a></div></div>
 </li>
 <li class="sx-item" data-sx="events">
 <h3 class="sx-title"><button type="button" class="sx-btn" id="sx-b-events" aria-expanded="false" aria-controls="sx-p-events"><span class="sx-idx">04</span><span class="sx-name">Sistemas para eventos</span></button></h3>
-<div class="sx-panel" id="sx-p-events" role="region" aria-labelledby="sx-b-events"><div class="sx-panel-in"><p class="sx-pain">&#191;Tus eventos se manejan con listas en papel y planillas?</p><p class="sx-desc">Registro, entradas, cobro y control de acceso en un solo sistema, del primer inscripto a la puerta.</p><a class="sx-cta" href="#contacto" data-svc="Evento: registro, barra, entradas">Consultar por esto &#8594;</a></div></div>
+<div class="sx-panel" id="sx-p-events" role="region" aria-labelledby="sx-b-events"><div class="sx-panel-in"><a class="sx-cta" href="#contacto" data-svc="Evento: registro, barra, entradas">Consultar por esto &#8594;</a></div></div>
 </li>
 </ol>
 <div class="sx-stage" id="sx-stage" aria-hidden="true"></div>
@@ -575,11 +564,6 @@ html{scroll-padding-top:92px}
 <article class="pl rv is-hot" data-plan="backend"><div class="pl-top"><p class="pl-who">Mayoristas, minoristas y negocios con stock</p><span class="pl-badge">Recomendado para vender</span></div><h3 class="pl-name">Landing con backend</h3><p class="pl-pitch">Tu catálogo online, actualizado por vos, con pedidos que llegan ordenados.</p><p class="pl-k">Incluye</p><p class="pl-plus">Todo lo de Landing, y además:</p><ul class="pl-inc"><li>Panel para cargar productos, precios y fotos</li><li>Stock y catálogo siempre al día</li><li>Pedidos ordenados directo a tu WhatsApp</li><li>Base de datos propia, sin abonos mensuales de plataformas</li></ul><div class="pl-proof"><span class="pl-av"><img src="/img/trabajos/malasana.webp" alt="" loading="lazy" width="64" height="40"><img src="/img/trabajos/reunata.webp" alt="" loading="lazy" width="64" height="40"><img src="/img/trabajos/celulandia.webp" alt="" loading="lazy" width="64" height="40"></span><span><b>Ya la tienen</b> Malasaña Boutique, Reunata y Celulandia</span></div><a class="pl-go" href="https://wa.me/5491127343775?text=Hola%20Ignacio%2C%20vengo%20de%20ivavala.com.%20Me%20interesa%20el%20plan%20Landing%20con%20backend." target="_blank" rel="noopener noreferrer" data-plan-call="backend">Quiero vender online &#8594;</a><a class="pl-alt" href="https://wa.me/5491127343775?text=Hola%20Ignacio%2C%20vengo%20de%20ivavala.com.%20Me%20interesa%20el%20plan%20Landing%20con%20backend." data-agenda="Landing con backend">o eleg&#237; un horario para una videollamada</a></article>
 <article class="pl rv" data-plan="comercio"><div class="pl-top"><p class="pl-who">Comercios con m&#225;s movimiento</p><span class="pl-badge">Alcance a medida</span></div><h3 class="pl-name">Comercio grande</h3><p class="pl-pitch">Para cuando el negocio ya no entra en un WhatsApp: equipo, volumen y atención 24 horas.</p><p class="pl-k">Incluye</p><p class="pl-plus">Todo lo de Landing con backend, y además:</p><ul class="pl-inc"><li>Asistente con IA que responde consultas las 24 horas</li><li>Usuarios y permisos para tu equipo</li><li>Preparado para más productos, pedidos y visitas</li><li>Alcance y precio final, definidos en la videollamada</li></ul><div class="pl-proof"><span class="pl-av"><img src="/img/trabajos/manso-club.webp" alt="" loading="lazy" width="64" height="40"><img src="/img/trabajos/labitconf.webp" alt="" loading="lazy" width="64" height="40"><img src="/img/trabajos/torres-del-paine.webp" alt="" loading="lazy" width="64" height="40"></span><span><b>Ya la tienen</b> Manso Club, LABITCONF y Torres del Paine</span></div><a class="pl-go" href="https://wa.me/5491127343775?text=Hola%20Ignacio%2C%20vengo%20de%20ivavala.com.%20Me%20interesa%20el%20plan%20Comercio%20grande." target="_blank" rel="noopener noreferrer" data-plan-call="comercio">Hablemos de mi comercio &#8594;</a><a class="pl-alt" href="https://wa.me/5491127343775?text=Hola%20Ignacio%2C%20vengo%20de%20ivavala.com.%20Me%20interesa%20el%20plan%20Comercio%20grande." data-agenda="Comercio grande">o eleg&#237; un horario para una videollamada</a></article>
 </div>
-<div class="pl-how rv"><p class="pl-how-k">Cómo se contrata</p>
-<ol class="pl-steps"><li><b>01</b><strong>Me escrib&#237;s</strong><span>Por WhatsApp, contame qu&#233; hac&#233;s y qu&#233; necesit&#225;s. Te respondo yo.</span></li><li><b>02</b><strong>Precio cerrado</strong><span>Si hace falta, lo vemos en una videollamada de 20 minutos.</span></li><li><b>03</b><strong>Se&#241;a del 30% y arrancamos</strong><span>El saldo se paga al entregar.</span></li></ol>
-</div>
-<p class="pl-mant rv"><b>Mantenimiento mensual opcional</b> despu&#233;s de los 3 meses incluidos. Tu sitio online, actualizaciones de seguridad y hasta 1 hora de cambios por mes. Sin contrato: lo dej&#225;s cuando quieras.</p>
-<p class="pl-note rv"><b>Los planes son para profesionales independientes y pymes.</b> Trabajo solo, sin estructura de agencia: por eso los valores son accesibles. Si sos una empresa grande o el proyecto necesita un equipo, lo cotizo aparte.</p>
 </section>
 <section class="sec" id="proyectos">
 <div class="sec-head rv"><h2>Casos</h2><p class="sec-meta">qu&#233; necesitaba cada cliente y qu&#233; constru&#237;</p></div>
