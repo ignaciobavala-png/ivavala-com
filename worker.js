@@ -473,6 +473,8 @@ const AGENDA_LAST_END_H = 18;
 const AGENDA_STEP_MIN = 30;
 const AGENDA_DAYS = 21;
 const AGENDA_LEAD_MS = 3 * 3600 * 1000; // no se reserva con menos de 3 hs de aviso
+// Dias sin turnos (feriados y fiestas), en fecha de Argentina. Sumar a mano.
+const AGENDA_OFF = new Set(["2026-12-07", "2026-12-08", "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]);
 
 // Todos los inicios posibles desde ahora, como ISO UTC sin milisegundos.
 function agendaSlots(now = Date.now()) {
@@ -482,7 +484,7 @@ function agendaSlots(now = Date.now()) {
   for (let i = 0; i <= AGENDA_DAYS; i++) {
     const dayAr = new Date(Date.UTC(y, m, d + i));
     const dow = dayAr.getUTCDay();
-    if (dow === 0 || dow === 6) continue;
+    if (dow === 0 || dow === 6 || AGENDA_OFF.has(dayAr.toISOString().slice(0, 10))) continue;
     for (let min = AGENDA_FIRST_H * 60; min + AGENDA_STEP_MIN <= AGENDA_LAST_END_H * 60; min += AGENDA_STEP_MIN) {
       const t = dayAr.getTime() + min * 60000 + AR_OFFSET_H * 3600 * 1000;
       if (t >= now + AGENDA_LEAD_MS) out.push(new Date(t).toISOString().replace(".000Z", "Z"));
