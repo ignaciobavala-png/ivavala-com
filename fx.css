@@ -70,12 +70,56 @@
  transform:translate(-50%,-50%) translateY(calc((1.5 - var(--i))*var(--gap))) rotateX(58deg) rotateZ(-45deg);
  border:1px dashed rgba(241,236,227,.22);border-radius:10px;background:rgba(18,17,22,.55);
  transition:border-color .5s,background .5s,box-shadow .6s,opacity .5s;opacity:.4}
-.pc-plate span{position:absolute;inset:12%;border-radius:4px;opacity:.5;transition:opacity .5s}
-/* contenido de cada capa */
-.pc-plate[style*="--i:0"] span{background:repeating-linear-gradient(0deg,rgba(241,236,227,.18) 0 1px,transparent 1px 18%),repeating-linear-gradient(90deg,rgba(241,236,227,.18) 0 1px,transparent 1px 18%)}
-.pc-plate[style*="--i:1"] span{background:linear-gradient(#8b98ff,#8b98ff) 0 0/58% 46% no-repeat,linear-gradient(#c9c3f2,#c9c3f2) 100% 0/34% 46% no-repeat,linear-gradient(#f2c6a6,#f2c6a6) 0 100%/100% 38% no-repeat;opacity:.25}
-.pc-plate[style*="--i:2"] span{background:linear-gradient(90deg,rgba(241,236,227,.7) 0 70%,transparent 70%) 0 8%/100% 6% no-repeat,linear-gradient(90deg,rgba(241,236,227,.5) 0 46%,transparent 46%) 12% 26%/100% 6% no-repeat,linear-gradient(90deg,#8b98ff 0 58%,transparent 58%) 12% 44%/100% 6% no-repeat,linear-gradient(90deg,rgba(241,236,227,.5) 0 38%,transparent 38%) 12% 62%/100% 6% no-repeat,linear-gradient(90deg,rgba(241,236,227,.7) 0 64%,transparent 64%) 0 80%/100% 6% no-repeat;opacity:.3}
-.pc-plate[style*="--i:3"] span{inset:30%;border-radius:50%;background:radial-gradient(circle,#8b98ff 0 30%,transparent 32%),radial-gradient(circle,transparent 0 46%,rgba(139,152,255,.6) 47% 50%,transparent 51%);opacity:.3}
+/* contenido: la MISMA página en las cuatro capas, cada una en su etapa.
+   .pg es la caja de la página; sus piezas se ubican igual en todas las capas
+   (por eso se lee como una sola web que se va armando). fx.js marca .done en
+   las capas alcanzadas y .cur en la activa: las piezas entran escalonadas. */
+.pg{position:absolute;inset:9%}
+.pg>i{position:absolute;display:block;border-radius:3px;transition:opacity .45s calc(var(--d,0)*55ms),transform .6s cubic-bezier(.2,.8,.3,1.2) calc(var(--d,0)*55ms)}
+.pg-nav{left:0;top:0;width:100%;height:8%}
+.pg-h1{left:0;top:18%;width:52%;height:9%}
+.pg-h2{left:0;top:30%;width:38%;height:9%}
+.pg-p{left:0;top:43%;width:46%;height:4%}
+.pg-btn{left:0;top:52%;width:26%;height:9%;border-radius:99px!important}
+.pg-img{left:58%;top:16%;width:42%;height:45%}
+.pg-c{top:70%;width:31%;height:30%}
+.pg-c:nth-of-type(7){left:0}.pg-c:nth-of-type(8){left:34.5%}.pg-c:nth-of-type(9){left:69%}
+/* 01 boceto: cajas punteadas, texto como barras grises, foto con la cruz */
+.s0 .pg>i{border:1px dashed rgba(241,236,227,.5)}
+.s0 .pg-h1,.s0 .pg-h2,.s0 .pg-p{border:0;background:rgba(241,236,227,.3)}
+.s0 .pg-img{background:linear-gradient(to top right,transparent calc(50% - .6px),rgba(241,236,227,.45) 50%,transparent calc(50% + .6px)),linear-gradient(to bottom right,transparent calc(50% - .6px),rgba(241,236,227,.45) 50%,transparent calc(50% + .6px))}
+/* 02 diseño y 04 online: las mismas cajas con color, tipografía y foto */
+.s1 .pg-nav,.s3 .pg-nav{background:linear-gradient(90deg,#8b98ff 0 7%,transparent 7% 62%,rgba(241,236,227,.45) 62% 72%,transparent 72% 76%,rgba(241,236,227,.45) 76% 86%,transparent 86% 90%,rgba(241,236,227,.45) 90%) 0 50%/100% 45% no-repeat}
+.s1 .pg-h1,.s1 .pg-h2,.s3 .pg-h1,.s3 .pg-h2{background:#f1ece3}
+.s1 .pg-p,.s3 .pg-p{background:rgba(241,236,227,.45)}
+.s1 .pg-btn,.s3 .pg-btn{background:#8b98ff;box-shadow:0 0 14px rgba(139,152,255,.6)}
+.s1 .pg-img,.s3 .pg-img{border-radius:5px;background:radial-gradient(circle at 70% 30%,#ffe1bf 0 12%,transparent 13%),linear-gradient(160deg,#f2c6a6,#d9622b 55%,#8b6cd9)}
+.s1 .pg-c,.s3 .pg-c{border-radius:5px;background:linear-gradient(#c9c3f2,#c9c3f2) 0 0/100% 34% no-repeat,rgba(241,236,227,.1)}
+.s1 .pg-c:nth-of-type(8),.s3 .pg-c:nth-of-type(8){background:linear-gradient(#f2c6a6,#f2c6a6) 0 0/100% 34% no-repeat,rgba(241,236,227,.1)}
+/* 04 online: la barra del navegador reemplaza al menú */
+.s3 .pg-nav{top:-4%;height:9%;border-radius:4px;background:radial-gradient(circle,#ff6b5e 0 40%,transparent 45%) 3% 50%/8% 100% no-repeat,radial-gradient(circle,#ffc65e 0 40%,transparent 45%) 9% 50%/8% 100% no-repeat,radial-gradient(circle,#6ee07a 0 40%,transparent 45%) 15% 50%/8% 100% no-repeat,linear-gradient(rgba(241,236,227,.22),rgba(241,236,227,.22)) 60% 50%/56% 56% no-repeat,rgba(241,236,227,.08)}
+.pg-wa{right:-6%;bottom:-6%;width:17%;aspect-ratio:1;border-radius:50%!important;background:radial-gradient(circle,#fff 0 22%,transparent 24%),#25d366;box-shadow:0 0 18px rgba(37,211,102,.55)}
+.pg-wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pgping 1.8s ease-out infinite}
+@keyframes pgping{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+/* la consulta que llega: una notificación que sobresale de la página */
+.pg-ping{right:-14%;top:12%;width:50%;height:12%;border-radius:6px!important;background:radial-gradient(circle,#25d366 0 34%,transparent 38%) 6% 50%/16% 100% no-repeat,linear-gradient(#1a1814,#1a1814) 30% 34%/52% 16% no-repeat,linear-gradient(#a29b90,#a29b90) 30% 70%/36% 14% no-repeat,#f1ece3;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+/* 03 código: líneas con colores de sintaxis a la izquierda, la misma web
+   en ancho de celular a la derecha */
+.pg-ln{left:var(--x,0);height:5.5%;border-radius:2px!important;background:linear-gradient(90deg,var(--a,#8b98ff) 0 var(--k,30%),transparent var(--k,30%) calc(var(--k,30%) + 6%),var(--b,rgba(241,236,227,.4)) calc(var(--k,30%) + 6%))}
+.pg-ln:nth-child(1){top:4%;width:34%;--a:#c9c3f2;--k:40%}
+.pg-ln:nth-child(2){top:16%;width:44%;--x:6%;--a:#8b98ff;--k:28%}
+.pg-ln:nth-child(3){top:28%;width:38%;--x:12%;--a:#f2c6a6;--k:44%}
+.pg-ln:nth-child(4){top:40%;width:46%;--x:12%;--a:#6ee07a;--k:22%}
+.pg-ln:nth-child(5){top:52%;width:30%;--x:12%;--a:#f2c6a6;--k:50%}
+.pg-ln:nth-child(6){top:64%;width:40%;--x:6%;--a:#8b98ff;--k:32%}
+.pg-ln:nth-child(7){top:76%;width:26%;--x:6%;--a:#c9c3f2;--k:46%}
+.pg-ln:nth-child(8){top:88%;width:20%;--a:#c9c3f2;--k:60%}
+.pg-phone{left:64%;top:0;width:34%;height:100%;border:1.5px solid rgba(241,236,227,.6);border-radius:9px!important;
+ background:linear-gradient(rgba(241,236,227,.45),rgba(241,236,227,.45)) 50% 6%/30% 3% no-repeat,linear-gradient(160deg,#f2c6a6,#d9622b 55%,#8b6cd9) 50% 14%/80% 26% no-repeat,linear-gradient(#f1ece3,#f1ece3) 18% 49%/64% 6% no-repeat,linear-gradient(rgba(241,236,227,.45),rgba(241,236,227,.45)) 18% 58%/50% 4% no-repeat,linear-gradient(#8b98ff,#8b98ff) 50% 70%/80% 8% no-repeat,linear-gradient(rgba(201,195,242,.35),rgba(201,195,242,.35)) 50% 90%/80% 12% no-repeat}
+/* entrada: las capas que todavía no llegaron muestran solo el contorno */
+.js .pc-plate:not(.done) .pg>i{opacity:0;transform:scale(.55)}
+.js .pc-plate.s3:not(.cur) .pg-ping,.js .pc-plate.s3:not(.cur) .pg-wa{opacity:0;transform:scale(.55)}
+.js .pc-plate.s3:not(.cur) .pg-ping{transform:translateX(30%);opacity:0}
 /* etiquetas con línea guía, a la derecha de cada capa */
 .pc-lab{position:absolute;left:calc(38% + clamp(110px,11vw,170px));top:50%;display:flex;align-items:center;gap:.7rem;
  transform:translateY(calc(-50% + (1.5 - var(--i))*(var(--e,1)*var(--g) + 14px)));
@@ -90,8 +134,6 @@
 .js .pc-track[data-step="3"] .pc-plate{opacity:1;border-style:solid;border-color:var(--accent);box-shadow:0 0 40px -6px color-mix(in srgb,var(--accent) 55%,transparent)}
 .js .pc-track[data-step="1"] .pc-plate[style*="--i:0"],
 .js .pc-track[data-step="2"] .pc-plate[style*="--i:0"],.js .pc-track[data-step="2"] .pc-plate[style*="--i:1"]{opacity:.85;border-style:solid;border-color:rgba(241,236,227,.3)}
-.js .pc-track[data-step="0"] .pc-plate[style*="--i:0"] span,.js .pc-track[data-step="1"] .pc-plate[style*="--i:1"] span,.js .pc-track[data-step="2"] .pc-plate[style*="--i:2"] span,.js .pc-track[data-step="3"] .pc-plate span{opacity:1}
-.js .pc-track[data-step="1"] .pc-plate[style*="--i:0"] span,.js .pc-track[data-step="2"] .pc-plate[style*="--i:0"] span,.js .pc-track[data-step="2"] .pc-plate[style*="--i:1"] span{opacity:.75}
 .js .pc-track[data-step="3"] .pc-plate{background:rgba(26,26,40,.9)}
 .js .pc-track[data-step="3"] .pc-plate[style*="--i:3"]{box-shadow:0 0 90px 4px color-mix(in srgb,var(--accent) 60%,transparent)}
 .js .pc-track[data-step="0"] .pc-lab[style*="--i:0"],.js .pc-track[data-step="1"] .pc-lab[style*="--i:1"],.js .pc-track[data-step="2"] .pc-lab[style*="--i:2"],.js .pc-track[data-step="3"] .pc-lab[style*="--i:3"]{opacity:1;color:var(--accent)}
@@ -127,7 +169,8 @@
 }
 @media(prefers-reduced-motion:reduce){
  .js .fx-split .fx-c,.js .pc-word .pc-l{opacity:1!important;filter:none!important;transform:none!important}
- .pc-plate,.pc-lab{transition:none}
+ .pc-plate,.pc-lab,.pg>i{transition:none}
+ .pg-wa::after{animation:none}
 }
 
 /* ── Hero: texto a la izquierda, foto a la derecha (05/12/26) ────────────────

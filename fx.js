@@ -31,6 +31,7 @@
  const steps=[...track.querySelectorAll('.pc-steps li')];
  const words=[...track.querySelectorAll('.pc-word>span')];
  const count=track.querySelector('.pc-count b');
+ const plates=[...track.querySelectorAll('.pc-plate')];
  const n=steps.length;let cur=-1,shown=-1,raf=0;
  track.style.setProperty('--n',n);
  // cada palabra, partida en letras
@@ -43,6 +44,7 @@
   if(k===cur)return;cur=k;shown=-1;
   track.dataset.step=k;
   steps.forEach((el,j)=>el.classList.toggle('on',j===k));
+  plates.forEach((el,j)=>{el.classList.toggle('done',j<=k);el.classList.toggle('cur',j===k)});
   words.forEach((el,j)=>el.classList.toggle('on',j===k));
   letters.forEach((ls,j)=>{if(j!==k)ls.forEach(l=>l.classList.remove('v'))});
   if(count)count.textContent=String(k+1).padStart(2,'0');
