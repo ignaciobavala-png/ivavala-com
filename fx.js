@@ -86,3 +86,20 @@
  if(!dark||!('IntersectionObserver' in window))return;
  new IntersectionObserver(es=>{document.documentElement.classList.toggle('nav-on-dark',es[0].isIntersecting)},{rootMargin:'-20px 0px -94% 0px'}).observe(dark);
 })();
+
+/* Planes (celular): la tira arranca en la recomendada y los botones de arriba
+   llevan a cada plan y marcan cuál está a la vista. */
+(()=>{
+ const grid=document.querySelector('.pl-grid'),tabs=[...document.querySelectorAll('.pl-tabs button')];
+ if(!grid)return;
+ const cards=[...grid.querySelectorAll('.pl')];
+ const narrow=matchMedia('(max-width:900px)');
+ const go=(c,smooth)=>grid.scrollTo({left:c.offsetLeft-(grid.clientWidth-c.offsetWidth)/2,behavior:smooth?'smooth':'auto'});
+ const mark=c=>tabs.forEach(t=>t.setAttribute('aria-current',t.dataset.to===c.dataset.plan));
+ tabs.forEach(t=>t.addEventListener('click',()=>{const c=cards.find(c=>c.dataset.plan===t.dataset.to);if(c){go(c,!matchMedia('(prefers-reduced-motion:reduce)').matches);mark(c)}}));
+ let raf=0;
+ grid.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const mid=grid.scrollLeft+grid.clientWidth/2;
+  mark(cards.reduce((a,c)=>Math.abs(c.offsetLeft+c.offsetWidth/2-mid)<Math.abs(a.offsetLeft+a.offsetWidth/2-mid)?c:a))})},{passive:true});
+ const start=()=>{if(narrow.matches){const hot=grid.querySelector('.pl.is-hot')||cards[0];go(hot,false);mark(hot)}};
+ start();narrow.addEventListener?.('change',start);
+})();

@@ -378,3 +378,21 @@
 .header .hero-cta a.hc-main{border:0;padding:12px 14px 12px 12px}
 .header .hero-cta a.hc-sec{border:0;border-bottom:1px solid color-mix(in srgb,var(--text) 25%,transparent);border-radius:0;padding:.6rem 0;background:none;box-shadow:none;font:600 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text)}
 .header .hero-cta a.hc-sec:hover{color:#3446c4;border-color:#3446c4}
+
+/* Planes en el celular: tira horizontal con swipe en vez de tres tarjetas
+   apiladas (eran ~3 pantallas de scroll). Arranca en la recomendada, con las
+   otras asomando a los costados, y los botones de arriba saltan a cada plan.
+   La tira sale hasta el borde de la pantalla y el scroll-padding repite el
+   margen de .main para que el imán no la pegue al borde. */
+.pl-tabs{display:none}
+@media(max-width:900px){
+ .pl-tabs{display:flex;gap:6px;margin:1rem 0 0;overflow-x:auto;scrollbar-width:none}
+ .pl-tabs::-webkit-scrollbar{display:none}
+ .pl-tabs button{flex:none;padding:.55rem .9rem;border:1px solid var(--border);border-radius:999px;background:none;color:var(--dim);font:600 .74rem var(--mono);letter-spacing:.06em;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+ .pl-tabs button[aria-current="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+ .pl-grid{--rp:40px;position:relative;display:flex;gap:12px;margin:0 calc(-1*var(--rp));padding:18px var(--rp) 22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--rp);overscroll-behavior-x:contain;scrollbar-width:none}
+ .pl-grid::-webkit-scrollbar{display:none}
+ .pl-grid>.pl{flex:0 0 min(84%,420px);scroll-snap-align:center}
+ .js .pl-grid>.rv{opacity:1;transform:none}
+}
+@media(max-width:640px){.pl-grid{--rp:20px}}
