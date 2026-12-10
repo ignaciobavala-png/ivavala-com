@@ -255,7 +255,7 @@
    tarjeta de acción y la firma al pie, como una nota de la casa. */
 /* una pantalla entera (regla de la sección), separada de la anterior: antes
    la banda arrancaba pegada a "Ver más proyectos" y le cortaba el filete */
-.sec.ctx{position:relative;isolation:isolate;overflow:clip;display:flex;flex-direction:column;min-height:100svh;box-sizing:border-box;margin-top:clamp(70px,9vw,130px);padding-top:clamp(70px,9vw,120px);padding-bottom:16px;
+.sec.ctx{position:relative;isolation:isolate;overflow:visible clip;display:flex;flex-direction:column;min-height:100svh;box-sizing:border-box;margin-top:clamp(70px,9vw,130px);padding-top:clamp(70px,9vw,120px);padding-bottom:16px;
  --text:#f1ece3;--dim:#a29b90;--border:rgba(241,236,227,.12);--accent:#8b98ff;
  color:var(--text);background:#121116;box-shadow:0 0 0 100vmax #121116;clip-path:inset(0 -100vmax -100vmax)}
 /* overflow:clip: el resplandor (::before) es más grande que la sección y,
@@ -498,3 +498,12 @@
    mientras persiguen al cursor los cuadraditos van por encima de todo */
 .hero-pic,.pl{overflow:visible}
 .pl.is-open{overflow-y:auto}
+
+/* Link chico en las tarjetas de planes de la home */
+.pl-how{display:inline-block;margin:.2rem 0 .9rem;font:500 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.pl-how:hover{text-decoration:underline}
+.pl.is-hot .pl-how{color:#8b98ff}
+/* Cierre: el resplandor llega hasta el borde de la pantalla (overflow-x
+   visible; .page ya recorta en x) y fx.js lo corre al lado contrario del
+   cursor con --gx/--gy. translate no pisa el transform de la animación. */
+.sec.ctx::before{right:calc(50% - 50vw - 8vw);translate:var(--gx,0) var(--gy,0)}

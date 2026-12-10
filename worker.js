@@ -802,6 +802,8 @@ const EVENTS = new Set([
   // reservar, o salir por WhatsApp desde el modal.
   "agenda:open", "agenda:day", "agenda:slot", "agenda:booked", "agenda:error", "agenda:expand", "agenda:wa",
   "whatsapp_click:agenda",
+  // Fichas de casos (casos.js): abrir la ficha, ir al sitio real desde ella.
+  "case:open", "case:visit",
 ]);
 
 // Del referrer se guarda solo el host: alcanza para saber de donde llega la

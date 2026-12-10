@@ -1,0 +1,56 @@
+/* Ficha de caso (casos.js): un <dialog> con la captura a la izquierda y qué
+   se hizo a la derecha. En el celular sube desde abajo y se apila. */
+html.cs-lock{overflow:hidden}
+dialog.cs{position:fixed;inset:0;margin:auto;height:fit-content;width:min(1080px,calc(100vw - 2.5rem));max-width:none;max-height:min(88svh,760px);padding:0;border:0;border-radius:26px;overflow:hidden;
+ background:#fffdf9;color:#1a1814;box-shadow:0 40px 120px rgba(18,17,22,.35)}
+dialog.cs::backdrop{background:rgba(18,17,22,.55);backdrop-filter:blur(8px)}
+dialog.cs[open]{animation:csIn .45s cubic-bezier(.2,.7,.3,1)}
+dialog.cs[open]::backdrop{animation:csFade .35s ease}
+@keyframes csIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes csFade{from{opacity:0}}
+.cs-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);min-height:min(560px,80svh);max-height:inherit}
+.cs-x{position:absolute;top:1rem;right:1rem;z-index:3;display:grid;place-items:center;width:2.6rem;height:2.6rem;border:0;border-radius:50%;background:rgba(26,24,20,.06);color:#1a1814;font-size:1.5rem;line-height:1;cursor:pointer;transition:background .25s,transform .25s}
+.cs-x:hover{background:rgba(26,24,20,.12);transform:rotate(90deg)}
+
+.cs-shot{position:relative;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;padding:clamp(1.5rem,3vw,2.6rem);
+ background:radial-gradient(120% 90% at 20% 10%,rgba(139,152,255,.35),transparent 60%),linear-gradient(160deg,#e9e8f6,#f4f1ea)}
+.cs-win{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -20px rgba(26,24,20,.45)}
+.cs-win i{display:flex;align-items:center;gap:6px;padding:.6rem .8rem;background:#f1ede6;font-style:normal}
+.cs-win s{width:9px;height:9px;border-radius:50%;background:rgba(26,24,20,.18);text-decoration:none}
+.cs-win b{flex:1;margin-left:.6rem;padding:.25rem .7rem;border-radius:999px;background:#fffdf9;font:500 .66rem/1.2 'Geist Mono',ui-monospace,monospace;letter-spacing:.02em;color:#645e54;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-win img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.cs-nav{display:flex;align-items:center;justify-content:center;gap:1rem;font:500 .7rem/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.12em;color:#645e54}
+.cs-nav button{display:grid;place-items:center;width:2.4rem;height:2.4rem;border:1px solid rgba(26,24,20,.15);border-radius:50%;background:#fffdf9;color:#1a1814;font-size:1rem;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.cs-nav button:hover{background:#3446c4;border-color:#3446c4;color:#fff}
+
+.cs-body{display:flex;flex-direction:column;gap:1.2rem;padding:clamp(1.8rem,3.4vw,3rem) clamp(1.5rem,3vw,2.6rem) clamp(1.5rem,3vw,2.2rem);overflow:auto}
+.cs-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin:0}
+.cs-tags span{padding:.4rem .7rem;border-radius:999px;background:rgba(52,70,196,.08);color:#3446c4;font:500 .62rem/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+.cs-tags span+span{background:rgba(26,24,20,.05);color:#645e54}
+.cs-body h3{margin:0;font-family:Unbounded,'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.02;letter-spacing:-.05em}
+.cs-d{margin:0;font-size:1.1rem;line-height:1.55;color:#645e54}
+.cs-steps{display:grid;gap:0;margin:.2rem 0 0;border-top:1px solid rgba(26,24,20,.1)}
+.cs-steps div{display:grid;grid-template-columns:6.2rem 1fr;gap:1rem;padding:.95rem 0;border-bottom:1px solid rgba(26,24,20,.1)}
+.cs-steps dt{font:500 .64rem/1.7 'Geist Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#3446c4}
+.cs-steps dd{margin:0;font-size:1rem;line-height:1.5;color:#1a1814}
+.cs-steps div:last-child dd{font-weight:600}
+.cs-act{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem;margin-top:auto;padding-top:.6rem}
+.cs-go{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.5rem;border-radius:12px;background:#3446c4;color:#fff;text-decoration:none;font:600 .8rem/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 14px 34px rgba(52,70,196,.3);transition:transform .25s,box-shadow .25s}
+.cs-go:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 20px 44px rgba(52,70,196,.4)}
+.cs-live{font:500 .7rem/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.08em;color:#645e54;text-decoration:none;border-bottom:1px solid rgba(26,24,20,.2);padding-bottom:.2rem}
+.cs-live:hover{color:#3446c4;border-color:#3446c4;text-decoration:none}
+
+/* Que se note que los casos se pueden abrir */
+.vx-case,.work-card,.prd-cases a{cursor:zoom-in}
+
+@media(max-width:760px){
+ dialog.cs{width:100vw;max-height:92svh;margin:auto 0 0;top:auto;border-radius:24px 24px 0 0}
+ dialog.cs[open]{animation:csUp .45s cubic-bezier(.2,.7,.3,1)}
+ @keyframes csUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+ .cs-in{grid-template-columns:1fr;min-height:0;overflow:auto;max-height:92svh}
+ .cs-shot{padding:1.4rem 1.2rem 1rem}
+ .cs-body{overflow:visible;padding-top:1.2rem}
+ .cs-steps div{grid-template-columns:1fr;gap:.25rem}
+ .cs-go{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){dialog.cs[open],dialog.cs[open]::backdrop{animation:none}}

@@ -18,11 +18,11 @@
  var PLANS=EN?{
   landing:{name:'Landing',price:0,inc:['A page that is the public face of your business','WhatsApp button and contact form','Live in 1 to 2 weeks','3 months of maintenance included']},
   backend:{name:'Landing with backend',price:0,inc:['Everything in Landing','A panel to upload products, prices and stock yourself','Orders arrive sorted on WhatsApp','Your own database, no platform fees']},
-  comercio:{name:'Large business',price:0,from:true,inc:['Everything in Landing with backend','AI assistant answering questions 24/7','Users and permissions for your team','Ready for more products, orders and visits']}
+  comercio:{name:'Platform',price:0,from:true,inc:['Everything in Landing with backend','AI assistant answering questions 24/7','Users and permissions for your team','Ready for more products, orders and visits']}
  }:{
   landing:{name:'Landing',price:0,inc:['Una página que es la cara visible de tu negocio','Botón de WhatsApp y formulario de contacto','En línea en 1 a 2 semanas','3 meses de mantenimiento incluidos']},
   backend:{name:'Landing con backend',price:0,inc:['Todo lo de Landing','Panel para cargar productos, precios y stock vos mismo','Pedidos que te llegan ordenados por WhatsApp','Base de datos propia, sin abonos de plataformas']},
-  comercio:{name:'Comercio grande',price:0,from:true,inc:['Todo lo de Landing con backend','Asistente con IA que responde consultas las 24 horas','Usuarios y permisos para tu equipo','Preparado para más productos, pedidos y visitas']}
+  comercio:{name:'Plataforma',price:0,from:true,inc:['Todo lo de Landing con backend','Asistente con IA que responde consultas las 24 horas','Usuarios y permisos para tu equipo','Preparado para más productos, pedidos y visitas']}
  };
 
  var T=EN?{
@@ -31,7 +31,7 @@
   rail:['Your business','Today','Timing','Your plan'],
   steps:[
    {k:'Your business',m:'Hi, I’m your assistant. What do you do?',q:'Hi, I’m your assistant. I’ll help you find the right plan for your business in under a minute. What do you do?',
-    o:[['Independent professional','Doctors, lawyers, accountants, coaches','landing'],['I sell products and manage stock','Wholesale, retail, shops','backend'],['Large business','High volume, a team, more traffic','comercio'],['Something else','Tell me and I’ll point you','otro']]},
+    o:[['Independent professional','Doctors, lawyers, accountants, coaches','landing'],['I sell products and manage stock','Wholesale, retail, shops','backend'],['Platform','High volume, a team, more traffic','comercio'],['Something else','Tell me and I’ll point you','otro']]},
    {k:'Today',q:'What do you have online today?',o:[['Nothing yet','We start from scratch'],['Just Instagram or social media','We add a site that sells'],['A website that doesn’t work for me','We rebuild it properly']]},
    {k:'Timing',q:'When do you need it?',o:[['This month','We start right away'],['In 1 or 2 months','We plan it calmly'],['No rush','We look at it together']]}
   ],

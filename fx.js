@@ -139,3 +139,14 @@ document.querySelectorAll('.pl-more').forEach(b=>{
  document.documentElement.addEventListener('mouseleave',()=>{mx=my=-1e4;kick()});
  addEventListener('scroll',kick,{passive:true});
 })();
+
+/* Cierre: el resplandor se corre al lado contrario del cursor, con inercia. */
+(()=>{
+ const s=document.querySelector('.sec.ctx');
+ if(!s||!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let tx=0,ty=0,x=0,y=0,raf=0;
+ const step=()=>{x+=(tx-x)*.06;y+=(ty-y)*.06;s.style.setProperty('--gx',x.toFixed(1)+'px');s.style.setProperty('--gy',y.toFixed(1)+'px');raf=Math.abs(tx-x)+Math.abs(ty-y)>.5?requestAnimationFrame(step):0};
+ const go=()=>{if(!raf)raf=requestAnimationFrame(step)};
+ s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();tx=-(e.clientX-(r.left+r.width/2))*.4;ty=-(e.clientY-(r.top+r.height/2))*.4;go()});
+ s.addEventListener('pointerleave',()=>{tx=ty=0;go()});
+})();
