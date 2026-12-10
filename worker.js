@@ -24,6 +24,7 @@ Content-Signal: search=yes,ai-input=yes
 Allow: /
 Disallow: /panel
 Disallow: /clientes
+Disallow: /dashboard
 Disallow: /api/
 Disallow: /wa
 
@@ -1148,6 +1149,12 @@ async function route(request, env, ctx) {
       url.protocol = "https:";
       url.hostname = CANONICAL;
       return Response.redirect(url.toString(), 301);
+    }
+
+    // El dashboard de marketing vive en otro Worker (D1 propia y login).
+    // Se pasa por service binding para no compartir rutas ni assets.
+    if (env.DASHBOARD && (url.pathname === "/dashboard" || url.pathname.startsWith("/dashboard/"))) {
+      return env.DASHBOARD.fetch(request);
     }
 
     if (url.pathname === "/api/e" && request.method === "POST") {

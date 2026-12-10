@@ -26,6 +26,9 @@
   "r2_buckets": [
     { "binding": "PORTAL", "bucket_name": "ivavala-portal" }
   ],
+  "services": [
+    { "binding": "DASHBOARD", "service": "ivavala-dashboard" }
+  ],
   "routes": [
     { "pattern": "ivavala.com", "custom_domain": true },
     { "pattern": "www.ivavala.com", "custom_domain": true }
