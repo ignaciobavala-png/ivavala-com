@@ -426,6 +426,11 @@ html{scroll-padding-top:92px}
 .pl-go:hover{text-decoration:none;filter:brightness(1.12)}
 .pl-alt{display:block;margin-top:.7rem;text-align:center;font-size:.85rem}
 .pl-price small{display:block;font-size:.38em;font-weight:600;letter-spacing:.02em;line-height:1.2;color:var(--dim)}
+/* ── bloques vivos: los escribe el dashboard, no se editan aca ── */
+/* El atributo hidden gana siempre: un bloque sin valor no se ve. */
+[data-bloque][hidden]{display:none!important}
+.lv-aviso{margin:0 0 20px;padding:.62rem 1rem;border:1px solid var(--border);border-radius:8px;background:var(--card);font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.02em;color:var(--text);text-align:left}
+.lv-aviso::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:.55rem;vertical-align:.08em}
 </style>
 <link rel="stylesheet" href="/motion.css?v=72">
 <link rel="stylesheet" href="/fx.css?v=48">
@@ -491,8 +496,10 @@ html{scroll-padding-top:92px}
 
 <div class="header hero2">
 <div class="hero2-copy">
+<p class="lv-aviso" data-bloque="aviso" hidden></p>
 <h1 class="hero-title ht"><span class="hl"><span class="w" style="--i:0">La</span> <span class="w" style="--i:1">web</span> <span class="w" style="--i:2">de</span></span> <span class="hl"><span class="w" style="--i:3">tu</span> <span class="w" style="--i:4">negocio,</span></span> <span class="hl hl-a"><span class="w" style="--i:5">lista</span> <span class="w" style="--i:6">para</span> <span class="w" style="--i:7">vender.</span></span></h1>
 <div class="hero-cta rv"><a class="hc-main" href="/wa?text=Hola%20Ignacio%2C%20vengo%20de%20ivavala.com.%20Quiero%20una%20web%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer"><span class="hc-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></span><span class="hc-tx"><b>Quiero mi web</b><small>Te respondo yo por WhatsApp</small></span><span class="hc-ar" aria-hidden="true">&#8594;</span></a><a class="hc-sec" href="#precios">Ver planes <span aria-hidden="true">&#8595;</span></a></div>
+<p class="hero2-proof" data-bloque="cupos_mes" hidden></p>
 </div>
 <figure class="hero-pic"><img src="/img/yo-640.webp" alt="Ignacio Vavala" width="640" height="640" fetchpriority="high"><figcaption><b>Ignacio Vavala</b><span>desarrollador web · Argentina</span></figcaption></figure>
 </div>
@@ -565,32 +572,32 @@ html{scroll-padding-top:92px}
 </section>
 <section class="sec" id="proyectos">
 <div class="sec-head rv"><h2>Proyectos</h2></div>
-<div class="work-grid">
-<a class="work-card rv" target="_blank" rel="noopener" href="https://escuelasonica.com.ar/" data-type="plataforma">
+<div class="work-grid" data-bloque="casos_recientes">
+<a class="work-card rv" target="_blank" rel="noopener" href="https://escuelasonica.com.ar/" data-type="plataforma" data-proyecto="escuela-sonica">
 <span class="wc-shot"><img src="/img/trabajos/escuela-sonica.webp" alt="Escuela S&#243;nica &#8212; Sitio de la primera escuela de m&#250;sica electr&#243;nica de Latinoam&#233;rica" loading="lazy" width="640" height="400"></span>
 <span class="wc-body"><span class="wc-top"><span class="idx">01</span><span class="wc-arr" aria-hidden="true">&#8599;</span></span><span class="wc-title">Escuela S&#243;nica</span><span class="wc-case"><span class="cs"><i>Necesidad</i>Presentar cursos y carreras de una escuela de m&#250;sica electr&#243;nica con 25 a&#241;os de trayectoria.</span><span class="cs"><i>Constru&#237;</i>Sitio de la escuela con cursos, carreras, tienda y acceso al campus.</span><span class="cs"><i>Hoy</i>la escuela presenta su oferta y recibe inscripciones desde su sitio.</span></span><span class="wc-tags"><span class="tag">Plataforma</span><span class="tag">Sitio institucional</span></span></span>
 </a>
-<a class="work-card rv" target="_blank" rel="noopener" href="https://www.labitconf.com/" data-type="plataforma">
+<a class="work-card rv" target="_blank" rel="noopener" href="https://www.labitconf.com/" data-type="plataforma" data-proyecto="labitconf">
 <span class="wc-shot"><img src="/img/trabajos/labitconf.webp" alt="LABITCONF 26 — Landing del evento con speakers y contenido en vivo" loading="lazy" width="640" height="400"></span>
 <span class="wc-body"><span class="wc-top"><span class="idx">02</span><span class="wc-arr" aria-hidden="true">&#8599;</span></span><span class="wc-title">LABITCONF 26</span><span class="wc-case"><span class="cs"><i>Necesidad</i>Presentar un evento y mantener al p&#250;blico informado durante la conferencia.</span><span class="cs"><i>Constru&#237;</i>Landing del evento con speakers y contenido que se actualiza en vivo.</span><span class="cs"><i>Hoy</i>el contenido del evento se actualiza en vivo.</span></span><span class="wc-tags"><span class="tag">Plataforma</span><span class="tag">Next.js + Realtime</span></span></span>
 </a>
-<a class="work-card rv" target="_blank" rel="noopener" href="https://mansoclub.com.ar/" data-type="plataforma">
+<a class="work-card rv" target="_blank" rel="noopener" href="https://mansoclub.com.ar/" data-type="plataforma" data-proyecto="manso-club">
 <span class="wc-shot"><img src="/img/trabajos/manso-club.webp" alt="Manso Club — Apps de evento: barra, entradas y finanzas en vivo" loading="lazy" width="640" height="400"></span>
 <span class="wc-body"><span class="wc-top"><span class="idx">03</span><span class="wc-arr" aria-hidden="true">&#8599;</span></span><span class="wc-title">Manso Club</span><span class="wc-case"><span class="cs"><i>Necesidad</i>Operar un club con eventos: barra, entradas y caja.</span><span class="cs"><i>Constru&#237;</i>Apps de evento para barra, entradas y finanzas.</span><span class="cs"><i>Hoy</i>el equipo ve ventas y finanzas en vivo.</span></span><span class="wc-tags"><span class="tag">Plataforma</span><span class="tag">Next.js + Supabase</span></span></span>
 </a>
-<a class="work-card rv" target="_blank" rel="noopener" href="https://www.pampaestudio.com/" data-type="plataforma">
+<a class="work-card rv" target="_blank" rel="noopener" href="https://www.pampaestudio.com/" data-type="plataforma" data-proyecto="pampa-estudio">
 <span class="wc-shot"><img src="/img/trabajos/pampa-estudio.webp" alt="Pampa Estudio — Reservas de clases y packs para un estudio de pilates y yoga" loading="lazy" width="640" height="400"></span>
 <span class="wc-body"><span class="wc-top"><span class="idx">04</span><span class="wc-arr" aria-hidden="true">&#8599;</span></span><span class="wc-title">Pampa Estudio</span><span class="wc-case"><span class="cs"><i>Necesidad</i>Gestionar reservas de clases y packs de un estudio de pilates y yoga.</span><span class="cs"><i>Constru&#237;</i>Sistema de reservas y packs de clases.</span><span class="cs"><i>Hoy</i>quienes toman clases reservan y compran packs online.</span></span><span class="wc-tags"><span class="tag">Plataforma</span><span class="tag">Next.js + Supabase</span></span></span>
 </a>
-<a class="work-card rv" target="_blank" rel="noopener" href="https://malasanaboutique.com/" data-type="ecommerce">
+<a class="work-card rv" target="_blank" rel="noopener" href="https://malasanaboutique.com/" data-type="ecommerce" data-proyecto="malasana">
 <span class="wc-shot"><img src="/img/trabajos/malasana.webp" alt="Malasaña Boutique — Tienda online con cierre de compra por WhatsApp" loading="lazy" width="640" height="400"></span>
 <span class="wc-body"><span class="wc-top"><span class="idx">05</span><span class="wc-arr" aria-hidden="true">&#8599;</span></span><span class="wc-title">Malasaña Boutique</span><span class="wc-case"><span class="cs"><i>Necesidad</i>Vender online sin perder la atenci&#243;n por WhatsApp.</span><span class="cs"><i>Constru&#237;</i>Tienda online con cierre de compra por WhatsApp.</span><span class="cs"><i>Hoy</i>el cat&#225;logo se ve online y la venta se cierra por WhatsApp.</span></span><span class="wc-tags"><span class="tag">E-commerce</span><span class="tag">Cloudflare Workers</span></span></span>
 </a>
-<a class="work-card rv" target="_blank" rel="noopener" href="https://www.reunata.com.ar/" data-type="ecommerce">
+<a class="work-card rv" target="_blank" rel="noopener" href="https://www.reunata.com.ar/" data-type="ecommerce" data-proyecto="reunata">
 <span class="wc-shot"><img src="/img/trabajos/reunata.webp" alt="Reunata — E-commerce mayorista con precios por usuario" loading="lazy" width="640" height="400"></span>
 <span class="wc-body"><span class="wc-top"><span class="idx">06</span><span class="wc-arr" aria-hidden="true">&#8599;</span></span><span class="wc-title">Reunata</span><span class="wc-case"><span class="cs"><i>Necesidad</i>Vender al por mayor con precios distintos para cada cliente.</span><span class="cs"><i>Constru&#237;</i>E-commerce mayorista con precios por usuario.</span><span class="cs"><i>Hoy</i>cada cliente mayorista ve sus propios precios.</span></span><span class="wc-tags"><span class="tag">E-commerce</span><span class="tag">Next.js + Supabase</span></span></span>
 </a>
-<a class="work-card rv" target="_blank" rel="noopener" href="https://www.productoracalafate.com/torres-del-paine-2026" data-type="landing">
+<a class="work-card rv" target="_blank" rel="noopener" href="https://www.productoracalafate.com/torres-del-paine-2026" data-type="landing" data-proyecto="torres-del-paine">
 <span class="wc-shot"><img src="/img/trabajos/torres-del-paine.webp" alt="Torres del Paine Summit — Registro y onboarding de la expedición con códigos de invitación y pagos" loading="lazy" width="640" height="400"></span>
 <span class="wc-body"><span class="wc-top"><span class="idx">07</span><span class="wc-arr" aria-hidden="true">&#8599;</span></span><span class="wc-title">Torres del Paine Summit</span><span class="wc-case"><span class="cs"><i>Necesidad</i>Registrar y cobrar a los participantes de una expedici&#243;n.</span><span class="cs"><i>Constru&#237;</i>Registro y onboarding con c&#243;digos de invitaci&#243;n y pagos.</span><span class="cs"><i>Hoy</i>cada participante se inscribe y paga online con su c&#243;digo.</span></span><span class="wc-tags"><span class="tag">Landing</span><span class="tag">Next.js</span></span></span>
 </a>

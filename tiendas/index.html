@@ -422,6 +422,9 @@ html{scroll-padding-top:92px}
 .pl-go:hover{text-decoration:none;filter:brightness(1.12)}
 .pl-alt{display:block;margin-top:.7rem;text-align:center;font-size:.85rem}
 .pl-price small{display:block;font-size:.38em;font-weight:600;letter-spacing:.02em;line-height:1.2;color:var(--dim)}
+/* ── bloque vivo: lo escribe el dashboard, no se edita aca ── */
+[data-bloque][hidden]{display:none!important}
+.lv-cupos{margin-top:1.1rem;font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 </style>
 <link rel="stylesheet" href="/motion.css?v=72">
 <link rel="stylesheet" href="/fx.css?v=48">
@@ -492,6 +495,7 @@ html{scroll-padding-top:92px}
 <h1><span class="l">Tu tienda.</span> <em>Tuya de verdad.</em></h1>
 <p class="prd-lead">Catálogo, stock y pedidos en una web hecha a medida, que vive en tu propia cuenta. Sin alquilar nada.</p>
 <div class="hero-cta"><a class="hc-sec" href="#diferencia">Ver la diferencia <span aria-hidden="true">&#8595;</span></a></div>
+<p class="lv-cupos" data-bloque="cupos_mes" hidden></p>
 </div>
 <div class="prd-stack" aria-hidden="true"><figure><img src="/img/trabajos/reunata.webp" alt="Reunata" width="640" height="400"><figcaption>Reunata</figcaption></figure><figure><img src="/img/trabajos/celulandia.webp" alt="Celulandia" width="640" height="400"><figcaption>Celulandia</figcaption></figure><figure><img src="/img/trabajos/malasana.webp" alt="Malasaña Boutique" width="640" height="400"><figcaption>Malasaña Boutique</figcaption></figure></div>
 </div>

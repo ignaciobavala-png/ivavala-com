@@ -1101,6 +1101,157 @@ async function campaignRoute(request, env) {
   return json({ campaign: campaign.id, ...out, counts: { sent: out.sent.length, skipped: out.skipped.length, failed: out.failed.length } });
 }
 
+// ── Bloques vivos de la landing ─────────────────────────────────────────
+// El dashboard de marketing los escribe en esta D1 (landing_blocks, binding
+// LANDING_DB del otro Worker). Aca solo se leen y se inyectan con HTMLRewriter
+// en los marcadores data-bloque="...". El HTML estatico es el default: si D1
+// falla o el bloque esta vacio, no se toca nada. Nunca se inyecta HTML libre:
+// aviso y cupos son texto, casos son ids de una lista cerrada.
+const LANDING_PAGES = new Set(["/", "/index.html", "/web/", "/web/index.html", "/tiendas/", "/tiendas/index.html"]);
+const LANDING_TTL_MS = 60 * 1000;
+const MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+// Los unicos casos que se pueden pedir. Si un id no esta aca, se ignora.
+const CASOS = [
+  { id: "escuela-sonica", titulo: "Escuela Sonica" },
+  { id: "labitconf", titulo: "LABITCONF" },
+  { id: "manso-club", titulo: "Manso Club" },
+  { id: "pampa-estudio", titulo: "Pampa Estudio" },
+  { id: "malasana", titulo: "Malasana Boutique" },
+  { id: "reunata", titulo: "Reunata" },
+  { id: "torres-del-paine", titulo: "Torres del Paine" },
+];
+
+let landingMemo = { at: 0, data: {} };
+
+const artYm = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit" })
+    .format(new Date())
+    .slice(0, 7);
+
+function mesesEnTexto(ym) {
+  const m = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(String(ym || ""));
+  if (!m) return "";
+  const nombre = MESES_ES[Number(m[2]) - 1];
+  return m[1] === artYm().slice(0, 4) ? nombre : nombre + " de " + m[1];
+}
+
+async function landingBlocks(env) {
+  const now = Date.now();
+  if (now - landingMemo.at < LANDING_TTL_MS) return landingMemo.data;
+  const data = {};
+  const db = env.portafolio_db;
+  if (db) {
+    try {
+      const { results } = await db.prepare("SELECT clave, valor FROM landing_blocks").all();
+      for (const row of results || []) {
+        if (!row || typeof row.clave !== "string") continue;
+        try {
+          data[row.clave] = JSON.parse(row.valor);
+        } catch {
+          // Fila rota: se ignora y el bloque queda en su default.
+        }
+      }
+    } catch {
+      // D1 caida: se sirve el default y se reintenta en 60 s.
+    }
+  }
+  landingMemo = { at: now, data };
+  return data;
+}
+
+function cuposTexto(v) {
+  if (!v || typeof v !== "object") return "";
+  const n = v.cupos;
+  if (!Number.isInteger(n) || n < 0 || n > 4) return "";
+  const mes = String(v.mes || "");
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mes) || mes < artYm()) return "";
+  const nombre = mesesEnTexto(mes);
+  if (!nombre) return "";
+  if (n === 0) return "Sin cupos para " + nombre;
+  if (n === 1) return "Queda 1 cupo para " + nombre;
+  return "Quedan " + n + " cupos para " + nombre;
+}
+
+function avisoTexto(v) {
+  if (!v || typeof v !== "object" || typeof v.texto !== "string") return "";
+  const t = v.texto;
+  if (!t || t.length > 120 || /[\r\n]/.test(t)) return "";
+  return t;
+}
+
+function casosOrden(v) {
+  if (!v || typeof v !== "object" || !Array.isArray(v.ids)) return [];
+  const ids = [];
+  for (const raw of v.ids) {
+    const id = String(raw);
+    if (CASOS.some((c) => c.id === id) && !ids.includes(id) && ids.length < 6) ids.push(id);
+  }
+  return ids;
+}
+
+function landingRewriter(blocks) {
+  let rw = new HTMLRewriter();
+
+  const aviso = avisoTexto(blocks.aviso);
+  if (aviso) {
+    rw = rw.on('[data-bloque="aviso"]', {
+      element(el) {
+        el.removeAttribute("hidden");
+        el.setInnerContent(aviso);
+      },
+    });
+  }
+
+  const cupos = cuposTexto(blocks.cupos_mes);
+  if (cupos) {
+    rw = rw.on('[data-bloque="cupos_mes"]', {
+      element(el) {
+        el.removeAttribute("hidden");
+        el.setInnerContent(cupos);
+      },
+    });
+  }
+
+  const orden = casosOrden(blocks.casos_recientes);
+  if (orden.length) {
+    // Los siete casos ya estan en el HTML: se ordenan con `order` y se ocultan
+    // los que no estan en la lista. No se crea ninguna tarjeta nueva.
+    rw = rw.on(".work-card[data-proyecto]", {
+      element(el) {
+        const pos = orden.indexOf(el.getAttribute("data-proyecto"));
+        el.setAttribute("style", pos === -1 ? "display:none!important" : "order:" + pos);
+      },
+    });
+    orden.forEach((id, i) => {
+      rw = rw.on('.work-card[data-proyecto="' + id + '"] .idx', {
+        element(el) {
+          el.setInnerContent(String(i + 1).padStart(2, "0"));
+        },
+      });
+    });
+  }
+
+  return rw;
+}
+
+async function withLandingBlocks(request, env) {
+  // Se pide el asset sin validadores: el HTML inyectado cambia sin redeploy y
+  // un 304 dejaria al navegador con la version anterior del bloque.
+  const headers = new Headers(request.headers);
+  for (const h of ["if-none-match", "if-modified-since", "range"]) headers.delete(h);
+  const res = await env.ASSETS.fetch(new Request(request.url, { method: "GET", headers }));
+  if (res.status !== 200 || !res.body || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  const blocks = await landingBlocks(env);
+  const out = landingRewriter(blocks).transform(res);
+  const wrapped = new Response(out.body, out);
+  // La pagina se revalida siempre; el bloque lo cachea el isolate 60 s.
+  wrapped.headers.set("cache-control", "public, max-age=0, must-revalidate");
+  // El cuerpo cambia sin redeploy: el content-length y el etag del asset ya no
+  // representan lo que se manda.
+  for (const h of ["content-length", "etag"]) wrapped.headers.delete(h);
+  return wrapped;
+}
+
 // Cabeceras de seguridad en todas las respuestas. Sin Content-Security-Policy
 // a proposito: con gtag (conversiones de Ads) y Turnstile una CSP mal armada
 // rompe la medicion sin que se note; X-Frame-Options cubre el clickjacking.
@@ -1214,6 +1365,12 @@ async function route(request, env, ctx) {
     if (url.pathname === "/robots.txt") return text(ROBOTS_OK, "text/plain");
     if (url.pathname === "/llms.txt") return text(LLMS, "text/plain");
     if (url.pathname === "/sitemap.xml") return text(SITEMAP, "application/xml");
+
+    // Bloques vivos de la landing (aviso, cupos y casos). Solo estas paginas:
+    // el resto de los assets sigue saliendo directo.
+    if (request.method === "GET" && LANDING_PAGES.has(url.pathname)) {
+      return withAssetCache(url, await withLandingBlocks(request, env));
+    }
 
     if (isPortalPath(url.pathname)) return handlePortal(request, env, ctx, portalDeps(env, ctx, url));
 

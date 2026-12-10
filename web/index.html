@@ -422,6 +422,9 @@ html{scroll-padding-top:92px}
 .pl-go:hover{text-decoration:none;filter:brightness(1.12)}
 .pl-alt{display:block;margin-top:.7rem;text-align:center;font-size:.85rem}
 .pl-price small{display:block;font-size:.38em;font-weight:600;letter-spacing:.02em;line-height:1.2;color:var(--dim)}
+/* ── bloque vivo: lo escribe el dashboard, no se edita aca ── */
+[data-bloque][hidden]{display:none!important}
+.lv-cupos{margin-top:1.1rem;font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 </style>
 <link rel="stylesheet" href="/motion.css?v=72">
 <link rel="stylesheet" href="/fx.css?v=48">
@@ -492,6 +495,7 @@ html{scroll-padding-top:92px}
 <h1><span class="l">Tu web,</span> <em>a medida.</em></h1>
 <p class="prd-lead">Para que te encuentren en Google, confíen en vos y te escriban. Diseño propio, no una plantilla.</p>
 <div class="hero-cta"><a class="hc-sec" href="#diferencia">Ver la diferencia <span aria-hidden="true">&#8595;</span></a></div>
+<p class="lv-cupos" data-bloque="cupos_mes" hidden></p>
 </div>
 <div class="prd-stack" aria-hidden="true"><figure><img src="/img/trabajos/escribania-tocagni.webp" alt="Escribanía Tocagni" width="640" height="400"><figcaption>Escribanía Tocagni</figcaption></figure><figure><img src="/img/trabajos/gonzalezoliva.webp" alt="GonzalezOliva" width="640" height="400"><figcaption>GonzalezOliva</figcaption></figure><figure><img src="/img/trabajos/majoyoga.webp" alt="Majo Yoga" width="640" height="400"><figcaption>Majo Yoga</figcaption></figure></div>
 </div>
