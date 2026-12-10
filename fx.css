@@ -499,10 +499,12 @@
 .hero-pic,.pl{overflow:visible}
 .pl.is-open{overflow-y:auto}
 
-/* Link chico en las tarjetas de planes de la home */
-.pl-how{display:inline-block;margin:.2rem 0 .9rem;font:500 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-decoration:none}
-.pl-how:hover{text-decoration:underline}
-.pl.is-hot .pl-how{color:#8b98ff}
+/* "Ver cómo funciona" en las tarjetas de planes: botón secundario (contorno)
+   arriba del principal, lleva a /web o /tiendas. */
+.pl .pl-how{display:block;margin:0 0 .6rem;padding:.9rem 1rem;border-radius:10px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent);text-align:center;text-decoration:none;font:600 .78rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
+.pl .pl-how:hover{text-decoration:none;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.pl.is-hot .pl-how{color:#c3c9ff;border-color:rgba(195,201,255,.45)}
+.pl.is-hot .pl-how:hover{background:rgba(195,201,255,.1)}
 /* Cierre: el resplandor llega hasta el borde de la pantalla (overflow-x
    visible; .page ya recorta en x) y fx.js lo corre al lado contrario del
    cursor con --gx/--gy. translate no pisa el transform de la animación. */
