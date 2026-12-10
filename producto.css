@@ -163,3 +163,38 @@
  .prd-nums div{padding:1.6rem 0;border-bottom:1px solid var(--border)}
 }
 @media(max-width:600px){.viz-phone .ph{left:72%}.viz-phone .side{left:7%;font-size:1.5rem}}
+
+/* "Por dentro" con color propio: cada tarjeta es un bloque de color fuerte
+   (se despega del papel y el azul del resto del sitio) y la ilustración pasa
+   a blanco. El color va en --c1 (arriba, más claro) y --c2 (abajo, más oscuro,
+   donde está el texto: blanco con buen contraste). */
+.prd-tech article.tone{--accent:#fff;color:#fff;border:0;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 24px 60px -18px color-mix(in srgb,var(--c2) 55%,transparent)}
+.prd-tech article.tone h3{color:#fff}
+.prd-tech article.tone p{color:rgba(255,255,255,.86)}
+.tone .viz{background:rgba(255,255,255,.1)}
+.tone .viz .chip{background:rgba(255,255,255,.18);border:0;color:#fff}
+.tone .viz-net{background-image:radial-gradient(rgba(255,255,255,.35) 1.1px,transparent 1.5px);background-size:16px 16px}
+.tone .viz-net path{opacity:.8}
+.tone .viz-net b{background:#fff;color:var(--c2);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.tone .viz-db .own{background:#fff;color:var(--c2)}
+.tone .viz-db .r s{background:color-mix(in srgb,var(--c1) calc(25% + var(--i)*15%),#eee)}
+.tone .viz-img::after{background:linear-gradient(180deg,transparent 40%,color-mix(in srgb,var(--c2) 55%,transparent))}
+.tone .viz-phone .ph{border-color:rgba(255,255,255,.95);box-shadow:0 24px 50px rgba(0,0,0,.25)}
+.tone .viz-phone .ph::before{background:rgba(26,24,20,.7)}
+.tone .viz-phone .ld::after{background:var(--c2)}
+.tone .viz-phone .ph i[style*="--c:var(--accent)"]{background:var(--c2)}
+.tone .viz-phone .ph i:first-of-type{background:color-mix(in srgb,var(--c1) 45%,#fff)}
+.tone .viz-phone .side{color:#fff}
+.tone .viz-phone .side small{color:rgba(255,255,255,.8)}
+.tone .viz-search .res div{background:rgba(255,255,255,.2)}
+.tone .viz-search .res div:first-child{background:#fff;outline-color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.tone .viz-search .res i{background:rgba(255,255,255,.45)}
+.tone .viz-search .res div:first-child i{background:rgba(26,24,20,.14)}
+.tone .viz-search .res div:first-child i:first-child{background:var(--c2);opacity:1}
+.tone .viz-mark .big{background:#fff;color:var(--c2);box-shadow:0 20px 44px rgba(0,0,0,.22)}
+.tone .viz-mark .big::after{border-color:#fff}
+.tone .viz-mark .tag b{color:var(--c2)}
+.tone.t-violet{--c1:#7c3aed;--c2:#3f2fb8}
+.tone.t-green{--c1:#10b981;--c2:#065f46}
+.tone.t-orange{--c1:#f97316;--c2:#b42318}
+.tone.t-cyan{--c1:#06b6d4;--c2:#0b5a73}
