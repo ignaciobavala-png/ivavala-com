@@ -164,78 +164,37 @@
 }
 @media(max-width:600px){.viz-phone .ph{left:72%}.viz-phone .side{left:7%;font-size:1.5rem}}
 
-/* "Por dentro" como plano técnico: sección oscura (.sec.pc, la misma del
-   Proceso), una sola tinta azul, marcas de corte en las esquinas y figuras
-   con pruebas reales medidas en sitios publicados. Cada ficha cierra con una
-   nota en primera persona. */
-.prd-plano .prd-tech{gap:1px;background:var(--border);border:1px solid var(--border)}
-.prd-plano .prd-tech article.sp{position:relative;padding:1.3rem 1.3rem 1.6rem;border-radius:0;border:0;background:#121116;box-shadow:none;backdrop-filter:none;transition:background .4s}
-@media(hover:hover){.prd-plano .prd-tech article.sp:hover{transform:none;box-shadow:none;background:#16151c}}
-.sp::before,.sp::after{content:"";position:absolute;width:14px;height:14px;border:0 solid var(--accent);pointer-events:none}
-.sp::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
-.sp::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
-.sp header{display:flex;justify-content:space-between;margin-bottom:1rem;font:500 .62rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.sp header span:last-child{color:var(--accent)}
-.prd-plano .sp h3{margin:0 0 .4rem;color:var(--text)}
-.prd-plano .sp p{margin:0;color:var(--dim)}
-.prd-plano .sp .sp-note{margin-top:1.1rem;padding-top:1rem;border-top:1px dashed var(--border);color:var(--text);font-style:italic;font-size:.95rem}
-.prd-plano .sp .sp-note::before{content:"— ";color:var(--accent);font-style:normal}
-.sp-sign{margin:1.2rem 0 0;text-align:right;font:500 .66rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.sp-fig{position:relative;height:240px;margin-bottom:1.4rem;overflow:hidden;border:1px solid var(--border);
- background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
-.sp-meas{display:flex;flex-direction:column;gap:.35rem}
-.sp-meas b{font:500 clamp(2rem,3.4vw,2.8rem)/1 Unbounded,var(--display);letter-spacing:-.05em;color:var(--text)}
-.sp-meas span{font:500 .62rem/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);max-width:16rem}
-.prd-plano .sp .sp-cap{margin:.9rem 0 0;font:500 .6rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-/* red */
-.f-net svg{position:absolute;inset:0;width:100%;height:100%}
-.f-net path{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 6;vector-effect:non-scaling-stroke;animation:vzdash 1.4s linear infinite;opacity:.7}
-.f-net i{position:absolute;left:var(--x);top:var(--y);width:8px;height:8px;margin:-4px 0 0 -4px;border:1px solid var(--accent);background:#121116}
-.f-net i::after{content:"";position:absolute;inset:-1px;border:1px solid var(--accent);animation:vzping 2.6s ease-out infinite;animation-delay:var(--d,0s)}
-.f-net b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.6rem 1rem;border:1px solid var(--accent);background:#121116;color:var(--accent);font:500 .66rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-/* base de datos */
-.f-db{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:1.2rem;padding:1rem 1.2rem}
-.f-db .tb{border:1px solid var(--border);background:#121116;font:500 .58rem/1 var(--mono);letter-spacing:.1em;color:var(--dim)}
-.f-db .tb p{margin:0;padding:.6rem .7rem;border-bottom:1px solid var(--border);text-transform:uppercase}
-.f-db .tb p b{color:var(--accent);font-weight:500}
-.f-db .th,.f-db .tb>div{display:grid;grid-template-columns:1rem 1fr 2.6rem 2.6rem;gap:.6rem;align-items:center;padding:.5rem .7rem;border-bottom:1px solid var(--border)}
-.f-db .tb>div:last-child{border-bottom:0}
-.f-db .tb s{width:1rem;height:1rem;border:1px solid var(--accent)}
-.f-db .tb>div b{height:5px;width:var(--w);background:rgba(241,236,227,.2)}
-.f-db .tb em{font-style:normal;color:var(--text);text-align:right}
-.f-db .tb u{height:5px;background:rgba(139,152,255,.45)}
-/* mosaico */
-.f-img .mos{position:absolute;inset:-30% -10%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;transform:rotate(-8deg);animation:vzpan 30s linear infinite alternate}
-.f-img img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(1) contrast(1.05);opacity:.75;transition:filter .5s,opacity .5s}
-.sp:hover .f-img img{filter:none;opacity:1}
-.f-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#121116);pointer-events:none}
-/* celular real con cota */
-.f-phone{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:1rem;padding:0 1.4rem;height:280px}
-.f-phone .ph{width:118px;height:236px;border:1px solid var(--accent);border-radius:20px;padding:5px;background:#121116;align-self:end;margin-bottom:-24px}
-.f-phone .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:15px}
-.f-phone .dim{align-self:end;height:200px;width:12px;border:1px solid var(--accent);border-left:0;border-right:0;position:relative;margin-bottom:12px}
-.f-phone .dim::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--accent)}
-.f-phone .dim span{position:absolute;left:14px;top:50%;translate:0 -50%;white-space:nowrap;font:500 .56rem/1 var(--mono);letter-spacing:.12em;color:var(--accent);writing-mode:vertical-rl}
-/* buscador */
-.f-serp{display:flex;flex-direction:column;justify-content:center;padding:1rem 1.2rem}
-.f-serp .serp{padding:1rem 1.1rem;border:1px solid var(--border);background:#121116}
-
-.prd-plano .f-serp .u{font:500 .62rem/1 var(--mono);letter-spacing:.06em;color:var(--dim)}
-.prd-plano .f-serp .t{margin:.5rem 0 .4rem;font-size:1rem;line-height:1.3;color:var(--accent)}
-.prd-plano .f-serp .d{font-size:.8rem;line-height:1.45;color:var(--dim)}
-/* terminal */
-.f-term{display:flex;align-items:center;padding:1rem 1.2rem}
-.f-term pre{margin:0;white-space:pre-wrap;word-break:break-word;font:500 .74rem/1.9 var(--mono);color:var(--text)}
-.f-term pre .p{color:var(--dim)}
-.f-term pre b{font-weight:500;color:var(--accent)}
-/* escritura */
-.f-deed{display:flex;flex-direction:column;justify-content:center;gap:.2rem;padding:1rem clamp(1.2rem,4vw,3rem)}
-.prd-plano .f-deed p{margin:0 0 .6rem;font:500 .6rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.f-deed div{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:.8rem;padding:.55rem 0;border-bottom:1px dashed var(--border)}
-.f-deed div:last-child{border-bottom:0}
-.f-deed span{font:500 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.f-deed i{border-bottom:1px dotted var(--border)}
-.f-deed b{font:500 clamp(1rem,1.8vw,1.35rem)/1 Unbounded,var(--display);letter-spacing:-.03em;color:var(--text)}
-.f-deed div:last-child b{color:var(--accent)}
-@media(max-width:900px){.prd-plano .prd-tech{grid-template-columns:1fr}.prd-plano .prd-tech article.sp{grid-column:auto}}
-@media(max-width:600px){.f-db{grid-template-columns:1fr}.f-db .sp-meas{display:none}.f-phone{padding:0 1rem}}
+/* "Por dentro" con color propio: cada tarjeta es un bloque de color fuerte
+   (se despega del papel y el azul del resto del sitio) y la ilustración pasa
+   a blanco. El color va en --c1 (arriba, más claro) y --c2 (abajo, más oscuro,
+   donde está el texto: blanco con buen contraste). */
+.prd-tech article.tone{--accent:#fff;color:#fff;border:0;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 24px 60px -18px color-mix(in srgb,var(--c2) 55%,transparent)}
+.prd-tech article.tone h3{color:#fff}
+.prd-tech article.tone p{color:rgba(255,255,255,.86)}
+.tone .viz{background:rgba(255,255,255,.1)}
+.tone .viz .chip{background:rgba(255,255,255,.18);border:0;color:#fff}
+.tone .viz-net{background-image:radial-gradient(rgba(255,255,255,.35) 1.1px,transparent 1.5px);background-size:16px 16px}
+.tone .viz-net path{opacity:.8}
+.tone .viz-net b{background:#fff;color:var(--c2);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.tone .viz-db .own{background:#fff;color:var(--c2)}
+.tone .viz-db .r s{background:color-mix(in srgb,var(--c1) calc(25% + var(--i)*15%),#eee)}
+.tone .viz-img::after{background:linear-gradient(180deg,transparent 40%,color-mix(in srgb,var(--c2) 55%,transparent))}
+.tone .viz-phone .ph{border-color:rgba(255,255,255,.95);box-shadow:0 24px 50px rgba(0,0,0,.25)}
+.tone .viz-phone .ph::before{background:rgba(26,24,20,.7)}
+.tone .viz-phone .ld::after{background:var(--c2)}
+.tone .viz-phone .ph i[style*="--c:var(--accent)"]{background:var(--c2)}
+.tone .viz-phone .ph i:first-of-type{background:color-mix(in srgb,var(--c1) 45%,#fff)}
+.tone .viz-phone .side{color:#fff}
+.tone .viz-phone .side small{color:rgba(255,255,255,.8)}
+.tone .viz-search .res div{background:rgba(255,255,255,.2)}
+.tone .viz-search .res div:first-child{background:#fff;outline-color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.tone .viz-search .res i{background:rgba(255,255,255,.45)}
+.tone .viz-search .res div:first-child i{background:rgba(26,24,20,.14)}
+.tone .viz-search .res div:first-child i:first-child{background:var(--c2);opacity:1}
+.tone .viz-mark .big{background:#fff;color:var(--c2);box-shadow:0 20px 44px rgba(0,0,0,.22)}
+.tone .viz-mark .big::after{border-color:#fff}
+.tone .viz-mark .tag b{color:var(--c2)}
+.tone.t-violet{--c1:#7c3aed;--c2:#3f2fb8}
+.tone.t-green{--c1:#10b981;--c2:#065f46}
+.tone.t-blue{--c1:#5b6cf0;--c2:#2a36a3}
+.tone.t-cyan{--c1:#06b6d4;--c2:#0b5a73}
