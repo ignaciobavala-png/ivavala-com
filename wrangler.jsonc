@@ -5,6 +5,10 @@
   "main": "worker.js",
   "compatibility_date": "2026-08-01",
   "workers_dev": true,
+  // El cron de cada 5 minutos era del monitor web, que se retiro el 23/11/2026.
+  // El handler `scheduled` ya no existe: si el trigger queda, cada disparo tira
+  // una excepcion (288 por dia). Explicitamente vacio para que el deploy lo borre.
+  "triggers": { "crons": [] },
   "rules": [
     { "type": "Text", "globs": ["**/*.css"], "fallthrough": false }
   ],

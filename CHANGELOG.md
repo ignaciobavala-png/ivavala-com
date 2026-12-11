@@ -1,5 +1,21 @@
 # Cambios del portafolio
 
+## 2026-12-11 — Cron huérfano, favicon y la migración que faltaba
+
+- **Cron huérfano**: el trigger `*/5 * * * *` del monitor web (retirado el 23/11)
+  había quedado vivo en la cuenta. Como el handler `scheduled` ya no existe, cada
+  disparo tiraba una excepción: **288 por día**, que era el "298 errores" del
+  panel de Workers. Se borró el trigger y `wrangler.jsonc` lo declara vacío
+  (`"triggers": { "crons": [] }`) para que no vuelva en el próximo deploy.
+- `/favicon.ico` daba 404 aunque el `<link>` apunta al PNG (lo piden navegadores
+  y Google). Ahora redirige 301 a `/favicon.png`.
+- `robots.txt`: `Content-Signal` suma `ai-train=no` en el archivo propio, para que
+  la preferencia siga escrita cuando se apague el bloque gestionado de Cloudflare.
+- **Migración `0009_landing_blocks.sql` aplicada a la D1 remota**: faltaba. El
+  código de bloques vivos estaba en producción desde el 10/12, pero sin las
+  tablas `landingBlocks()` caía en su `catch` y servía siempre el default — el
+  aviso, los cupos y el orden de casos no se veían nunca y no daba error.
+
 ## 2026-12-02 — Portal de clientes, fase 1 (`/clientes`)
 
 - Módulo nuevo `portal/` (handler, render, paquetes, fechas, CSS), conectado en

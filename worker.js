@@ -20,7 +20,7 @@ const ROBOTS_OK = `# ivavala.com — Ignacio Vavala, desarrollador web full-stac
 # citar; lo unico cerrado es el panel privado.
 
 User-agent: *
-Content-Signal: search=yes,ai-input=yes
+Content-Signal: search=yes,ai-input=yes,ai-train=no
 Allow: /
 Disallow: /panel
 Disallow: /clientes
@@ -1360,6 +1360,12 @@ async function route(request, env, ctx) {
       const t = (url.searchParams.get("text") || "").slice(0, 600);
       const to = "https://wa.me/" + WA_NUMBER + (t ? "?text=" + encodeURIComponent(t) : "");
       return new Response(null, { status: 302, headers: { location: to, "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
+    }
+
+    // Los navegadores y Google piden /favicon.ico aunque el <link> apunte al
+    // PNG: sin esto era el unico 404 "de verdad" del sitio (el resto es escaneo).
+    if (url.pathname === "/favicon.ico") {
+      return Response.redirect(new URL("/favicon.png", url).toString(), 301);
     }
 
     if (url.pathname === "/robots.txt") return text(ROBOTS_OK, "text/plain");
