@@ -262,161 +262,6 @@ async function enviarResend(env, { from, to, bcc, subject, text, html, replyTo, 
   return res.json();
 }
 
-// El acuse que hoy no existe: el formulario promete respuesta en 24 horas
-// habiles y despues no le llega nada a la persona hasta que contesto a mano.
-//
-// Sin nada de lo que escribio el visitante (ni nombre, ni tipo, ni mensaje):
-// el mail sale al destinatario que el visitante elige, y si se repitiera su
-// texto cualquiera podria usar el formulario para mandarle lo que quiera a un
-// tercero desde hola@ivavala.com. Texto fijo = no sirve como relay de spam.
-function buildAcuse() {
-  return [
-    "Hola,",
-    "",
-    "Recibí tu mensaje desde ivavala.com. Te respondo dentro de las 24 horas hábiles.",
-    "",
-    "Si no fuiste vos quien escribió, ignorá este mail.",
-    "",
-    "Si es urgente, escribime por WhatsApp: https://wa.me/5491127343775",
-    "",
-    "Ignacio Vavala",
-    "https://ivavala.com",
-  ].join("\n");
-}
-
-function buildMime({ nombre, email, whatsapp, tipo, mensaje, attribution }) {
-  const pago = attribution && ATTR_IDS.some((k) => attribution[k]);
-  const quien = nombre !== "Sin nombre" ? nombre : email || whatsapp;
-  const subject = `${pago ? "[Ads] " : ""}Consulta de ${quien}${tipo ? ` — ${tipo}` : ""}`;
-  const attrLines = attribution
-    ? ["", "Origen:", ...Object.entries(attribution).map(([k, v]) => `  ${k}: ${v}`)]
-    : ["", "Origen: directo u organico (sin parametros de campaña)"];
-  const body = [
-    `Nombre:   ${nombre}`,
-    `Email:    ${email || "(no dejo)"}`,
-    `WhatsApp: ${whatsapp || "(no dejo)"}`,
-    `Necesita: ${tipo}`,
-    "",
-    mensaje || "(sin mensaje)",
-    ...attrLines,
-    "",
-    "—",
-    "Enviado desde el formulario de ivavala.com",
-  ].join("\r\n");
-
-  return [
-    `From: ${header("Formulario ivavala.com")} <${FROM}>`,
-    `To: <${DEST}>`,
-    ...(email ? [`Reply-To: ${header(nombre)} <${email}>`] : []),
-    `Subject: ${header(subject)}`,
-    `Message-ID: <${crypto.randomUUID()}@ivavala.com>`,
-    `Date: ${new Date().toUTCString()}`,
-    "MIME-Version: 1.0",
-    "Content-Type: text/plain; charset=utf-8",
-    "Content-Transfer-Encoding: base64",
-    "",
-    b64(body).replace(/(.{76})/g, "$1\r\n"),
-  ].join("\r\n");
-}
-
-// Turnstile: el widget corre invisible en el navegador y deja un token de un
-// solo uso. Sin este chequeo el honeypot no alcanza — un bot que postea el JSON
-// directo a /api/contacto nunca ve el campo trampa y pasa igual.
-async function turnstileOk(token, ip, env) {
-  // Sin secreto (dev local) no se traba el formulario.
-  if (!env.TURNSTILE_SECRET) return true;
-  if (!token) return false;
-
-  const body = new FormData();
-  body.append("secret", env.TURNSTILE_SECRET);
-  body.append("response", token);
-  if (ip && ip !== "local") body.append("remoteip", ip);
-
-  try {
-    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      body,
-    });
-    const out = await res.json();
-    return out.success === true;
-  } catch (err) {
-    // Si siteverify no contesta, pasa. Perder una consulta real cuesta mucho
-    // mas que comerse un spam: solo se rechaza cuando el token es invalido
-    // de verdad, no cuando falla la red.
-    console.error("turnstile inaccesible, se deja pasar:", err && err.message);
-    return true;
-  }
-}
-
-async function handleContacto(request, env, ctx) {
-  let data;
-  try {
-    data = await request.json();
-  } catch {
-    return json({ error: "bad_request" }, 400);
-  }
-
-  // Trampa para bots: el campo esta oculto, una persona nunca lo completa.
-  // Se responde ok para no darle informacion al que lo llena, pero sin
-  // `accepted`: el navegador solo cuenta la conversion de Ads con accepted.
-  // `empresa` es el nombre viejo del campo; se sigue mirando por las paginas
-  // que haya en cache, pero el autocompletado de Chrome lo llenaba solo.
-  if (oneLine(data.hp_c7, 200) || oneLine(data.empresa, 200)) return json({ ok: true });
-
-  // El formulario pide un solo dato de contacto, mail o WhatsApp, y el nombre
-  // es opcional: cada campo obligatorio era una razon mas para no escribir.
-  // `email` y `whatsapp` sueltos se siguen leyendo por las paginas en cache.
-  const contacto = oneLine(data.contacto, 150);
-  const email = isEmail(contacto) ? contacto : oneLine(data.email, 150);
-  const whatsapp = oneLine(data.whatsapp, 50) || (isPhone(contacto) ? contacto : "");
-  const nombreDado = oneLine(data.nombre, 100);
-  const nombre = nombreDado || "Sin nombre";
-  const tipo = oneLine(data.tipo, 80);
-  const mensaje = String(data.mensaje || "").trim().slice(0, 4000);
-  const attribution = cleanAttribution(data.attribution);
-
-  if (!isEmail(email) && !whatsapp) return json({ error: "invalid" }, 422);
-
-  // Techo por IP antes de gastar un envio: tres consultas cada cinco minutos.
-  const db = env.portafolio_db;
-  if (db) {
-    sweepRates(db, ctx);
-    const rate = await allowRate(db, ipOf(request), "contacto");
-    if (!rate.ok) return rateLimited(rate);
-  }
-
-  if (!(await turnstileOk(data.turnstile, ipOf(request), env))) {
-    return json({ error: "captcha" }, 403);
-  }
-
-  const { EmailMessage } = await import("cloudflare:email");
-  try {
-    await env.SEND_EMAIL.send(
-      new EmailMessage(FROM, DEST, buildMime({ nombre, email, whatsapp, tipo, mensaje, attribution }))
-    );
-  } catch (err) {
-    console.error("send_email fallo:", err && err.message);
-    return json({ error: "send_failed" }, 502);
-  }
-
-  // El acuse al visitante va despues y aparte: si Resend falla, esta caido o
-  // todavia no verifico el dominio, la consulta ya esta a salvo en mi casilla
-  // y la persona ve el "listo" igual. Nunca puede tumbar el formulario.
-  // Sin mail no hay a quien mandarle el acuse: le escribo yo por WhatsApp.
-  if (env.RESEND_API_KEY && isEmail(email)) {
-    const acuse = enviarResend(env, {
-      to: email,
-      subject: "Recibí tu mensaje — Ignacio Vavala",
-      text: buildAcuse(),
-      replyTo: ACUSE_REPLY,
-    }).catch((err) => console.error("acuse resend fallo:", err && err.message));
-    if (ctx && ctx.waitUntil) ctx.waitUntil(acuse);
-  }
-
-  return json({ ok: true, accepted: true });
-}
-
-
 // Aviso a mi casilla de una conversacion del asistente (mismo binding que el
 // formulario). Reply-To con el mail del visitante cuando lo dejo.
 async function notifyChatLead(env, { subject, body, replyTo, from, ics }) {
@@ -694,7 +539,7 @@ const portalDeps = (env, ctx, url) => ({
 });
 
 // ── rate limit y utilidades compartidas ───────────────────────────────
-const RATE = { throw: 5, fish: 8, admin: 5, ev: 80, contacto: 3, mon: 6, monsub: 3, montok: 30, chat: 20, chatg: 250, chatlead: 2, chatmail: 1, chatbrief: 4, agenda: 3, portal_login: 6, portal_mail: 3 };// por IP cada 5 minutos
+const RATE = { throw: 5, fish: 8, admin: 5, ev: 80, mon: 6, monsub: 3, montok: 30, chat: 20, chatg: 250, chatlead: 2, chatmail: 1, chatbrief: 4, agenda: 3, portal_login: 6, portal_mail: 3 };// por IP cada 5 minutos
 
 const safeEqual = (a, b) => {
   if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
@@ -786,7 +631,6 @@ const EVENTS = new Set([
   "svc:click", "work:click", "pieza:click",
   "service_view:web", "service_view:ecommerce", "service_view:custom", "service_view:events",
   "flor:jugar", "flor:final", "flor:share",
-  "form:start", "form:ok",
   "cta:hero", "cta:pill", "cta:nav", "cta:svcfoot", "cta:proyectos",
   "out:whatsapp", "out:mail", "out:github", "out:instagram",
   "instagram_click:nav", "instagram_click:menu", "instagram_click:contact", "instagram_click:other",
@@ -861,7 +705,7 @@ async function handleStats(request, db, env) {
     db.prepare(
       `SELECT date(created_at) AS d, COUNT(*) AS n,
               SUM(CASE WHEN name = 'view' THEN 1 ELSE 0 END) AS views,
-              SUM(CASE WHEN name = 'form:ok' THEN 1 ELSE 0 END) AS leads
+              SUM(CASE WHEN name = 'advisor:lead' THEN 1 ELSE 0 END) AS leads
        FROM events WHERE created_at >= datetime('now', ?)
        GROUP BY d ORDER BY d DESC LIMIT 60`
     ).bind(since).all(),
@@ -885,7 +729,7 @@ async function handleStats(request, db, env) {
     view: by["view"] || 0,
     trabajo: by["sec:trabajo"] || 0,
     contacto: by["sec:contacto"] || 0,
-    escribio: by["form:ok"] || 0,
+    escribio: by["advisor:lead"] || 0,
     salidas: (by["out:whatsapp"] || 0) + (by["out:mail"] || 0),
   };
 
@@ -1339,11 +1183,6 @@ async function route(request, env, ctx) {
       }
       if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
       return handleAgendaPost(request, env, ctx);
-    }
-
-    if (url.pathname === "/api/contacto") {
-      if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-      return handleContacto(request, env, ctx);
     }
 
     // La botella se dio de baja: 410 para que los buscadores la saquen del

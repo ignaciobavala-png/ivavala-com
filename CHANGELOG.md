@@ -1,5 +1,20 @@
 # Cambios del portafolio
 
+## 2026-12-11 — Fuera los restos del formulario de contacto
+
+- El formulario ya no estaba en el HTML (se fue antes); lo que quedaba era el
+  código que lo sostenía: la ruta `/api/contacto` con `handleContacto`, sus
+  `buildMime`/`buildAcuse` (hoy los genera el asistente con otro formato), el
+  listener de `form:start`/`form:ok` en las cuatro páginas y el bloque CSS
+  `.form-card`. Se borró todo: 419 líneas, ninguna visible.
+- Motivo: en 30 días hubo **3 `form:start` y 0 `form:ok`**, y esos 3 venían de un
+  listener que ya no tenía formulario que escuchar. El canal real es WhatsApp
+  (28 salidas) y la agenda.
+- El panel (`/api/stats`) cuenta ahora `advisor:lead` como "escribió"; `form:ok`
+  ya no existe.
+- Se mantiene el formulario de contacto del asistente (`/api/chat/lead`), que sí
+  es real: nombre y un dato de contacto al cerrar la conversación.
+
 ## 2026-12-11 — Cron huérfano, favicon y la migración que faltaba
 
 - **Cron huérfano**: el trigger `*/5 * * * *` del monitor web (retirado el 23/11)
