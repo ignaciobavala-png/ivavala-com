@@ -24,7 +24,6 @@ Content-Signal: search=yes,ai-input=yes,ai-train=no
 Allow: /
 Disallow: /panel
 Disallow: /clientes
-Disallow: /dashboard
 Disallow: /api/
 Disallow: /wa
 
@@ -946,8 +945,8 @@ async function campaignRoute(request, env) {
 }
 
 // ── Bloques vivos de la landing ─────────────────────────────────────────
-// El dashboard de marketing los escribe en esta D1 (landing_blocks, binding
-// LANDING_DB del otro Worker). Aca solo se leen y se inyectan con HTMLRewriter
+// Viven en esta D1 (landing_blocks). El dashboard que los escribia se retiro el
+// 25/12/2026: hoy se cambian por SQL. Aca solo se leen y se inyectan con HTMLRewriter
 // en los marcadores data-bloque="...". El HTML estatico es el default: si D1
 // falla o el bloque esta vacio, no se toca nada. Nunca se inyecta HTML libre:
 // aviso y cupos son texto, casos son ids de una lista cerrada.
@@ -1146,12 +1145,6 @@ async function route(request, env, ctx) {
       url.protocol = "https:";
       url.hostname = CANONICAL;
       return Response.redirect(url.toString(), 301);
-    }
-
-    // El dashboard de marketing vive en otro Worker (D1 propia y login).
-    // Se pasa por service binding para no compartir rutas ni assets.
-    if (env.DASHBOARD && (url.pathname === "/dashboard" || url.pathname.startsWith("/dashboard/"))) {
-      return env.DASHBOARD.fetch(request);
     }
 
     if (url.pathname === "/api/e" && request.method === "POST") {

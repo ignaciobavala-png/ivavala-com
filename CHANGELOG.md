@@ -1,5 +1,12 @@
 # Cambios del portafolio
 
+## 2026-12-25 — Fuera el dashboard de marketing
+
+- No se llegó a usar. Se quitan la ruta `/dashboard`, el service binding
+  `DASHBOARD` y su línea en `robots.txt`. El Worker `ivavala-dashboard` y su D1
+  se dan de baja. No habrá otro hasta definir la dinámica.
+- Los bloques vivos de la landing siguen leyéndose de `landing_blocks` (hoy vacía).
+
 ## 2026-12-11 — Fuera los restos del formulario de contacto
 
 - El formulario ya no estaba en el HTML (se fue antes); lo que quedaba era el
