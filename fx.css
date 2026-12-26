@@ -27,18 +27,6 @@
 .js .fx-split .fx-c{opacity:0;filter:blur(10px);transform:translateY(.12em)}
 .js .in .fx-split .fx-c,.js .fx-split.in .fx-c{opacity:1;filter:blur(0);transform:none;transition:opacity .5s ease,filter .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1);transition-delay:calc(var(--i)*26ms + 80ms)}
 
-/* ── 3. Marcas de corte en las esquinas de las tarjetas de planes ────────── */
-.pl{position:relative}
-.pl::after{content:"";position:absolute;inset:-5px;pointer-events:none;--m:color-mix(in srgb,var(--dim) 55%,transparent);
- background:
-  linear-gradient(var(--m),var(--m)) 0 0/6px 6px no-repeat,
-  linear-gradient(var(--m),var(--m)) 100% 0/6px 6px no-repeat,
-  linear-gradient(var(--m),var(--m)) 0 100%/6px 6px no-repeat,
-  linear-gradient(var(--m),var(--m)) 100% 100%/6px 6px no-repeat;
- transition:inset .45s cubic-bezier(.2,.7,.3,1)}
-.pl.is-hot::after,.pl:hover::after{--m:var(--accent)}
-@media(hover:hover){.pl:hover::after{inset:-9px}}
-
 /* ── 4. Proceso: pila isométrica que se arma con el scroll ─────────────────
    Eco del motor despiezado de Atlas, sin parecerse a Servicios (que es lista
    + ventana de navegador). Cuatro capas del sitio (estructura, diseño,
@@ -306,47 +294,39 @@
 .vx,.vx:nth-child(2),.vx:nth-child(3){grid-column:auto}
 @media(max-width:700px){.vx-grid{grid-template-columns:1fr;grid-auto-rows:auto}}
 
-/* ── Planes por necesidad (26/12/26) ─────────────────────────────────────────
-   Tres necesidades, no una escalera de features. Tienda propia ocupa dos
-   columnas y las dos filas, en vidrio oscuro; Presencia y Operación van
-   claras, iguales entre sí, apiladas al costado. En el DOM va primera la
-   tienda, así en el celular también abre. */
+/* ── Productos (26/12/26) ─────────────────────────────────────────────────
+   Nombre, una línea, dos acciones y el producto a la vista. Sin listas: el
+   detalle vive en /web/ y /tiendas/. Tienda online ocupa todo el ancho. */
 .pl-sub{margin:.6rem 0 0;font-size:1.08rem;color:var(--dim)}
-.pl-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;margin-top:1.8rem}
-.pl{display:flex;flex-direction:column;overflow:visible;padding:1.6rem;border-radius:18px;background:color-mix(in srgb,#fffdf9 52%,transparent);border:1px solid rgba(255,255,255,.7);
- -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 30px rgba(26,24,20,.05)}
-.pl-who{margin:0;font-size:.95rem;color:var(--dim)}
-.pl-name{margin-right:.45rem;font-weight:600;color:var(--accent)}
-.pl .pl-head{margin:.7rem 0 .5rem;font-family:var(--display);font-size:clamp(1.35rem,1.8vw,1.65rem);font-weight:700;line-height:1.12;letter-spacing:-.03em;text-wrap:balance;color:var(--text)}
-.pl-pitch{margin:0;font-size:1.03rem;line-height:1.45;color:var(--dim)}
-.pl-inc{list-style:none;margin:1.1rem 0;padding:0;display:grid;gap:.45rem}
-.pl-inc li{position:relative;padding-left:1.7rem;font-size:1rem;line-height:1.4;color:var(--text)}
-.pl-inc li::before{content:"";position:absolute;left:0;top:.15em;width:1.1em;height:1.1em;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233446c4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/70% no-repeat}
-.pl-act{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.3rem;margin-top:auto}
-.pl-go{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.2rem;border-radius:10px;background:var(--cta);color:var(--cta-text);font-size:1rem;font-weight:600;line-height:1.2;text-decoration:none}
+.pl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:1.8rem}
+/* foto a sangre: el equipo arranca al 32-44% del alto, el texto entra arriba */
+.pl{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;overflow:hidden;aspect-ratio:1;padding-top:clamp(1.4rem,3.2vw,2.8rem);border-radius:28px;background:#070404;color:#fff;text-align:center}
+.pl-photo{position:absolute;inset:0;z-index:-1}
+.pl-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.pl .pl-name{margin:0;padding:0 1.2rem;font-family:var(--display);font-size:clamp(1.6rem,2.7vw,2.5rem);font-weight:600;line-height:1.05;letter-spacing:-.04em;color:inherit}
+.pl-pitch{margin:.7rem 0 0;padding:0 1.2rem;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.35;color:inherit;opacity:.86}
+.pl-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem 1.4rem;margin:clamp(.8rem,1.5vw,1.25rem) 0 0;padding:0 1rem}
+.pl-go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 1.4rem;border-radius:999px;background:var(--cta);color:#fff;font-size:1rem;font-weight:600;text-decoration:none}
 .pl-go:hover{text-decoration:none}
-.pl-how{font-size:.95rem;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-.pl.is-hot{grid-row:span 2;padding:2.2rem;color:#f1ece3;background:rgba(18,17,22,.88);border-color:rgba(255,255,255,.1);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 44px rgba(52,70,196,.18)}
-.pl.is-hot .pl-head{font-size:clamp(2rem,3.7vw,3.3rem);line-height:1.02;letter-spacing:-.045em;color:#f1ece3}
-.pl.is-hot .pl-pitch{font-size:1.15rem;color:#c9c3bb}
-.pl.is-hot .pl-who{color:#a9a298}
-.pl.is-hot .pl-name,.pl.is-hot .pl-how{color:#b3bcff}
-.pl.is-hot .pl-inc li{font-size:1.08rem;color:#f1ece3}
-.pl.is-hot .pl-inc li::before{background-color:rgba(139,152,255,.18);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b98ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E")}
-.pl-shot{background:#1b1a22;flex:1 1 300px;min-height:220px;margin-top:1.6rem;position:relative;overflow:hidden;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
-.pl-shot svg{position:absolute;inset:0;width:100%;height:100%}
-.pl.is-hot::after{--m:#8b98ff}
-.pl-foot{margin:1.6rem 0 0;font-size:1.05rem;color:var(--dim)}
-.pl-foot a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:900px){
- .pl-grid{grid-template-columns:1fr;gap:16px}
+.pl-how{padding:.6rem 0;font-size:1rem;font-weight:500;color:#c3c9ff}
+/* sets claros en la paleta del sitio: texto en tinta */
+.pl:not([data-plan="comercio"]){background:#ebe7f3;color:#17161c}
+.pl:not([data-plan="comercio"]) .pl-how{color:#26339c}
+.pl[data-plan="comercio"]{background:#2a41c8}
+.pl[data-plan="comercio"] .pl-go{background:#fff;color:#26339c}
+.pl.is-hot{grid-column:1/-1;aspect-ratio:3/2}
+.pl.is-hot .pl-name{font-size:clamp(2.3rem,5.4vw,4.6rem)}
+.pl.is-hot .pl-pitch{font-size:clamp(1.15rem,1.9vw,1.6rem)}
+.pl-foot{margin:2rem 0 0;font-size:1.08rem;text-align:center;color:var(--dim)}
+.pl-foot a{color:var(--accent);font-weight:600}
+@media(max-width:760px){
+ .pl-grid{grid-template-columns:1fr;gap:14px}
  .js .pl-grid>.rv{opacity:1;transform:none}
- .pl,.pl.is-hot{padding:1.35rem 1.2rem}
- .pl.is-hot{grid-row:auto}
- .pl-shot{flex:none;min-height:0;aspect-ratio:700/380}
- .pl-act{flex-direction:column;align-items:stretch;text-align:center}
+ .pl{aspect-ratio:auto;height:420px;padding-top:1.7rem;border-radius:22px}
+ .pl.is-hot{aspect-ratio:auto;height:640px;padding-top:2.4rem}
+ .pl.is-hot .pl-photo{top:52px;-webkit-mask:linear-gradient(transparent,#000 90px);mask:linear-gradient(transparent,#000 90px)}
+ .pl.is-hot .pl-act{flex-direction:column;gap:.1rem}
+ .pl-foot a{display:block}
 }
 
 /* ── CTA del hero (05/12/26) ─────────────────────────────────────────────────
@@ -405,14 +385,10 @@
    quietas del ::after. */
 .cm-box{position:absolute;pointer-events:none;z-index:3}
 .hero-pic>.cm-box{inset:-8px -8px 52px;--cs:7px}
-.pl>.cm-box{inset:-5px;--cs:6px}
 .cm{position:absolute;z-index:5;width:var(--cs);height:var(--cs);background:var(--m);will-change:transform}
 .cm[data-c="tl"]{left:0;top:0}.cm[data-c="tr"]{right:0;top:0}.cm[data-c="bl"]{left:0;bottom:0}.cm[data-c="br"]{right:0;bottom:0}
 .cm-live::after{background:none!important}
 .hero-pic>.cm-box{--m:var(--accent)}
-.pl>.cm-box{--m:color-mix(in srgb,var(--dim) 55%,transparent)}
-.pl.is-hot>.cm-box,.pl:hover>.cm-box{--m:var(--accent)}
-.pl.is-hot>.cm-box{--m:#8b98ff}
 .hero-pic{overflow:visible}
 
 /* Cierre: el resplandor llega hasta el borde de la pantalla (overflow-x

@@ -16,13 +16,13 @@
 
  // Planes: la misma informacion que la seccion Precios. price en pesos (0 = sin precio publicado).
  var PLANS=EN?{
-  landing:{name:'Presence',price:0,inc:['People find you on Google','They message you directly','Live in 1 to 2 weeks','3 months of maintenance included']},
-  backend:{name:'Your own store',price:0,inc:['Change prices and stock yourself','Orders arrive sorted','No platform fees or commissions']},
-  comercio:{name:'Operations',price:0,from:true,inc:['Everyone sees what they need','Repeat questions get answered automatically','It adapts to how you already work']}
+  landing:{name:'Website',price:0,inc:['People find you on Google','They message you directly','Live in 1 to 2 weeks','3 months of maintenance included']},
+  backend:{name:'Online store',price:0,inc:['Change prices and stock yourself','Orders arrive sorted','No platform fees or commissions']},
+  comercio:{name:'Custom system',price:0,from:true,inc:['Everyone sees what they need','Repeat questions get answered automatically','It adapts to how you already work']}
  }:{
-  landing:{name:'Presencia',price:0,inc:['Te encuentran en Google','Te escriben directo','En línea en 1 a 2 semanas','3 meses de mantenimiento incluidos']},
-  backend:{name:'Tienda propia',price:0,inc:['Cambiás precios y stock vos mismo','Los pedidos llegan ordenados','Sin abono ni comisión de plataforma']},
-  comercio:{name:'Operación',price:0,from:true,inc:['Cada uno ve lo que le toca','Las consultas repetidas se responden solas','Se adapta a cómo ya trabajás']}
+  landing:{name:'Página web',price:0,inc:['Te encuentran en Google','Te escriben directo','En línea en 1 a 2 semanas','3 meses de mantenimiento incluidos']},
+  backend:{name:'Tienda online',price:0,inc:['Cambiás precios y stock vos mismo','Los pedidos llegan ordenados','Sin abono ni comisión de plataforma']},
+  comercio:{name:'Sistema a medida',price:0,from:true,inc:['Cada uno ve lo que le toca','Las consultas repetidas se responden solas','Se adapta a cómo ya trabajás']}
  };
 
  var T=EN?{

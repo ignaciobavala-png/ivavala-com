@@ -1,5 +1,14 @@
 # Cambios del portafolio
 
+## 2026-12-26 — Productos con nombre de producto
+
+- Los titulares de venta y la pregunta del título no se entendían. Ahora la
+  sección es **Productos** y cada tarjeta se titula con lo que es: **Tienda
+  online**, **Página web**, **Sistema a medida**. El menú dice "productos".
+- Cada tarjeta es nombre, una línea, acciones y una foto (`img/productos/`)
+  con la pantalla montada encima. Fuera
+  las listas, el vidrio y las marcas de corte en estas tarjetas.
+
 ## 2026-12-26 — Planes por necesidad
 
 - "Landing / Landing con backend / Plataforma" pasan a **Presencia / Tienda

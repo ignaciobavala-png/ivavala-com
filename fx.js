@@ -96,7 +96,7 @@
    un rebote. Solo mouse y sin reduce-motion. */
 (()=>{
  if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const hosts=[...document.querySelectorAll('.hero-pic,.pl')];
+ const hosts=[...document.querySelectorAll('.hero-pic')];
  if(!hosts.length)return;
  const GAP=16,MARGIN=24;
  const STIFF={tl:.16,tr:.13,bl:.11,br:.09},D=.72;
