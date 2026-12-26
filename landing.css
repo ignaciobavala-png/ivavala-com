@@ -4,9 +4,9 @@
 @font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/unbounded-wght-latin.woff2) format('woff2')}
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/space-grotesk-300-700-normal-latin.woff2) format('woff2')}
 @font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-100-900-normal-latin.woff2) format('woff2')}
-:root{--display:"Unbounded","Space Grotesk",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"avenir next",avenir,helvetica,"segoe ui",roboto,arial,sans-serif;--bg:#f7f5f0;--bg2:#efe9df;--card:#fffdf9;--text:#1a1814;--dim:#645e54;--accent:#3446c4;--accent2:#d9622b;--link:#3446c4;--border:#e6e0d4;--input-bg:#fffdf9;--btn-text:#fff;--cta:#3446c4;--cta-hover:#25339a;--cta-text:#fff;color-scheme:light}
+:root{--display:"Unbounded","Space Grotesk",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"avenir next",avenir,helvetica,"segoe ui",roboto,arial,sans-serif;--bg:#e6e1df;--bg2:#d9d3d5;--card:#f4f1ef;--text:#1a1814;--dim:#57514b;--accent:#3446c4;--accent2:#d9622b;--link:#3446c4;--border:#cfc8c8;--input-bg:#f8f6f4;--btn-text:#fff;--cta:#3446c4;--cta-hover:#25339a;--cta-text:#fff;color-scheme:light}
 *{margin:0;box-sizing:border-box}
-html{background:radial-gradient(ellipse 70% 45% at 15% 0%,#e3e5fa 0,transparent 65%),radial-gradient(ellipse 60% 40% at 90% 12%,#f8e6d8 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+html{background:var(--bg) url(/img/hero/pared.webp) center/cover fixed no-repeat;color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
 body{min-height:100vh}
 a{color:var(--link)}
 .lp-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:960px;margin:0 auto;padding:1.1rem 1.25rem}

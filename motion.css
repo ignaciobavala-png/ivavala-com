@@ -425,7 +425,7 @@ body.webgl-active .header::before{display:none}
    Azul mas profundo y menos saturado que el cobalto (#2547f5) sobre neutros
    calidos; matices lavanda y damasco en fondos y degrades para que no quede
    monocromo. --accent2 (terracota) para etiquetas. */
-:root:root{--bg:#f7f5f0;--bg2:#efe9df;--card:#fffdf9;--text:#1a1814;--dim:#645e54;--accent:#3446c4;--accent2:#d9622b;--link:#3446c4;--border:#e6e0d4;--input-bg:#fffdf9;--btn-text:#fff;--cta:#3446c4;--cta-hover:#25339a;--cta-text:#fff;--rail:#1a1814;--rail-glow:rgba(26,24,20,.35);--glass:rgba(255,253,249,.78);--glass-border:rgba(26,24,20,.1);--glass-hover:rgba(26,24,20,.05);--veil:rgba(247,245,240,.92);color-scheme:light}
+:root:root{--bg:#e6e1df;--bg2:#d9d3d5;--card:#f4f1ef;--text:#1a1814;--dim:#57514b;--accent:#3446c4;--accent2:#d9622b;--link:#3446c4;--border:#cfc8c8;--input-bg:#f8f6f4;--btn-text:#fff;--cta:#3446c4;--cta-hover:#25339a;--cta-text:#fff;--rail:#1a1814;--rail-glow:rgba(26,24,20,.35);--glass:rgba(244,241,239,.82);--glass-border:rgba(26,24,20,.1);--glass-hover:rgba(26,24,20,.05);--veil:rgba(228,223,223,.94);color-scheme:light}
 .pm-chat .us,.pm-list>span,.pm-live .url{background:rgba(26,24,20,.05)}
 .pm-bars u,.pm-live .mt u{background:rgba(26,24,20,.1)}
 
@@ -470,29 +470,18 @@ body.webgl-active .header::before{display:none}
 .wc-shot img{}
 .work-card:first-child .wc-shot img{object-position:left top}
 
-/* ── Fondo con movimiento (reemplaza al anillo): luces suaves a la deriva ── */
-body::before{content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;background:
- radial-gradient(34% 30% at 22% 28%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),
- radial-gradient(30% 28% at 78% 22%,rgba(122,108,230,.16),transparent 70%),
- radial-gradient(36% 32% at 66% 78%,rgba(240,160,110,.16),transparent 70%),
- radial-gradient(28% 26% at 12% 82%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%);
- animation:bg-drift 26s ease-in-out infinite alternate;will-change:transform}
-body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(26,24,20,.13) 1px,transparent 1.4px);background-size:28px 28px;-webkit-mask-image:radial-gradient(38% 34% at 50% 50%,#000,transparent 75%);mask-image:radial-gradient(38% 34% at 50% 50%,#000,transparent 75%);-webkit-mask-size:200% 200%;mask-size:200% 200%;opacity:.7;animation:bg-dots 40s linear infinite,bg-spot 18s ease-in-out infinite alternate}
-@keyframes bg-drift{0%{transform:translate3d(-3%,-2%,0) rotate(0deg) scale(1)}50%{transform:translate3d(4%,3%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(-1%,5%,0) rotate(-6deg) scale(1.02)}}
-@keyframes bg-dots{to{background-position:28px 28px}}
-@keyframes bg-spot{from{-webkit-mask-position:0% 10%;mask-position:0% 10%}to{-webkit-mask-position:100% 90%;mask-position:100% 90%}}
+/* ── Fondo: la pared del estudio (26/12/26) ────────────────────────────────
+   Antes había un gradiente de seda animado en WebGL: se leía como humo. Ahora
+   es la misma pared de las fotos, con su luz y un relieve de revoque. Quieta:
+   lo sólido no se mueve. */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--bg) url(/img/hero/pared.webp) center/cover no-repeat}
+body::after{display:none}
 @keyframes win-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .hw1{animation:win-float 9s ease-in-out infinite}
 .hw2{animation:win-float 11s ease-in-out -3s infinite}
 .hw3{animation:win-float 10s ease-in-out -6s infinite}
-@media(max-width:900px){body::after{display:none}}
 
 @media(max-width:900px){.hwin[data-s="0"]{left:0;top:9%;width:78%}.hwin[data-s="1"]{left:46%;top:0;width:54%}.hwin[data-s="2"]{left:36%;top:50%;width:62%}}
-
-/* Fondo vivo WebGL (ver motion.js): reemplaza a las luces CSS cuando hay GPU */
-#flow-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-body.flow-on::before{display:none}
-body.flow-on::after{opacity:.35}
 
 /* ── Cierre de Servicios: más presencia ──────────────────────────────────── */
 .cap{display:block;margin-top:clamp(48px,6vw,84px);padding-top:0;border-top:0}
@@ -881,3 +870,9 @@ html::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opa
 .nav-tools button:hover,.nav-tools a:hover{background:rgba(255,255,255,.3)}
 @media(max-width:700px){.nav-inner{background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.1));-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav-inner{background:rgba(255,253,249,.94)}}
+
+/* ── Todo el ancho (26/12/26) ────────────────────────────────────────────────
+   El contenido usa la pantalla completa con un margen chico; antes quedaba
+   encerrado en 1280px. */
+.main{max-width:none;padding-left:var(--gut);padding-right:var(--gut)}
+:root:root{--gut:clamp(20px,3.2vw,72px)}

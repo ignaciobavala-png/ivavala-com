@@ -1,4 +1,20 @@
-# Cambios del portafolio
+# Cambios de IVAVALA Studios
+
+## 2026-12-26 — De portafolio a IVAVALA Studios
+
+- El hero deja la foto de Ignacio: ahora el protagonista es el producto, en una
+  escena real a sangre (`img/hero/`, armada con la foto de Tienda online).
+  Ignacio pasa a ser la firma del cierre: programador, diseñador y fundador.
+- Fuera el fondo animado en WebGL (`#flow-bg`), que se leía como humo, y las
+  líneas finas. El fondo es la misma pared de las fotos, quieta y con relieve.
+- Tonos un poco más bajos y sobrios: `--bg` pasa de #f7f5f0 a #e6e1df.
+- Marca: "VA" reemplaza a "IV" en el favicon y el menú; el nombre es IVAVALA
+  Studios. Imagen para compartir nueva, sin la foto.
+- La home, /web y /tiendas hablan en plural.
+- La home usa todo el ancho de la pantalla y el hero muestra el e-commerce entero: panel, tienda y compra.
+- Productos pasa a estar primero, con las tres tarjetas del mismo tamaño.
+- Título del hero centrado y botón sutil abajo a la derecha. El cierre ahora dice "Tu negocio, siempre abierto."
+- El botón del cierre es "Elegir mi producto" y lleva a Productos; sale el texto de la reunión de 20 minutos.
 
 ## 2026-12-26 — Productos con nombre de producto
 
