@@ -89,13 +89,6 @@
  darks.forEach(d=>io.observe(d));
 })();
 
-/* Planes: "Ver todo lo que incluye" despliega el detalle (en escritorio
-   ancho dentro de la tarjeta cuadrada, en el celular la tarjeta crece). */
-document.querySelectorAll('.pl-more').forEach(b=>{
- const open=b.textContent,close=document.documentElement.lang.startsWith('en')?'See less':'Ver menos';
- b.addEventListener('click',()=>{const c=b.closest('.pl'),on=c.classList.toggle('is-open');b.setAttribute('aria-expanded',on);b.textContent=on?close:open;if(!on)c.scrollTop=0});
-});
-
 /* Marcas de corte vivas: con el puntero encima de la foto o de una tarjeta,
    los cuatro cuadraditos se despegan de sus esquinas y forman un recuadro
    chico alrededor del cursor, siguiéndolo con resorte (cada uno con su

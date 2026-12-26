@@ -16,13 +16,13 @@
 
  // Planes: la misma informacion que la seccion Precios. price en pesos (0 = sin precio publicado).
  var PLANS=EN?{
-  landing:{name:'Landing',price:0,inc:['A page that is the public face of your business','WhatsApp button and contact form','Live in 1 to 2 weeks','3 months of maintenance included']},
-  backend:{name:'Landing with backend',price:0,inc:['Everything in Landing','A panel to upload products, prices and stock yourself','Orders arrive sorted on WhatsApp','Your own database, no platform fees']},
-  comercio:{name:'Platform',price:0,from:true,inc:['Everything in Landing with backend','AI assistant answering questions 24/7','Users and permissions for your team','Ready for more products, orders and visits']}
+  landing:{name:'Presence',price:0,inc:['People find you on Google','They message you directly','Live in 1 to 2 weeks','3 months of maintenance included']},
+  backend:{name:'Your own store',price:0,inc:['Change prices and stock yourself','Orders arrive sorted','No platform fees or commissions']},
+  comercio:{name:'Operations',price:0,from:true,inc:['Everyone sees what they need','Repeat questions get answered automatically','It adapts to how you already work']}
  }:{
-  landing:{name:'Landing',price:0,inc:['Una página que es la cara visible de tu negocio','Botón de WhatsApp y formulario de contacto','En línea en 1 a 2 semanas','3 meses de mantenimiento incluidos']},
-  backend:{name:'Landing con backend',price:0,inc:['Todo lo de Landing','Panel para cargar productos, precios y stock vos mismo','Pedidos que te llegan ordenados por WhatsApp','Base de datos propia, sin abonos de plataformas']},
-  comercio:{name:'Plataforma',price:0,from:true,inc:['Todo lo de Landing con backend','Asistente con IA que responde consultas las 24 horas','Usuarios y permisos para tu equipo','Preparado para más productos, pedidos y visitas']}
+  landing:{name:'Presencia',price:0,inc:['Te encuentran en Google','Te escriben directo','En línea en 1 a 2 semanas','3 meses de mantenimiento incluidos']},
+  backend:{name:'Tienda propia',price:0,inc:['Cambiás precios y stock vos mismo','Los pedidos llegan ordenados','Sin abono ni comisión de plataforma']},
+  comercio:{name:'Operación',price:0,from:true,inc:['Cada uno ve lo que le toca','Las consultas repetidas se responden solas','Se adapta a cómo ya trabajás']}
  };
 
  var T=EN?{

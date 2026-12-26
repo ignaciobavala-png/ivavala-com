@@ -1,5 +1,16 @@
 # Cambios del portafolio
 
+## 2026-12-26 — Planes por necesidad
+
+- "Landing / Landing con backend / Plataforma" pasan a **Presencia / Tienda
+  propia / Operación**: cada una responde a una necesidad, sin escalera de
+  features. Tienda propia es la destacada, con una ilustración.
+- Las tarjetas no nombran ni muestran clientes: no queremos que el visitante se
+  compare con otros.
+- Un CTA por tarjeta y una sola invitación a videollamada debajo.
+- Los `data-plan` (`landing`, `backend`, `comercio`) no cambian: las métricas
+  `call:*` siguen siendo comparables.
+
 ## 2026-12-25 — Fuera el dashboard de marketing
 
 - No se llegó a usar. Se quitan la ruta `/dashboard`, el service binding

@@ -306,69 +306,48 @@
 .vx,.vx:nth-child(2),.vx:nth-child(3){grid-column:auto}
 @media(max-width:700px){.vx-grid{grid-template-columns:1fr;grid-auto-rows:auto}}
 
-/* ── Planes, versión comercial (05/12/26) ────────────────────────────────────
-   Badge (plazo o recomendación), promesa en una línea, "Incluye" sin
-   repeticiones, clientes reales que ya lo tienen y botón con verbo propio.
-   La del medio va en oscuro: es la que se recomienda para vender. */
-.pl-grid{align-items:stretch;gap:18px}
-.pl{padding:1.7rem 1.6rem 1.4rem;border-radius:18px;box-shadow:0 18px 50px rgba(26,24,20,.06)}
-.pl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem}
-.pl-top .pl-who{margin:0;max-width:60%}
-.pl-badge{flex:none;padding:.32rem .6rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--accent);font:600 .58rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:center}
-.pl .pl-name{margin:1.1rem 0 .5rem;font-size:clamp(1.6rem,2.4vw,2rem);letter-spacing:-.035em;line-height:1.05}
-.pl-pitch{margin:0;font-size:1rem;line-height:1.5;color:var(--text);min-height:3em}
-.pl-k{margin:1.3rem 0 0;padding-top:1.1rem;border-top:1px solid var(--border);font:600 .62rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.pl-plus{margin:.6rem 0 0;font-size:.88rem;font-weight:600;color:var(--text)}
-.pl .pl-inc{list-style:none;margin:.7rem 0 1.3rem;padding:0;display:grid;gap:.55rem;flex:1}
-.pl .pl-inc li{position:relative;padding-left:1.6rem;font-size:.93rem;line-height:1.45;color:var(--dim)}
-.pl .pl-inc li::before{content:"";position:absolute;left:0;top:.18em;width:1.05em;height:1.05em;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233446c4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/70% no-repeat}
-.pl-proof{display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem;padding:.7rem .8rem;border-radius:12px;background:color-mix(in srgb,var(--bg) 70%,transparent);font-size:.78rem;line-height:1.35;color:var(--dim)}
-.pl-proof b{display:block;font:600 .58rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin-bottom:.1rem}
-.pl-av{display:flex;flex:none}
-.pl-av img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--card)}
-.pl-av img+img{margin-left:-10px}
-.pl .pl-go{padding:.95rem 1rem;border-radius:10px;font-size:.74rem}
-/* la recomendada, en oscuro */
-.pl.is-hot{background:#121116;border-color:#121116;color:#f1ece3;box-shadow:0 30px 70px rgba(52,70,196,.28);translate:0 -10px}
-.pl.is-hot .pl-who,.pl.is-hot .pl-k{color:#a29b90}
-.pl.is-hot .pl-badge{background:#3446c4;border-color:#3446c4;color:#fff}
-.pl.is-hot .pl-name,.pl.is-hot .pl-pitch,.pl.is-hot .pl-plus{color:#f1ece3}
-.pl.is-hot .pl-k{border-color:rgba(241,236,227,.12)}
-.pl.is-hot .pl-inc li{color:#c9c3bb}
+/* ── Planes por necesidad (26/12/26) ─────────────────────────────────────────
+   Tres necesidades, no una escalera de features. Tienda propia ocupa dos
+   columnas y las dos filas, en vidrio oscuro; Presencia y Operación van
+   claras, iguales entre sí, apiladas al costado. En el DOM va primera la
+   tienda, así en el celular también abre. */
+.pl-sub{margin:.6rem 0 0;font-size:1.08rem;color:var(--dim)}
+.pl-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;margin-top:1.8rem}
+.pl{display:flex;flex-direction:column;overflow:visible;padding:1.6rem;border-radius:18px;background:color-mix(in srgb,#fffdf9 52%,transparent);border:1px solid rgba(255,255,255,.7);
+ -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 30px rgba(26,24,20,.05)}
+.pl-who{margin:0;font-size:.95rem;color:var(--dim)}
+.pl-name{margin-right:.45rem;font-weight:600;color:var(--accent)}
+.pl .pl-head{margin:.7rem 0 .5rem;font-family:var(--display);font-size:clamp(1.35rem,1.8vw,1.65rem);font-weight:700;line-height:1.12;letter-spacing:-.03em;text-wrap:balance;color:var(--text)}
+.pl-pitch{margin:0;font-size:1.03rem;line-height:1.45;color:var(--dim)}
+.pl-inc{list-style:none;margin:1.1rem 0;padding:0;display:grid;gap:.45rem}
+.pl-inc li{position:relative;padding-left:1.7rem;font-size:1rem;line-height:1.4;color:var(--text)}
+.pl-inc li::before{content:"";position:absolute;left:0;top:.15em;width:1.1em;height:1.1em;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233446c4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/70% no-repeat}
+.pl-act{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.3rem;margin-top:auto}
+.pl-go{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.2rem;border-radius:10px;background:var(--cta);color:var(--cta-text);font-size:1rem;font-weight:600;line-height:1.2;text-decoration:none}
+.pl-go:hover{text-decoration:none}
+.pl-how{font-size:.95rem;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.pl.is-hot{grid-row:span 2;padding:2.2rem;color:#f1ece3;background:rgba(18,17,22,.88);border-color:rgba(255,255,255,.1);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 44px rgba(52,70,196,.18)}
+.pl.is-hot .pl-head{font-size:clamp(2rem,3.7vw,3.3rem);line-height:1.02;letter-spacing:-.045em;color:#f1ece3}
+.pl.is-hot .pl-pitch{font-size:1.15rem;color:#c9c3bb}
+.pl.is-hot .pl-who{color:#a9a298}
+.pl.is-hot .pl-name,.pl.is-hot .pl-how{color:#b3bcff}
+.pl.is-hot .pl-inc li{font-size:1.08rem;color:#f1ece3}
 .pl.is-hot .pl-inc li::before{background-color:rgba(139,152,255,.18);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b98ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E")}
-.pl.is-hot .pl-proof{background:rgba(241,236,227,.05);color:#a29b90}
-.pl.is-hot .pl-proof b{color:#f1ece3}
-.pl.is-hot .pl-av img{border-color:#121116}
-.pl.is-hot .pl-alt{color:#c9c3f2}
+.pl-shot{background:#1b1a22;flex:1 1 300px;min-height:220px;margin-top:1.6rem;position:relative;overflow:hidden;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+.pl-shot svg{position:absolute;inset:0;width:100%;height:100%}
 .pl.is-hot::after{--m:#8b98ff}
-@media(max-width:900px){.pl.is-hot{translate:none}.pl-pitch{min-height:0}}
-/* Tarjetas claras con cuerpo: base cálida que baja hacia --bg2, un resplandor
-   azul apenas visible arriba a la derecha y un filo de luz arriba. El texto
-   --dim sigue por encima de 5:1 en el punto más oscuro del degradé. */
-.pl:not(.is-hot){background:
-  radial-gradient(130% 70% at 100% 0%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 62%),
-  linear-gradient(180deg,#fffdf9 0%,color-mix(in srgb,var(--bg2) 65%,#fffdf9) 100%);
- box-shadow:inset 0 1px 0 #fff,0 18px 50px rgba(26,24,20,.07)}
-/* Lista "Incluye": la frase clave en negrita y color de texto, el resto en
-   --dim. Se escanea leyendo solo lo resaltado. */
-.pl .pl-inc li b{font-weight:600;color:var(--text)}
-.pl.is-hot .pl-inc li b{color:#f1ece3}
-/* Escala de las tarjetas de planes (05/12/26): los rótulos en mono estaban en
-   .58-.66rem y la lista en .93rem, ilegibles. Piso de .7rem para lo mono y
-   1rem para el texto corrido. */
-.pl .pl-who{font-size:.74rem;letter-spacing:.1em}
-.pl .pl-badge{font-size:.66rem}
-.pl .pl-name{font-size:clamp(1.8rem,2.6vw,2.3rem)}
-.pl .pl-pitch{font-size:1.08rem}
-.pl .pl-k{font-size:.78rem;letter-spacing:.12em;color:var(--text)}
-.pl.is-hot .pl-k{color:#f1ece3}
-.pl .pl-plus{font-size:1rem}
-.pl .pl-inc{gap:.7rem;align-content:start}
-.pl .pl-inc li{font-size:1.03rem;line-height:1.5;padding-left:1.75rem}
-.pl .pl-proof{font-size:.88rem}
-.pl .pl-proof b{font-size:.7rem}
-.pl .pl-go{font-size:.82rem}
-.pl .pl-alt{font-size:.94rem}
+.pl-foot{margin:1.6rem 0 0;font-size:1.05rem;color:var(--dim)}
+.pl-foot a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ .pl-grid{grid-template-columns:1fr;gap:16px}
+ .js .pl-grid>.rv{opacity:1;transform:none}
+ .pl,.pl.is-hot{padding:1.35rem 1.2rem}
+ .pl.is-hot{grid-row:auto}
+ .pl-shot{flex:none;min-height:0;aspect-ratio:700/380}
+ .pl-act{flex-direction:column;align-items:stretch;text-align:center}
+}
 
 /* ── CTA del hero (05/12/26) ─────────────────────────────────────────────────
    Antes era un botón plano "Ver planes". Ahora la acción principal es
@@ -398,28 +377,6 @@
 .header .hero-cta a.hc-sec{border:0;border-bottom:1px solid color-mix(in srgb,var(--text) 25%,transparent);border-radius:0;padding:.6rem 0;background:none;box-shadow:none;font:600 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text)}
 .header .hero-cta a.hc-sec:hover{color:#3446c4;border-color:#3446c4}
 
-/* Planes en el celular: tarjetas apiladas en vertical, compactas, con el
-   detalle desplegable (el estándar de los sitios de estudio; la tira con
-   swipe no se entendía). */
-@media(max-width:900px){
- .pl-grid{display:grid;grid-template-columns:1fr;gap:16px}
- .js .pl-grid>.rv{opacity:1;transform:none}
- /* tarjeta compacta: badge arriba y rubro en una línea (al lado del badge se
-    partía en tres), menos aire entre bloques. La letra respeta el piso de
-    .7rem mono / 1rem texto. */
- .pl{padding:1.2rem 1.15rem 1.1rem}
- .pl-top{flex-direction:column-reverse;align-items:flex-start;gap:.5rem}
- .pl-top .pl-who{max-width:none}
- .pl .pl-name{margin:.55rem 0 .35rem;font-size:1.75rem}
- .pl .pl-pitch{font-size:1rem;line-height:1.42}
- .pl .pl-k{margin-top:.9rem;padding-top:.8rem}
- .pl .pl-plus{margin-top:.4rem}
- .pl .pl-inc{gap:.45rem;margin:.55rem 0 .9rem}
- .pl .pl-inc li{font-size:1rem;line-height:1.38}
- .pl .pl-proof{margin-bottom:.8rem;padding:.55rem .7rem}
- .pl .pl-alt{margin-top:.55rem}
-}
-
 /* ── Título del hero (05/12/26) ──────────────────────────────────────────────
    Medía casi lo mismo que los títulos de sección y no mandaba. Ahora: cuatro
    líneas fijas (antes el corte dependía del ancho), más grande que cualquier
@@ -440,44 +397,6 @@
 @media(max-width:900px){.header.hero2 .hero-title.ht,.hero2 .hero-title.ht{font-size:clamp(2.3rem,11.4vw,3.8rem);max-width:none}}
 @media(prefers-reduced-motion:reduce){.ht .w{animation:none!important}}
 
-/* Planes en escritorio ancho: tarjetas cuadradas. En el cuadrado entra solo
-   lo que decide (rubro, nombre, bajada, 3 ítems en su frase clave y el
-   botón); "Ver todo lo que incluye" abre el resto dentro de la misma tarjeta
-   con scroll propio, sin romper la grilla. Debajo de 1200px el cuadrado no
-   alcanza y la tarjeta sigue con su alto natural. */
-.pl-more{display:none}
-@media(min-width:1200px){
- /* width explícito y align-self:start: con stretch, el aspect-ratio sacaba el
-    ancho del alto de la fila y las tarjetas se salían de su columna */
- .pl{width:100%;aspect-ratio:1;align-self:start}
- .pl-more{margin-top:auto}
- .pl.is-open{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-}
-/* versión resumida (escritorio ancho y celular): rubro, nombre, bajada, 3
-   ítems en su frase clave y el botón; "Ver todo lo que incluye" despliega */
-@media(min-width:1200px),(max-width:900px){
- .pl:not(.is-open) .pl-k,.pl:not(.is-open) .pl-plus,.pl:not(.is-open) .pl-proof,.pl:not(.is-open) .pl-alt,.pl:not(.is-open) .pl-inc li:nth-child(n+4){display:none}
- .pl:not(.is-open) .pl-inc{margin-top:1.2rem;flex:0 0 auto}
- .pl:not(.is-open) .pl-inc li{font-size:0}
- .pl:not(.is-open) .pl-inc li b{font-size:1.03rem}
- .pl:not(.is-open) .pl-inc li::before{width:1.1rem;height:1.1rem;top:.2rem}
- .pl-more{display:block;margin-bottom:.9rem;padding:0;border:0;background:none;color:var(--accent);font:600 .78rem var(--mono);letter-spacing:.06em;text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
- .pl.is-hot .pl-more{color:#c9c3f2}
- .pl .pl-go{margin-top:0}
-}
-
-/* Planes en vidrio: fondo translúcido con desenfoque, filo de luz y sombra
-   corta. Se ve el fondo del sitio a través y las tarjetas dejan de leerse
-   como bloques apoyados uno encima del otro. La recomendada, vidrio oscuro. */
-.pl:not(.is-hot){background:color-mix(in srgb,#fffdf9 52%,transparent);border:1px solid rgba(255,255,255,.7);
- -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.25),0 8px 30px rgba(26,24,20,.05)}
-.pl.is-hot{background:rgba(18,17,22,.8);border:1px solid rgba(255,255,255,.1);
- -webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 44px rgba(52,70,196,.18)}
-.pl-proof{background:color-mix(in srgb,#fff 35%,transparent)}
-.pl.is-hot .pl-proof{background:rgba(241,236,227,.06)}
-
 /* ── Marcas de corte vivas ───────────────────────────────────────────────────
    Los cuadraditos de las esquinas (foto del hero y tarjetas de planes) son
    elementos reales cuando hay mouse: fx.js los atrae hacia el puntero cuando
@@ -494,17 +413,8 @@
 .pl>.cm-box{--m:color-mix(in srgb,var(--dim) 55%,transparent)}
 .pl.is-hot>.cm-box,.pl:hover>.cm-box{--m:var(--accent)}
 .pl.is-hot>.cm-box{--m:#8b98ff}
-/* la foto tiene overflow visible pero las tarjetas recortan en .is-open:
-   mientras persiguen al cursor los cuadraditos van por encima de todo */
-.hero-pic,.pl{overflow:visible}
-.pl.is-open{overflow-y:auto}
+.hero-pic{overflow:visible}
 
-/* "Ver cómo funciona" en las tarjetas de planes: botón secundario (contorno)
-   arriba del principal, lleva a /web o /tiendas. */
-.pl .pl-how{display:block;margin:0 0 .6rem;padding:.9rem 1rem;border-radius:10px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent);text-align:center;text-decoration:none;font:600 .78rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
-.pl .pl-how:hover{text-decoration:none;background:color-mix(in srgb,var(--accent) 10%,transparent)}
-.pl.is-hot .pl-how{color:#c3c9ff;border-color:rgba(195,201,255,.45)}
-.pl.is-hot .pl-how:hover{background:rgba(195,201,255,.1)}
 /* Cierre: el resplandor llega hasta el borde de la pantalla (overflow-x
    visible; .page ya recorta en x) y fx.js lo corre al lado contrario del
    cursor con --gx/--gy. translate no pisa el transform de la animación. */
